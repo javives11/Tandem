@@ -1206,8 +1206,8 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
 .ttb.done .ttc{opacity:.35}
 .ttw{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(48px,17vw,90px);font-weight:900;line-height:1;pointer-events:none}
 /* Dots & Boxes */
-.gboard.dots{padding:4px}
-.gboard.dots svg{display:block;width:100%;height:auto}
+.gboard.gdots{padding:4px}
+.gboard.gdots svg{display:block;width:100%;height:auto}
 .dl{stroke:color-mix(in srgb,var(--ink) 14%,transparent);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 9}
 .dl.on{stroke-width:8;stroke-dasharray:none}
 .dl.last{stroke-width:10}
@@ -3266,7 +3266,7 @@ function gmBoard(g, r, canMove, sel){
     if(legal.has(m)) lines += `<line ${xy} class="dhit" data-act="gmTap" data-m="${m}"/>`;
   });
   for(let rr = 0; rr <= DOTS_N; rr++) for(let c = 0; c <= DOTS_N; c++){ const [x, y] = P(rr, c); dots += `<circle cx="${x}" cy="${y}" r="6" class="dd"/>`; }
-  return `<div class="gboard dots"><svg viewBox="0 0 ${W} ${W}" role="img" aria-label="Dots and boxes board">${boxes}${lines}${dots}</svg></div>`;
+  return `<div class="gboard gdots"><svg viewBox="0 0 ${W} ${W}" role="img" aria-label="Dots and boxes board">${boxes}${lines}${dots}</svg></div>`;
 }
 function gmScore(g, r){
   if(g === 'dots') return r.p.map((_, i) => count(r.x, i));
