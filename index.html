@@ -1085,6 +1085,7 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
 /* pull to refresh */
 #scroller.ptr-content{--f7-ptr-top:calc(var(--f7-navbar-height) + var(--f7-safe-area-top) + 8px)}
 #scroller:not(.ptr-pull-down):not(.ptr-pull-up):not(.ptr-refreshing):not(.ptr-transitioning)>.ptr-preloader{opacity:0} /* the refresh heart only shows while you pull */
+#scroller.ptr-closing>.ptr-preloader{opacity:0;transition:opacity .2s ease} /* and fades out as soon as loading is done */
 .ptr-heart{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;overflow:visible}
 .md .ptr-heart{width:24px;height:24px;margin:-12px 0 0 -12px}
 .md .ptr-preloader{background:var(--surface)}
@@ -1741,7 +1742,12 @@ try {
   const ptr = f7.ptr.create('#scroller');
   ptr.on('refresh', (el, done) => {
     if(mode !== 'synced' && mode !== 'offline'){ done(); return; }
-    Promise.resolve(refresh()).finally(() => { done(); toast(failed ? 'Couldn’t reach Google. Showing what’s saved on this phone.' : 'Up to date.'); });
+    Promise.resolve(refresh()).finally(() => {
+      done(); toast(failed ? 'Couldn’t reach Google. Showing what’s saved on this phone.' : 'Up to date.');
+      // If the page had nothing to slide back, the pull never finishes closing and the heart stays on screen
+      // until the next touch. Finish it ourselves.
+      setTimeout(() => { const sc = $('#scroller'); if(sc && !sc.classList.contains('ptr-refreshing')) sc.classList.remove('ptr-transitioning', 'ptr-pull-up', 'ptr-pull-down', 'ptr-closing'); }, 600);
+    });
   });
 } catch(e){}
 
