@@ -1216,7 +1216,7 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
 .dd{fill:var(--ink)}
 .dbx{opacity:.35}
 .gact{margin-top:16px}
-.gact .btn:disabled{opacity:.5}
+.g-hint{text-align:center;margin:12px 0 0;color:var(--muted);font-weight:600;font-size:14px}
 </style>
 </head>
 <body>
@@ -3288,16 +3288,14 @@ function viewGame(g){
   const again = r.last && r.last.again && !r.last.pass && s.mine && g === 'dots' ? '<p class="g-note">You closed a box. Go again!</p>' : '';
   const nb = g === 'ttt' && canMove && !s.done ? `<p class="g-note">${r.nb === -1 ? 'Play in any open board.' : 'Play in the highlighted board.'}</p>` : '';
   const ago0 = r.at && !r.fresh ? ` · ${ago(r.at)}` : '';
-  const actions = s.done
-    ? `<button class="btn" data-act="gmNew" data-g="${g}">Play again</button>`
-    : canMove ? `<button class="btn" data-act="gmPlay" data-g="${g}" ${sel == null ? 'disabled' : ''}>${sel == null ? 'Pick a spot' : 'Play here'}</button>`
-    : `<button class="btn ghost" data-act="gmCheck" data-g="${g}">Waiting on ${esc(mem(r.p[r.turn])?.name || 'them')}…</button>`;
+  // you play by tapping a spot twice: the first tap shows where your piece would go, the second plays it
+  const hint = !s.done && canMove ? `<p class="g-hint">${sel == null ? 'Tap a spot twice to play it' : 'Tap it again to play'}</p>` : '';
   return `<div class="wrap game" style="--gc:${G.c};--gp0:${ps[0] ? esc(ps[0].color) : 'var(--lc0)'};--gp1:${ps[1] ? esc(ps[1].color) : 'var(--lc1)'}">
     <div class="gplayers">${pl(ps[0], 0)}<span class="gvs">vs</span>${pl(ps[1], 1)}</div>
     <p class="gstat ${s.mine ? 'mine' : ''}">${s.who && mem(s.who) ? avatar(mem(s.who), 'sm') : ''}<b>${esc(s.t)}</b><small>${r.fresh ? '' : `Move ${r.n}${ago0}`}</small></p>
     ${pass}${again}${nb}
     ${gmBoard(g, r, canMove && !s.done, sel)}
-    <div class="actions gact">${actions}</div>
+    ${hint}${s.done ? `<div class="actions gact"><button class="btn" data-act="gmNew" data-g="${g}">Play again</button></div>` : ''}
     <p class="foot">${esc(G.how)}${r.draws ? ` · Ties so far: ${r.draws}` : ''}</p>
     ${!r.fresh && !s.done ? `<div class="grp" style="margin-top:14px"><button class="row signout" data-act="gmReset" data-g="${g}"><span class="grow">Start over</span></button></div>` : ''}
   </div>`;
@@ -3821,10 +3819,8 @@ document.addEventListener('click', e => {
     case 'gmOpen': gmOpen(b.dataset.g); break;
     case 'gmBack': gmClose(); break;
     case 'gmTap': if(st.game) gmTap(st.game, Number(b.dataset.m)); break;
-    case 'gmPlay': if(st.gSel && st.gSel.g === b.dataset.g){ const m = st.gSel.m; st.gSel = null; gmPlay(b.dataset.g, m); render(); } break;
     case 'gmNew': gmNew(b.dataset.g); break;
     case 'gmReset': if(armed(b)) gmNew(b.dataset.g); break;
-    case 'gmCheck': poll(); toast('Checking for their move…'); break;
     // family
     case 'editCeleb': celebSheet(b.dataset.k); break;
     case 'pickEffect': sheet.effect = b.dataset.e; b.parentElement.querySelectorAll('.fxopt').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); break;
