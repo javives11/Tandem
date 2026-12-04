@@ -1,8 +1,8 @@
 // Keeps the app's own files on the phone so it opens fast, even on a weak signal.
 // Your board's data always comes fresh from Google, never from this cache.
 // It also shows notifications: the server wakes it up, then it asks the server what to show.
-const CACHE = 'tandem-v12', META = 'tandem-meta';
-const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/tandem-192.png', 'icons/tandem-512.png', 'icons/tandem-touch-180.png', 'icons/tandem-badge-96.png'];
+const CACHE = 'tandem-v13', META = 'tandem-meta';
+const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'vendor/framework7-tandem.min.css', 'vendor/framework7-tandem.min.js', 'icons/tandem-192.png', 'icons/tandem-512.png', 'icons/tandem-touch-180.png', 'icons/tandem-badge-96.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
