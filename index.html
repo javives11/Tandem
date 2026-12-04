@@ -772,6 +772,19 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
 .story-ring>.av,.story-ring>.story-art{width:56px;height:56px;box-shadow:none}
 .story-ring>.av{font-size:22px}
 
+.story-ring.none::before{background:rgba(255,255,255,.22);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1px));mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 calc(100% - 1px))}
+.story-ring.new::before{animation:storyIn .6s ease both}
+@keyframes storyIn{from{transform:rotate(-90deg) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.story-ring.new::before{animation:none}}
+/* back to Today from the month and week pages */
+.nav-back{display:inline-flex;align-items:center;gap:2px;height:40px;padding:0 12px 0 4px;margin-left:-4px;border-radius:999px;color:var(--accent);font-weight:700;font-size:17px}
+.nav-back[hidden],.brand[hidden]{display:none}
+.nav-back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nav-back:active{opacity:.5}
+.month-tip{text-align:center;margin:10px 0 0}
+.daysheet{box-shadow:none;background:var(--bg);margin-bottom:16px}
+.md .wrap.cal{padding-bottom:84px} /* room so the + Event button never covers the last row of days */
+
 /* countdowns: a carousel of bright cards */
 .cds{gap:12px;margin:0 -16px;padding:2px 16px 10px;scroll-padding:0 16px}
 .cd,.cd.now{position:relative;overflow:hidden;min-width:148px;max-width:200px;border-radius:24px;padding:14px 16px 14px;color:#fff;background:var(--g);box-shadow:0 16px 30px -20px rgba(0,0,0,.55)}
@@ -1035,6 +1048,7 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
 .t-actions .actions-label{font-size:13px}
 /* pull to refresh */
 #scroller.ptr-content{--f7-ptr-top:calc(var(--f7-navbar-height) + var(--f7-safe-area-top) + 8px)}
+.md #scroller:not(.ptr-pull-down):not(.ptr-refreshing):not(.ptr-transitioning)>.ptr-preloader{opacity:0} /* Android: the refresh circle only shows while you pull */
 /* smoother everyday motion */
 .pbar i{transition:width .45s cubic-bezier(.3,.9,.3,1)}
 .ring{transition:background .4s ease}
@@ -1080,7 +1094,7 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
       <div class="navbar navbar-large" id="nav">
         <div class="navbar-bg"></div>
         <div class="navbar-inner">
-          <div class="left"><span class="brand" id="brand"></span></div>
+          <div class="left"><span class="brand" id="brand"></span><button class="nav-back" id="navBack" data-act="calHome" aria-label="Back to Today" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Today</span></button></div>
           <div class="title" id="navTitle">Tandem</div>
           <div class="right"><span id="sync" class="sync" role="status">Loading</span><span id="navActs"></span></div>
           <div class="title-large"><div class="title-large-text" id="navLarge">Tandem</div></div>
@@ -1089,7 +1103,6 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
       <div class="toolbar tabbar tabbar-icons toolbar-bottom" id="tabbar" hidden>
         <nav class="toolbar-inner" aria-label="Sections">
       <a href="#cal" class="tab-link" data-tab="cal"><i class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></i><span class="tabbar-label">Calendar</span></a>
-      <a href="#chores" class="tab-link" data-tab="chores"><i class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.4"/></svg></i><span class="tabbar-label">Chores</span></a>
       <a href="#habits" class="tab-link" data-tab="habits"><i class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c.9 3.4 5.3 5.6 5.3 10.3a5.3 5.3 0 0 1-10.6 0c0-2.5 1.3-4 2.6-5.3.2 1.7 1 2.8 2.2 3.2-.1-3-.5-5.7.5-8.2z"/></svg></i><span class="tabbar-label">Habits</span></a>
       <a href="#meals" class="tab-link" data-tab="meals"><i class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM9 7c0-1.5 1-1.5 1-3M13 7c0-1.5 1-1.5 1-3"/></svg></i><span class="tabbar-label">Meals</span></a>
       <a href="#lists" class="tab-link" data-tab="lists"><i class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1.1"/><circle cx="4.8" cy="12" r="1.1"/><circle cx="4.8" cy="17.5" r="1.1"/></svg></i><span class="tabbar-label">Lists</span></a>
@@ -1287,8 +1300,8 @@ async function unlock(){
   }
 }
 const CONFIRM_Q = { lock: 'Sign out of Tandem on this phone?', pushOff: 'Turn off notifications on this phone?', chDelCmt: 'Delete this comment?',
-  evDropDay: 'Remove just this day from the event?', delEvent: 'Delete this event?', delChore: 'Delete this chore?', delReward: 'Delete this reward?',
-  delCountdown: 'Delete this countdown?', chDayDel: 'Delete this day’s video?', delMember: 'Delete this person? Their chores and habits go too.', delList: 'Delete this list and everything on it?',
+  evDropDay: 'Remove just this day from the event?', delEvent: 'Delete this event?',
+  delCountdown: 'Delete this countdown?', chDayDel: 'Delete this day’s video?', delMember: 'Delete this person? Their habits go too.', delList: 'Delete this list and everything on it?',
   delHabit: 'Delete this habit and its history?', chDelete: 'Delete this challenge and all its videos?' };
 function armed(b){ // asks first with a native-style action sheet; the action runs when they confirm
   if(b.dataset.ok){ delete b.dataset.ok; return true; }
@@ -1370,7 +1383,7 @@ function lookPicker(){
 /* ---------- UI state ---------- */
 const st = {
   tab: 'cal', calMode: 'week', cursor: today(), selected: today(), filter: new Set(),
-  choreDate: today(), showAllHabits: false, chView: 'cal', mealWeek: today(), listId: null, showAllChores: false, itemWho: null
+  choreDate: today(), showAllHabits: false, chView: 'cal', mealWeek: today(), listId: null, itemWho: null
 };
 let sheet = null; // {kind, ...}
 
@@ -1502,7 +1515,7 @@ function render(){
   liveIcon(h1, h2);
   document.querySelectorAll('.tab-link[data-tab]').forEach(b => { const on = b.dataset.tab === st.tab; b.classList.toggle('tab-link-active', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
   $('#tabbar').hidden = mode === 'locked' || mode === 'loading';
-  NAV = { title: 'Tandem', add: null, large: true };
+  NAV = { title: 'Tandem', add: null, large: true, back: false };
 
   const view = $('#view');
   // keep focus and typing intact across re-renders
@@ -1519,7 +1532,7 @@ function render(){
           <div class="skeleton-block skeleton-effect-wave sk-big"></div>
         </div>`;
   else if(!S.members.size && st.tab !== 'family') html = viewWelcome();
-  else html = ({ cal: viewCal, chores: viewChores, habits: viewHabits, meals: viewMeals, lists: viewLists, family: viewFamily })[st.tab]();
+  else html = ({ cal: viewCal, habits: viewHabits, meals: viewMeals, lists: viewLists, family: viewFamily })[st.tab]();
   drawPhotoCss();
   patchView(view, html);
   drawNav();
@@ -1537,6 +1550,8 @@ function drawNav(){
   $('#nav').classList.toggle('navbar-large', large); $('#scroller').classList.toggle('page-with-navbar-large', large);
   $('#app').classList.toggle('on-today', mode === 'synced' || mode === 'offline' ? NAV.large === false : false);
   if(!$('#brand').firstChild) $('#brand').innerHTML = logoSvg('logo navlogo');
+  const back = !!NAV.back && st.tab === 'cal' && (mode === 'synced' || mode === 'offline');
+  $('#brand').hidden = back; $('#navBack').hidden = !back;
   const a = NAV.add;
   const html = a ? `<button class="nav-add ${a.fab ? 'has-fab' : ''}" data-act="${a.act}" ${a.date ? `data-date="${a.date}"` : ''} aria-label="${esc(a.label)}">${icon.plusSq}</button>` : '';
   if($('#navActs').innerHTML !== html) $('#navActs').innerHTML = html;
@@ -1553,6 +1568,10 @@ const navUpd = (() => {
   return upd;
 })();
 function toTop(){ $('#scroller').scrollTop = 0; navUpd(); }
+function goHome(){ // the Today screen: this week, starting today
+  if(sheet) closeSheet();
+  st.tab = 'cal'; st.calMode = 'week'; st.cursor = st.selected = today(); render(); toTop();
+}
 // Pull down on any screen to get the latest from the other phone
 try {
   const ptr = f7.ptr.create('#scroller');
@@ -1579,7 +1598,7 @@ function viewWelcome(){
   return `<div class="wrap welcome">
     ${logoSvg()}
     <h1>One board for the two of you.</h1>
-    <p>Plan the week together: a shared calendar, chore charts with stars, a meal plan, and lists that update on both phones.</p>
+    <p>Plan the week together: a shared calendar, habits and 30-day challenges, a meal plan, and lists that update on both phones.</p>
     <button class="btn" data-act="newMember">Add the first person</button>
   </div>`;
 }
@@ -1622,16 +1641,6 @@ function dayEvents(d){
   const evs = eventsOn(d);
   return evs.length ? evs.map(e => evItem(e, d)).join('') + `<button class="addday" data-act="newEvent" data-date="${d}">+ Add</button>`
     : `<button class="free" data-act="newEvent" data-date="${d}">Free. Tap to plan.</button>`;
-}
-function choreCount(m, d){
-  const dow = parse(d).getDay();
-  const due = all('chores').filter(c => c.memberId === m.id && (c.days||[]).includes(dow));
-  return { due: due.length, done: due.filter(c => S.choreDone.has(d+'_'+c.id)).length };
-}
-function allDoneOn(d){
-  let due = 0, done = 0;
-  members().forEach(m => { const x = choreCount(m, d); due += x.due; done += x.done; });
-  return due > 0 && due === done;
 }
 /* Date picker in the event window: one day, or several hand-picked days */
 function runsText(dates){ // "Nov 12–14, 17, Dec 2"
@@ -1719,17 +1728,13 @@ function saveEvent(){
   if(many && isNew) toast(`Added to ${dates.length} days.`);
 }
 
-/* ---------- Chores & rewards ---------- */
-function balance(mid){
-  let n = 0;
-  S.choreDone.forEach(v => { if(v.by === mid) n += Number(v.stars)||0; });
-  S.redemptions.forEach(v => { if(v.memberId === mid) n -= Number(v.cost)||0; });
-  return n;
-}
-
 /* ---------- Habits ---------- */
 const habitOn = (h, d) => (h.days||[]).includes(parse(d).getDay()) && d >= (h.start || '0000');
 const habitDone = (h, d) => S.habitDone.has(d + '_' + h.id);
+function habitCount(m, d){ // how many of this person's habits are due on a day, and how many are checked off
+  const due = all('habits').filter(h => h.memberId === m.id && habitOn(h, d));
+  return { due: due.length, done: due.filter(h => habitDone(h, d)).length };
+}
 function streak(h, d){
   // consecutive scheduled days done, counting back from d (today can still be in progress)
   let n = 0, cur = d;
@@ -2225,6 +2230,7 @@ function openReel(c, n){
 function reelActivate(n, now){
   if(!reel || reel.n === n) return;
   const prev = reel.n; reel.n = n;
+  markSeen(reel.c, n); // watching a video counts as seeing that story
   if(prev) reelPoster(prev);
   const pos = $('#reelPos'); if(pos) pos.textContent = `${n} / ${chLen(reel.c)}`;
   clearTimeout(reel.t); // wait a moment so a fast flick past several days doesn't load each video
@@ -2308,65 +2314,6 @@ function daysText(days=[]){
   if(s === '06') return 'Weekends';
   return [...days].sort().map(i => DOW[i]).join(', ') || 'No days';
 }
-function toggleChore(id, btn){
-  const c = S.chores.get(id); if(!c) return;
-  const key = st.choreDate + '_' + id;
-  if(S.choreDone.has(key)) del('choreDone', key);
-  else {
-    fx('chore:' + key, 1000); fx('star:' + c.memberId, 600);
-    S.choreDone.set(key, { date: st.choreDate, choreId: id, by: c.memberId, stars: Number(c.stars)||1 });
-    put('choreDone', key, S.choreDone.get(key));
-    const m = mem(c.memberId), stars = Number(c.stars)||1;
-    if(allDoneOn(st.choreDate) && celebSet('allChores').on) celebrate('allChores', { name: m?.name, color: m?.color });
-    else celebrate('chore', { name: m?.name, thing: c.title, color: m?.color, sub: `${c.emoji ? c.emoji + ' ' : ''}${c.title}, +${stars} ★` });
-  }
-}
-function choreSheet(id){
-  const ms = members();
-  const c = id ? { id, ...S.chores.get(id) } : { title:'', emoji:'', memberId: ms[0]?.id, days:[parse(st.choreDate).getDay()], stars:1 };
-  sheet = { kind:'chore', id, memberId: c.memberId, days: new Set(c.days||[]) };
-  openSheet(`<h2>${id?'Edit chore':'New chore'}</h2>
-    <div class="two" style="grid-template-columns:1fr 84px">
-      <label class="field"><span>Chore</span><input type="text" id="f-title" value="${esc(c.title)}" placeholder="Feed the dog" maxlength="80"></label>
-      <label class="field"><span>Emoji</span><input type="text" id="f-emoji" value="${esc(c.emoji||'')}" placeholder="🐶" maxlength="4"></label>
-    </div>
-    <div class="field"><span>Whose chore</span><div class="chips">${ms.map(m => `<button class="chip ${sheet.memberId===m.id?'on':''}" style="--c:${esc(m.color)}" data-act="pickOne" data-id="${esc(m.id)}">${avatar(m)}${esc(m.name)}</button>`).join('')}</div></div>
-    <div class="field"><span>Which days</span><div class="daypick">${DOW1.map((x,i) => `<button class="${sheet.days.has(i)?'on':''}" data-act="pickDayOfWeek" data-i="${i}" aria-label="${DOW[i]}">${x}</button>`).join('')}</div>
-      <div class="quick"><button data-act="daysPreset" data-p="0123456">Every day</button><button data-act="daysPreset" data-p="12345">Weekdays</button><button data-act="daysPreset" data-p="06">Weekends</button></div></div>
-    <label class="field"><span>Stars earned</span><select id="f-stars">${[1,2,3,4,5,10].map(n => `<option ${Number(c.stars)===n?'selected':''}>${n}</option>`).join('')}</select></label>
-    <div class="actions">${id?'<button class="btn danger" data-act="delChore">Delete</button>':''}<button class="btn ghost" data-act="closeSheet">Cancel</button><button class="btn" data-act="saveChore">Save chore</button></div>`);
-}
-function saveChore(){
-  const title = $('#f-title').value.trim();
-  if(!title){ toast('Name the chore.'); $('#f-title').focus(); return; }
-  if(!sheet.memberId){ toast('Pick whose chore this is.'); return; }
-  if(!sheet.days.size){ toast('Pick at least one day.'); return; }
-  put('chores', sheet.id || uid(), { title, emoji: $('#f-emoji').value.trim(), memberId: sheet.memberId, days: [...sheet.days].sort(), stars: Number($('#f-stars').value)||1 });
-  closeSheet();
-}
-function rewardEditSheet(id){
-  const r = id ? { id, ...S.rewards.get(id) } : { title:'', emoji:'🎁', cost:10 };
-  sheet = { kind:'reward', id };
-  openSheet(`<h2>${id?'Edit reward':'New reward'}</h2>
-    <div class="two" style="grid-template-columns:1fr 84px">
-      <label class="field"><span>Reward</span><input type="text" id="f-title" value="${esc(r.title)}" placeholder="Pick Friday’s movie" maxlength="80"></label>
-      <label class="field"><span>Emoji</span><input type="text" id="f-emoji" value="${esc(r.emoji||'')}" maxlength="4"></label>
-    </div>
-    <label class="field"><span>Stars needed</span><input type="text" inputmode="numeric" id="f-cost" value="${Number(r.cost)||10}"></label>
-    <div class="actions">${id?'<button class="btn danger" data-act="delReward">Delete</button>':''}<button class="btn ghost" data-act="closeSheet">Cancel</button><button class="btn" data-act="saveReward">Save reward</button></div>`);
-}
-function rewardSheet(id){
-  const r = { id, ...S.rewards.get(id) }; const cost = Number(r.cost)||0;
-  sheet = { kind:'redeem', id };
-  openSheet(`<h2>${esc(r.emoji||'🎁')} ${esc(r.title)}</h2>
-    <p class="note" style="margin:0 0 14px">Costs ${cost} stars. Who’s cashing in?</p>
-    <div class="tcard" style="box-shadow:none;background:var(--bg)">${members().map(m => { const b = balance(m.id);
-      return `<div class="row">${avatar(m)}<span class="grow">${esc(m.name)}<small>${b} ${b===1?'star':'stars'} saved</small></span>
-        ${b >= cost ? `<button class="pill" style="background:var(--accent);color:var(--accent-ink)" data-act="redeem" data-id="${esc(m.id)}">Redeem</button>` : `<small>${cost-b} more to go</small>`}</div>`; }).join('')}</div>
-    <div class="actions" style="margin-top:16px"><button class="btn ghost" data-act="editReward">Edit reward</button><button class="btn" data-act="closeSheet">Done</button></div>`);
-}
-
-/* ---------- Meals ---------- */
 function mealsOn(d){
   const order = SLOTS.map(x => x[0]);
   return all('meals').filter(m => m.date === d)
@@ -2438,7 +2385,7 @@ function memberSheet(id){
     </div>
     <p class="note">The picture shows on your avatar everywhere. Without one, the emoji (or your first letter) shows instead.</p>
     <div class="field"><span>Color</span><div class="swatches">${COLORS.map(c => `<button class="${c===m.color?'on':''}" style="--c:${c}" data-act="pickColor" data-c="${c}" aria-label="Color ${c}"></button>`).join('')}</div></div>
-    ${id?'<p class="note">Deleting someone also removes their chores and habits. Their events stay on the calendar.</p>':''}
+    ${id?'<p class="note">Deleting someone also removes their habits. Their events stay on the calendar.</p>':''}
     <div class="actions">${id?'<button class="btn danger" data-act="delMember">Delete</button>':''}<button class="btn ghost" data-act="closeSheet">Cancel</button><button class="btn" data-act="saveMember">${id?'Save':'Add person'}</button></div>`);
 }
 function saveMember(){
@@ -2472,12 +2419,9 @@ function effectPicker(cur){
 }
 // [key, label in settings, on by default, default message, default animation, help text]
 const CELEB = [
-  ['chore', 'A chore is done', true, 'Nice work, {name}!', 'confetti', '{name} is whose chore it is. {thing} is the chore.'],
-  ['allChores', 'Every chore for the day is done', true, 'All done for today. Nice teamwork!', 'stars', '{name} is whoever finished the last chore. This shows instead of the single chore one.'],
   ['habit', 'A habit is checked off', true, '{name} kept it going!', 'stars', '{name} is whose habit it is. {thing} is the habit.'],
   ['item', 'A list item is checked off', false, 'Checked off!', 'confetti', '{name} is who the item is assigned to. {thing} is the item.'],
   ['listDone', 'A whole list is finished', true, '{thing} is all done!', 'confetti', '{thing} is the list name. This shows instead of the single item one.'],
-  ['reward', 'A reward is redeemed', true, 'Enjoy it, {name}!', 'hearts', '{name} is who cashed in. {thing} is the reward.'],
   ['streak', 'A habit streak hits 7, 14, 30, 50 or 100 days', true, '{thing} days in a row, {name}!', 'fireworks', '{name} is whose habit it is. {thing} is the number of days. This shows instead of the single habit one.'],
   ['chPost', 'A challenge video is posted', true, '{name} posted {thing}!', 'sparkles', '{name} is who posted. {thing} is the day, like “Day 5”.'],
   ['chFinish', 'A 30-day challenge is finished', true, '{name} finished all {thing} days!', 'fireworks', '{name} is who finished. {thing} is how many days the challenge was.'],
@@ -2588,7 +2532,7 @@ function saveCeleb(){
   put('rewards', SET_ID, { ...prev, celebrate: { ...(prev.celebrate || {}), [sheet.k]: { on: $('#f-on').checked, msg, effect: sheet.effect } } });
   closeSheet();
 }
-const SAMPLE = { chore:'Feed the dog', habit:'Read for 20 minutes', item:'Milk', listDone:'Groceries', reward:'Movie night' };
+const SAMPLE = { habit:'Read for 20 minutes', item:'Milk', listDone:'Groceries' };
 function previewCeleb(){
   const d = CELEB.find(x => x[0] === sheet.k), m = members()[0];
   party(fillMsg($('#f-msg').value.trim() || d[3], { name: m?.name, thing: SAMPLE[sheet.k] }), SAMPLE[sheet.k] || '', sheet.effect, m?.color);
@@ -2640,34 +2584,53 @@ function seg(opts, cur, act, key, cls = ''){
     `<button type="button" class="button ${v === cur ? 'button-active' : ''}" data-act="${act}" data-${key}="${v}" aria-pressed="${v === cur}">${l}</button>`).join('')}<span class="segmented-highlight" aria-hidden="true"></span></div>`;
 }
 function segPick(b){ b.parentElement.querySelectorAll('button').forEach(x => { const on = x === b; x.classList.toggle('button-active', on); x.setAttribute('aria-pressed', on); }); }
-function storiesRow(t){
-  const ms = members();
-  const people = ms.map(m => { const { due, done } = choreCount(m, t), p = due ? Math.round(done/due*100) : 0;
-    return `<button class="story" style="--c:${esc(m.color)};--p:${p}" data-act="goChores" aria-label="${esc(m.name)}: ${due ? `${done} of ${due} chores done` : 'no chores today'}">
-      <span class="story-ring ${due && done === due ? 'full' : ''}">${avatar(m)}</span><span class="story-n">${esc(m.name)}</span></button>`; });
-  const chs = challenges().filter(x => { const now = chToday(x.cid); return now >= 1 && now <= chLen(x.cid) && !!vid(x.cid, now); }).map(x => { const c = x.cid, now = chToday(c), len = chLen(c);
-    let n = Math.min(Math.max(now, 1), len); while(n > 1 && !chVid(c, n)) n--;
-    const v = vid(c, n), fresh = !!vid(c, Math.min(Math.max(now, 1), len)) && now >= 1 && now <= len, owner = mem(x.owner);
-    const art = v && v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
-    return `<button class="story ch" data-act="${v ? 'chPlay' : 'chJumpTab'}" data-c="${esc(c)}" data-n="${n}" aria-label="${esc(x.title)}${owner ? ', ' + esc(owner.name) + '’s challenge' : ''}${v ? ', watch day ' + n : ''}">
-      <span class="story-ring ${fresh ? 'new' : 'seen'}"><span class="story-art">${art}<i aria-hidden="true">${esc(x.emoji || '🎬')}</i></span></span><span class="story-n">${esc(x.title)}</span></button>`; });
-  if(!people.length) return '';
-  return `<div class="stories" role="list">${[...people, ...chs].join('')}</div>`;
+/* Stories: one circle per person, like Instagram. The ring lights up when that person posts a
+   30-day challenge video, and turns grey once this phone has watched it. A story lasts 24 hours. */
+const SEEN_KEY = 'tandem-seen-stories', STORY_MS = 864e5;
+let SEEN = null;
+function seenSet(){
+  if(!SEEN){ try { SEEN = new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]')); } catch(e){ SEEN = new Set(); } }
+  return SEEN;
+}
+const storyKey = (c, n) => { const r = chVid(c, n); return r ? `${c}|${n}|${r.at || r.drive || r.url || ''}` : ''; };
+function markSeen(c, n){
+  const k = storyKey(c, n); if(!k || seenSet().has(k)) return;
+  SEEN.add(k); try { localStorage.setItem(SEEN_KEY, JSON.stringify([...SEEN].slice(-400))); } catch(e){}
+  scheduleRender();
+}
+function memberStories(m){ // this person's challenge videos from the last 24 hours, oldest first (the order you watch them in)
+  const out = [], now = Date.now();
+  challenges().filter(x => x.owner === m.id).forEach(x => { const c = x.cid, len = chLen(c), day = chToday(c);
+    for(let n = 1; n <= len; n++){
+      const r = chVid(c, n); if(!r || !vid(c, n)) continue;
+      const at = Number(r.at) || 0;
+      if(at ? now - at < STORY_MS : n === day) out.push({ c, n, at, seen: seenSet().has(storyKey(c, n)) });
+    } });
+  return out.sort((a, b) => a.at - b.at);
+}
+function storiesRow(){
+  const ms = members(); if(!ms.length) return '';
+  return `<div class="stories" role="list">${ms.map(m => {
+    const list = memberStories(m), fresh = list.filter(x => !x.seen), pick = fresh[0] || list[list.length - 1];
+    const ring = fresh.length ? 'new' : list.length ? 'seen' : 'none';
+    const label = fresh.length ? `${esc(m.name)} posted a new video. Tap to watch.` : list.length ? `${esc(m.name)}’s video, already watched. Tap to watch again.` : `${esc(m.name)}, no video today`;
+    return `<button class="story" role="listitem" style="--c:${esc(m.color)}" ${pick ? `data-act="storyPlay" data-c="${esc(pick.c)}" data-n="${pick.n}"` : `data-act="storyNone" data-id="${esc(m.id)}"`} aria-label="${label}">
+      <span class="story-ring ${ring}">${avatar(m)}</span><span class="story-n">${esc(m.name)}</span></button>`; }).join('')}</div>`;
 }
 function todayHero(t){
   const td = parse(t), me = meMember(), [c1, c2] = heroColors();
   const evs = eventsOn(t).length;
-  let due = 0, done = 0; members().forEach(m => { const x = choreCount(m, t); due += x.due; done += x.done; });
+  let due = 0, done = 0; members().forEach(m => { const x = habitCount(m, t); due += x.due; done += x.done; });
   const dn = mealsOn(t).find(m => m.slot === 'dinner');
   const bits = [evs ? `${evs} ${evs === 1 ? 'event' : 'events'}` : 'No events',
-    due ? (done === due ? 'chores all done' : `${done} of ${due} chores done`) : '',
+    due ? (done === due ? 'habits all done' : `${done} of ${due} habits done`) : '',
     dn ? `${esc(dn.name)} for dinner` : ''].filter(Boolean);
   return `<section class="hero-t" style="--c1:${esc(c1)};--c2:${esc(c2)}">
     <div class="ht-glow" aria-hidden="true"></div>
     <p class="ht-greet">${greeting()}${me ? ', ' + esc(me.name) : ME ? ', ' + esc(ME) : ''}</p>
     <h1 class="ht-date"><span>${DAYS[td.getDay()]}</span>${MONTHS[td.getMonth()]} ${td.getDate()}</h1>
     <p class="ht-sum">${bits.join(' · ')}</p>
-    ${storiesRow(t)}
+    ${storiesRow()}
   </section>`;
 }
 function countdownStrip(){
@@ -2692,18 +2655,25 @@ function dayCard(d, opts = {}){
 }
 function todayGlance(t){
   const ms = members();
-  const rows = ms.map(m => { const { due, done } = choreCount(m, t), p = due ? Math.round(done/due*100) : 0;
+  const rows = ms.map(m => { const { due, done } = habitCount(m, t), p = due ? Math.round(done/due*100) : 0;
     const line = !due ? 'Nothing due today' : done === due ? 'All done' : `${done} of ${due} done`;
-    return `<button class="prow" style="--c:${esc(m.color)};--p:${p}" data-act="goChores">${avatar(m)}<span class="grow"><b>${esc(m.name)}</b><span class="pbar" aria-hidden="true"><i></i></span><small>${line}</small></span>
-      <span class="stars"><span class="star">★</span>${balance(m.id)}</span>${chev}</button>`; }).join('');
+    return `<button class="prow" style="--c:${esc(m.color)};--p:${p}" data-act="goHabits">${avatar(m)}<span class="grow"><b>${esc(m.name)}</b><span class="pbar" aria-hidden="true"><i></i></span><small>${line}</small></span>${chev}</button>`; }).join('');
   const dn = mealsOn(t).find(m => m.slot === 'dinner');
   const cook = dn && dn.who ? mem(dn.who) : null;
   const dinner = dn
     ? `<button class="dinner" data-act="editMeal" data-id="${esc(dn.id)}" data-date="${t}"><span class="emo" aria-hidden="true">🍝</span><span class="grow"><small>Tonight’s dinner</small><b>${esc(dn.name)}</b>${cook ? `<small>${esc(cook.name)} is cooking</small>` : ''}</span>${cook ? avatar(cook) : ''}${chev}</button>`
     : `<button class="dinner none" data-act="newMeal" data-date="${t}"><span class="emo" aria-hidden="true">🍽️</span><span class="grow"><b>What’s for dinner?</b><small>Tap to plan tonight’s meal</small></span>${chev}</button>`;
   return `<section class="sec">${secHead('Today’s plan', `<button class="sec-a" data-act="newEvent" data-date="${t}">Add</button>`)}${dayCard(t, { noHead: true })}</section>
-    ${ms.length ? `<section class="sec">${secHead('Chores', `<button class="sec-a" data-act="goChores">See all</button>`)}<div class="grp">${rows}</div></section>` : ''}
+    ${ms.length ? `<section class="sec">${secHead('Habits', `<button class="sec-a" data-act="goHabits">See all</button>`)}<div class="grp">${rows}</div></section>` : ''}
     <section class="sec">${secHead('Dinner')}${dinner}</section>`;
+}
+function daySheet(d){
+  sheet = { kind:'day', date: d };
+  const evs = eventsOn(d), dd = parse(d), t = today();
+  const name = d === t ? 'Today' : d === addDays(t, 1) ? 'Tomorrow' : d === addDays(t, -1) ? 'Yesterday' : DAYS[dd.getDay()];
+  openSheet(`<h2>${name}<small>${MONTHS[dd.getMonth()]} ${dd.getDate()}, ${dd.getFullYear()}${evs.length ? ` · ${evs.length} ${evs.length === 1 ? 'event' : 'events'}` : ''}</small></h2>
+    <div class="daycard daysheet"><div class="day-body">${evs.length ? evs.map(e => evItem(e, d)).join('') : '<p class="empty" style="margin:6px 4px">Nothing planned yet.</p>'}</div></div>
+    <div class="actions"><button class="btn ghost" data-act="closeSheet">Close</button><button class="btn" data-act="newEvent" data-date="${d}">Add event</button></div>`);
 }
 function calControls(navHtml){
   const ms = members();
@@ -2715,7 +2685,7 @@ function viewCal(){
   const cur = parse(st.cursor), t = today();
   NAV.add = { act: 'newEvent', date: st.calMode==='month' ? st.selected : fromToday(st.cursor), label: 'New event', fab: true };
   const nav = (label, prevOff) => `<div class="pager"><button class="iconbtn" data-act="calPrev" aria-label="Previous" ${prevOff?'disabled':''}>${icon.left}</button><b>${label}</b>
-    <button class="iconbtn" data-act="calNext" aria-label="Next">${icon.right}</button>${!prevOff ? '<button class="mini-pill" data-act="calToday">Today</button>' : ''}</div>`;
+    <button class="iconbtn" data-act="calNext" aria-label="Next">${icon.right}</button></div>`;
   let html;
   if(st.calMode === 'week'){
     const ws = fromToday(st.cursor), we = addDays(ws, 6), a = parse(ws), b = parse(we), glance = ws === t;
@@ -2725,11 +2695,11 @@ function viewCal(){
       html = todayHero(t) + countdownStrip() + todayGlance(t) +
         `<section class="sec">${secHead('This week')}${calControls(nav('Next 7 days', true))}<div class="days">${[1,2,3,4,5,6].map(i => dayCard(addDays(ws, i))).join('')}</div></section>`;
     } else {
-      NAV.title = MONTHS[a.getMonth()];
+      NAV.title = MONTHS[a.getMonth()]; NAV.back = true;
       html = calControls(nav(range, false)) + `<div class="days">${[0,1,2,3,4,5,6].map(i => dayCard(addDays(ws, i))).join('')}</div>`;
     }
   } else {
-    NAV.title = MONTHS[cur.getMonth()];
+    NAV.title = MONTHS[cur.getMonth()]; NAV.back = true;
     const first = ymd(new Date(cur.getFullYear(), cur.getMonth(), 1)), start = weekStart(first);
     const last = ymd(new Date(cur.getFullYear(), cur.getMonth() + 1, 0));
     const weeks = Math.ceil((Math.round((parse(last) - parse(start)) / 864e5) + 1) / 7);
@@ -2741,48 +2711,11 @@ function viewCal(){
         <span>${dd.getDate()}</span><span class="mpills" aria-hidden="true">${pills}${evs.length > 2 ? `<em>+${evs.length - 2}</em>` : ''}</span></button>`;
     }
     html = calControls(nav(String(cur.getFullYear()), false)) + `<div class="month">${cells}</div>
-      <section class="sec">${dayCard(st.selected)}</section>`;
+      <p class="foot month-tip">Tap a day to see what’s on and add to it.</p>`;
   }
-  return `<div class="wrap cal">${html}</div>
+  return `<div class="wrap cal cal-${st.calMode}">${html}</div>
   <button class="tfab" data-act="newEvent" data-date="${st.calMode==='month'?st.selected:fromToday(st.cursor)}">${icon.plus}Event</button>`;
 }
-
-/* ---------- Chores ---------- */
-function viewChores(){
-  const d = st.choreDate, dow = parse(d).getDay(), t = today();
-  const chores = all('chores');
-  NAV.title = 'Chores'; NAV.add = { act: 'newChore', label: 'New chore', fab: true };
-  const cards = members().map(m => {
-    const due = chores.filter(c => c.memberId === m.id && (c.days||[]).includes(dow));
-    const done = due.filter(c => S.choreDone.has(d+'_'+c.id)).length;
-    const pct = due.length ? Math.round(done/due.length*100) : 0;
-    const sk = 'star:' + m.id;
-    return `<article class="col pcard" style="--c:${esc(m.color)}">
-      <header class="kid-head">${ring(m, pct)}<span class="kh-t"><h3>${esc(m.name)}</h3><small>${due.length ? `${done} of ${due.length} done` : 'Free day'}</small></span><span class="stars ${fxOn(sk)?'fx':''}" ${fxStyle(sk)}><span class="star">★</span>${balance(m.id)}</span></header>
-      ${due.length ? due.map(c => { const isDone = S.choreDone.has(d+'_'+c.id), k = 'chore:' + d + '_' + c.id, on = isDone && fxOn(k);
-        return `<button class="chore ${isDone?'done':''} ${on?'fx':''}" ${on?fxStyle(k):''} data-act="toggleChore" data-id="${esc(c.id)}" aria-pressed="${isDone}">
-          <span class="tick">${icon.check}</span><span class="chore-e" aria-hidden="true">${esc(c.emoji || '✨')}</span><span class="chore-n">${esc(c.title)}<span class="chore-s"><span class="star">★</span> ${Number(c.stars)||1}</span></span>${on?`<span class="plus1">+${Number(c.stars)||1} <b>★</b></span>`:''}</button>`; }).join('')
-        : `<p class="empty pc-empty">Nothing due ${d===t?'today':'on '+DAYS[dow]}.</p>`}
-    </article>`;
-  }).join('');
-  const allDone = allDoneOn(d) ? `<div class="alldone"><span class="star" aria-hidden="true">★</span><b>All done${d===t?' for today':''}. Nice teamwork.</b></div>` : '';
-  const rewards = all('rewards').sort((a,b) => (a.cost||0)-(b.cost||0));
-  const rewardHtml = rewards.length ? `<div class="rewards">${rewards.map(r => `<button class="reward" data-act="openReward" data-id="${esc(r.id)}">
-      <span class="emo">${esc(r.emoji||'🎁')}</span><b>${esc(r.title)}</b><small><span class="star">★</span> ${Number(r.cost)||0} stars</small></button>`).join('')}</div>`
-    : `<p class="empty">Add something worth saving up for, like a movie night or picking dinner.</p>`;
-  const manage = st.showAllChores ? `<div class="grp">${chores.length ? chores.sort((a,b)=>a.title.localeCompare(b.title)).map(c => { const m = mem(c.memberId);
-      return `<button class="row" data-act="editChore" data-id="${esc(c.id)}">${avatar(m)}<span class="grow">${c.emoji?esc(c.emoji)+' ':''}${esc(c.title)}<small>${daysText(c.days)} · ${Number(c.stars)||1} ★</small></span>${chev}</button>`; }).join('')
-      : '<p class="empty">No chores yet.</p>'}</div>` : '';
-  return `<div class="wrap">
-    ${weekStrip(d, 'choreSet')}
-    ${allDone}
-    <div class="kids">${cards}</div>
-    <section class="sec">${secHead('Rewards', `<button class="sec-a" data-act="newReward">Add</button>`)}${rewardHtml}</section>
-    <section class="sec">${secHead('All chores', `<button class="sec-a" data-act="toggleAllChores">${st.showAllChores?'Hide':'Show'}</button>`)}${manage}</section>
-  </div>
-  <button class="tfab" data-act="newChore">${icon.plus}Chore</button>`;
-}
-function dayNav(d){ return weekStrip(d, 'choreSet'); }
 
 /* ---------- Habits ---------- */
 function viewHabits(){
@@ -2935,7 +2868,7 @@ function viewFamily(){
       <p>Signed in as ${esc(ME)} · ${failed ? 'Offline' : 'Synced'}</p>
     </section>
     <section class="sec">${secHead('People', `<button class="sec-a" data-act="newMember">Add</button>`)}
-      <div class="grp">${ms.length ? ms.map(m => `<button class="row" data-act="editMember" data-id="${esc(m.id)}">${avatar(m,'lg')}<span class="grow"><b>${esc(m.name)}</b><small>${balance(m.id)} ${balance(m.id)===1?'star':'stars'} saved</small></span>${chev}</button>`).join('') : '<p class="empty" style="margin:12px 0">No one yet.</p>'}</div>
+      <div class="grp">${ms.length ? ms.map(m => `<button class="row" data-act="editMember" data-id="${esc(m.id)}">${avatar(m,'lg')}<span class="grow"><b>${esc(m.name)}</b><small>${(n => `${n} ${n === 1 ? 'habit' : 'habits'}`)(all('habits').filter(h => h.memberId === m.id).length)}</small></span>${chev}</button>`).join('') : '<p class="empty" style="margin:12px 0">No one yet.</p>'}</div>
       <p class="foot">Each of you gets a color that follows you everywhere.</p></section>
     <section class="sec">${secHead('Celebrations')}
       <div class="grp">${CELEB.map(([k, label]) => { const c = celebSet(k);
@@ -3012,7 +2945,7 @@ function saveCountdown(){
 /* ---------- Notifications ----------
    The server wakes the phone; the phone's helper (sw.js) then asks the server what to show.
    It needs this phone's sign-in, so a copy is kept where the helper can read it. */
-const TABS = ['cal','chores','habits','meals','lists','family'];
+const TABS = ['cal','habits','meals','lists','family'];
 let pushState = 'checking', pushSynced = false;
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isStandalone = () => navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
@@ -3095,7 +3028,7 @@ async function notifSheet(){
   catch(e){ if(sheet && sheet.kind === 'notif') closeSheet(); return pushErr(e); }
   if(!sheet || sheet.kind !== 'notif') return;
   const ms = members(), mine = ms.find(m => (m.name || '').trim().toLowerCase() === (ME || '').toLowerCase());
-  sheet = { kind:'notif', memberId: (p.memberId && S.members.has(p.memberId)) ? p.memberId : (mine ? mine.id : '') };
+  sheet = { kind:'notif', prefs: p, memberId: (p.memberId && S.members.has(p.memberId)) ? p.memberId : (mine ? mine.id : '') };
   const chk = (k) => `<input type="checkbox" id="n-${k}" ${p[k] ? 'checked' : ''}>`;
   const time = (k) => `<input type="time" id="n-${k}" value="${esc(p[k])}">`;
   const row = (k, label, extra = '', sub = '') => `<label class="nopt"><span class="grow">${label}${sub ? `<small>${sub}</small>` : ''}</span>${extra}${chk(k)}</label>`;
@@ -3105,15 +3038,12 @@ async function notifSheet(){
     <div class="ngroup">
       ${row('events', 'Adds or changes an event')}
       ${row('items', 'Adds to a list')}
-      ${row('chores', 'Finishes a chore')}
-      ${row('rewards', 'Cashes in a reward')}
       ${row('meals', 'Plans a meal')}
       ${row('challenges', 'Posts, comments on or likes a challenge day', '', 'Likes only reach you when it’s your challenge')}
     </div>
     <p class="nhead">Reminders for you</p>
     <div class="ngroup">
       ${row('remind', 'Before your events', `<select id="n-lead" aria-label="How long before">${leads.map(([v, l]) => `<option value="${v}" ${Number(p.lead) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`)}
-      ${row('choreRemind', 'Chores not done yet', time('choreTime'))}
       ${row('habitRemind', 'Habits not done yet', time('habitTime'))}
       ${row('morning', 'Morning summary of your day')}
       ${row('countdowns', 'Countdowns', '', 'The day before and the day of')}
@@ -3126,13 +3056,15 @@ async function notifSheet(){
       <label class="nopt"><span class="grow">Until</span>${time('quietTo')}</label>
     </div>
     ${ms.length ? `<div class="field"><span>Which person are you on the board?</span><div class="chips">${ms.map(m => `<button class="chip ${sheet.memberId === m.id ? 'on' : ''}" style="--c:${esc(m.color)}" data-act="pickMe" data-id="${esc(m.id)}" aria-pressed="${sheet.memberId === m.id}">${avatar(m)}${esc(m.name)}</button>`).join('')}</div></div>
-      <p class="note">Reminders are about your chores, habits, and events.</p>` : ''}
+      <p class="note">Reminders are about your habits and events.</p>` : ''}
     <div class="actions"><button class="btn ghost" data-act="closeSheet">Cancel</button><button class="btn" data-act="saveNotif">Save</button></div>`);
 }
 async function saveNotif(){
   const v = id => $('#n-' + id), p = { memberId: sheet.memberId || '' };
-  ['events','items','chores','rewards','meals','challenges','remind','choreRemind','habitRemind','morning','countdowns','quiet'].forEach(k => p[k] = v(k).checked);
-  ['choreTime','habitTime','morningTime','quietFrom','quietTo'].forEach(k => p[k] = v(k).value);
+  ['events','items','meals','challenges','remind','habitRemind','morning','countdowns','quiet'].forEach(k => p[k] = v(k).checked);
+  ['habitTime','morningTime','quietFrom','quietTo'].forEach(k => p[k] = v(k).value);
+  p.chores = p.rewards = p.choreRemind = false; // chores are gone from the app, so the server never sends those
+  p.choreTime = (sheet.prefs && sheet.prefs.choreTime) || '18:00';
   p.lead = Number(v('lead').value);
   const btn = $('[data-act="saveNotif"]'); if(btn){ btn.disabled = true; btn.textContent = 'Saving…'; }
   try { await api('setPrefs', { prefs: p }); closeSheet(); toast(pushState === 'on' ? 'Saved.' : 'Saved. Turn on notifications on this phone to get them here.'); }
@@ -3215,13 +3147,15 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('click', e => {
   const tabBtn = e.target.closest('[data-tab]');
-  if(tabBtn){ e.preventDefault(); if(st.tab === tabBtn.dataset.tab){ $('#scroller').scrollTo({ top: 0, behavior: reducedMQ.matches ? 'auto' : 'smooth' }); return; }
+  if(tabBtn){ e.preventDefault(); if(st.tab === tabBtn.dataset.tab){
+      if(st.tab === 'cal' && NAV.back){ goHome(); return; } // tapping Calendar again always brings you back to Today
+      $('#scroller').scrollTo({ top: 0, behavior: reducedMQ.matches ? 'auto' : 'smooth' }); return; }
     st.tab = tabBtn.dataset.tab; const v = $('#view'); v.innerHTML = ''; render(); toTop();
     v.classList.remove('tab-in'); void v.offsetWidth; v.classList.add('tab-in');
     if(st.tab === 'family') checkPush(); return; }
   const b = e.target.closest('[data-act]'); if(!b) return;
   const { act, id } = b.dataset;
-  if(/^(toggleChore|toggleHabit|toggleItem|chLike|chDid)$/.test(act)) try { navigator.vibrate && navigator.vibrate(10); } catch(err){}
+  if(/^(toggleHabit|toggleItem|chLike|chDid)$/.test(act)) try { navigator.vibrate && navigator.vibrate(10); } catch(err){}
   switch(act){
     case 'closeSheet': closeSheet(); break;
     case 'unlock': unlock(); break;
@@ -3235,8 +3169,10 @@ document.addEventListener('click', e => {
       if(st.calMode === 'week') st.cursor = fromToday(addDays(fromToday(st.cursor), 7*n));
       else { const d = parse(st.cursor); st.cursor = ymd(new Date(d.getFullYear(), d.getMonth()+n, 1)); st.selected = st.cursor; }
       render(); break; }
-    case 'calToday': st.cursor = st.selected = today(); render(); break;
-    case 'pickDay': st.selected = b.dataset.date; render(); break;
+    case 'calToday': case 'calHome': goHome(); break;
+    case 'pickDay': { const d = b.dataset.date; st.selected = d;
+      if(d.slice(0, 7) !== st.cursor.slice(0, 7)) st.cursor = d.slice(0, 8) + '01'; // a grey day from the next or last month
+      render(); daySheet(d); break; }
     case 'filter': st.filter.has(id) ? st.filter.delete(id) : st.filter.add(id); render(); break;
     case 'newEvent': if(!S.members.size) return memberSheet(); eventSheet(null, b.dataset.date); break;
     case 'editEvent': eventSheet(id, b.dataset.date); break;
@@ -3258,43 +3194,24 @@ document.addEventListener('click', e => {
     case 'evDropDay': if(armed(b)){ const ev = S.events.get(sheet.id), left = (evDates(ev) || []).filter(x => x !== sheet.tapped);
       if(left.length){ const copy = { ...ev, date: left[0] }; if(left.length > 1) copy.dates = left; else delete copy.dates; put('events', sheet.id, copy); toast(`Removed ${niceDate(sheet.tapped)}.`); }
       closeSheet(); } break;
-    // chores
+    // the week strip on Habits
     case 'choreDay': st.choreDate = addDays(st.choreDate, Number(b.dataset.n)); render(); break;
     case 'choreToday': st.choreDate = today(); render(); break;
     case 'choreSet': st.choreDate = b.dataset.date; render(); break;
-    case 'toggleChore': toggleChore(id, b); break;
-    case 'goChores': st.tab = 'chores'; st.choreDate = today(); render(); toTop(); break;
-    case 'toggleAllChores': st.showAllChores = !st.showAllChores; render(); break;
-    case 'newChore': choreSheet(); break;
     case 'toggleAllHabits': st.showAllHabits = !st.showAllHabits; render(); break;
     case 'toggleHabit': toggleHabit(id); break;
     case 'newHabit': habitSheet(); break;
     case 'editHabit': habitSheet(id); break;
     case 'saveHabit': saveHabit(); break;
     case 'delHabit': if(armed(b)){ const hid = sheet.id; all('habitDone').filter(x => x.habitId === hid).forEach(x => del('habitDone', x.id)); del('habits', hid); closeSheet(); } break;
-    case 'editChore': choreSheet(id); break;
-    case 'saveChore': saveChore(); break;
-    case 'delChore': if(armed(b)){ del('chores', sheet.id); closeSheet(); } break;
     case 'pickOne': sheet.memberId = id; b.parentElement.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); break;
     case 'pickDayOfWeek': { const i = Number(b.dataset.i); sheet.days.has(i) ? sheet.days.delete(i) : sheet.days.add(i); b.classList.toggle('on', sheet.days.has(i)); break; }
     case 'daysPreset': sheet.days = new Set(b.dataset.p.split('').map(Number)); document.querySelectorAll('.daypick button').forEach(x => x.classList.toggle('on', sheet.days.has(Number(x.dataset.i)))); break;
-    case 'newReward': rewardEditSheet(); break;
-    case 'openReward': rewardSheet(id); break;
-    case 'editReward': rewardEditSheet(sheet.id); break;
-    case 'saveReward': {
-      const title = $('#f-title').value.trim(); if(!title){ toast('Name the reward.'); return; }
-      const cost = Math.max(1, parseInt($('#f-cost').value, 10) || 1);
-      put('rewards', sheet.id || uid(), { title, emoji: $('#f-emoji').value.trim(), cost }); closeSheet(); break; }
-    case 'delReward': if(armed(b)){ del('rewards', sheet.id); closeSheet(); } break;
-    case 'redeem': {
-      const r = S.rewards.get(sheet.id), m = mem(id);
-      put('redemptions', uid(), { rewardId: sheet.id, title: r.title, memberId: id, cost: Number(r.cost)||0, date: today() });
-      closeSheet();
-      if(celebSet('reward').on) celebrate('reward', { name: m.name, thing: r.title, color: m.color, sub: `${r.emoji ? r.emoji + ' ' : ''}${r.title}` });
-      else toast(`${m.name} redeemed ${r.title}. Enjoy!`);
-      break; }
     // 30-day challenge
     case 'chJump': $('#challenge')?.scrollIntoView({ behavior: reducedMQ.matches ? 'auto' : 'smooth' }); break;
+    case 'storyPlay': if(sheet) closeSheet(); openReel(b.dataset.c, Number(b.dataset.n)); break;
+    case 'storyNone': { const m = mem(id); toast(`${m ? m.name : 'They'} hasn’t posted a challenge video today.`); break; }
+    case 'goHabits': st.tab = 'habits'; st.choreDate = today(); render(); toTop(); break;
     case 'chJumpTab': st.tab = 'habits'; st.choreDate = today(); render(); toTop(); setTimeout(() => $('#challenge')?.scrollIntoView({ behavior: reducedMQ.matches ? 'auto' : 'smooth' }), 60); break;
     case 'chNew': chSetupSheet(); break;
     case 'chSetup': chSetupSheet(b.dataset.c); break;
@@ -3383,7 +3300,7 @@ document.addEventListener('click', e => {
     case 'pickColor': sheet.color = b.dataset.c; b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); break;
     case 'saveMember': saveMember(); break;
     case 'delMember': if(armed(b)){
-      const mid = sheet.id; all('chores').filter(c => c.memberId === mid).forEach(c => del('chores', c.id)); all('habits').filter(h => h.memberId === mid).forEach(h => del('habits', h.id)); del('members', mid);
+      const mid = sheet.id; all('habits').filter(h => h.memberId === mid).forEach(h => del('habits', h.id)); del('members', mid);
       st.filter.delete(mid); closeSheet(); } break;
   }
 });
