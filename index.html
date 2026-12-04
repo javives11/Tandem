@@ -230,9 +230,9 @@ main{padding-bottom:24px}
 .x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 
 /* Sheet (a Framework7 sheet modal: swipe down to close, iOS card push) */
-.t-sheet.sheet-modal{height:auto;max-height:calc(100% - var(--f7-safe-area-top,0px) - 48px);background:var(--surface);color:var(--ink);border-radius:16px 16px 0 0;max-width:600px;left:50%;transform:translate3d(-50%,100%,0)}
-.t-sheet.sheet-modal.modal-in{transform:translate3d(-50%,0,0)}
-.t-sheet.sheet-modal.modal-out{transform:translate3d(-50%,100%,0)}
+.t-sheet.sheet-modal{height:auto;max-height:calc(100vh - var(--f7-safe-area-top,0px) - 48px);max-height:calc(100dvh - var(--f7-safe-area-top,0px) - 48px);background:var(--surface);color:var(--ink);border-radius:16px 16px 0 0;
+  left:0;right:0;width:auto;max-width:600px;margin:0 auto;touch-action:pan-y}
+.t-sheet .sheet{overscroll-behavior:contain;overflow-x:hidden}
 .t-sheet .sheet-modal-inner{height:auto;max-height:inherit;display:flex;flex-direction:column}
 .md .t-sheet.sheet-modal{border-radius:28px 28px 0 0}
 .sheet{position:relative;width:100%;height:auto;max-height:inherit;overflow:auto;overscroll-behavior:contain;background:var(--surface);padding:0 20px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -1007,6 +1007,66 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
   #reel .slide-media{background:transparent}
   #reel .slide-media video,#reel .poster-img{object-fit:contain}
 }
+/* loading skeleton (Framework7) */
+.skel{padding-top:8px}
+.skel .skeleton-block{border-radius:22px;background:var(--sunk);width:auto}
+.sk-hero{height:236px;border-radius:30px!important;margin:6px 0 18px}
+.sk-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.sk-card{height:150px}
+.sk-line{height:22px;width:42%!important;border-radius:8px!important;margin:0 4px 12px}
+.sk-big{height:120px;margin-bottom:12px}
+#app:not(.on-today) .skel .sk-hero{height:120px}
+/* tab switch: a quick fade so it feels like one app */
+#view.tab-in{animation:tabin .22s ease-out both}
+@keyframes tabin{from{opacity:0;transform:translateY(6px)}}
+/* Framework7 segmented control: the white pill slides to the choice you tap */
+.tseg{--f7-segmented-strong-bg-color:var(--sunk);--f7-segmented-strong-highlight-bg-color:var(--surface);--f7-segmented-strong-button-text-color:var(--muted);
+  --f7-segmented-strong-button-active-text-color:var(--ink);--f7-segmented-strong-button-font-weight:600;--f7-segmented-strong-button-active-font-weight:700;
+  --f7-button-height:36px;--f7-button-font-size:14px;--f7-button-text-transform:none;--f7-segmented-strong-padding:3px;
+  display:inline-flex;width:auto;flex:none;border-radius:11px}
+.tseg .button{padding:0 16px;min-width:64px;font-family:var(--font);letter-spacing:0}
+.tseg .segmented-highlight{box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);transition:transform .28s cubic-bezier(.3,.9,.3,1)}
+.md .tseg{border-radius:999px}
+.tseg.full{display:flex;width:100%}
+.tseg.full .button{min-width:0;padding:0 6px}
+:root[data-theme="dark"] .tseg{--f7-segmented-strong-highlight-bg-color:color-mix(in srgb,var(--ink) 18%,var(--surface))}
+/* action sheets (confirmations) */
+.t-actions .actions-button-text,.t-actions .actions-label{font-family:var(--font)}
+.t-actions .actions-label{font-size:13px}
+/* pull to refresh */
+#scroller.ptr-content{--f7-ptr-top:calc(var(--f7-navbar-height) + var(--f7-safe-area-top) + 8px)}
+/* smoother everyday motion */
+.pbar i{transition:width .45s cubic-bezier(.3,.9,.3,1)}
+.ring{transition:background .4s ease}
+.ltile,.ws-d,.avf,.chore,.item{transition:background-color .2s ease,color .2s ease,opacity .2s ease,transform .12s ease}
+.tick{transition:background-color .2s ease,transform .12s ease}
+/* Drive's own player (only used when a video can't stream directly): crop its top bar and its bottom bar with the time */
+#reel .slide-media .dframe iframe{top:-64px;height:calc(100% + 64px + 76px)}
+/* photos */
+.av.ph{background-color:var(--c);background-size:cover;background-position:center;color:transparent;text-shadow:none}
+.cel-ico.ph{background-size:cover;background-position:center}
+.photo-row{display:flex;align-items:center;gap:14px}
+.photo-prev{flex:none;width:84px;height:56px;border-radius:14px;background:var(--bg) center/cover no-repeat;display:grid;place-items:center;font-size:24px;box-shadow:inset 0 0 0 1px var(--line)}
+.photo-prev.round{width:72px;height:72px;border-radius:50%}
+.photo-btns{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.photo-btns .btn{flex:none;min-height:44px;font-size:15px;padding:0 16px}
+.cd.has-ph{background-size:cover;background-position:center}
+.cd.has-ph::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.62));z-index:0}
+.cd.has-ph>*{position:relative;z-index:1}
+.cd.has-ph .cd-emo{position:absolute}
+.cd.has-ph::after{display:none}
+/* celebration picker */
+.fxgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fxopt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:74px;border-radius:16px;background:var(--bg);font-size:13px;font-weight:600;color:var(--muted);border:2px solid transparent;transition:border-color .15s ease,background-color .15s ease,color .15s ease}
+.fxopt span{font-size:26px;line-height:1}
+.fxopt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--ink)}
+/* tab bar: a centered circle behind the current tab (no stretched pill) */
+.ios .tabbar .tab-link,.ios .tabbar .tab-link-active{background:none;margin:0;height:100%;border-radius:0;position:relative;isolation:isolate}
+.ios .tabbar .tab-link::before{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;z-index:-1;
+  background:color-mix(in srgb,var(--ink) 9%,transparent);opacity:0;transform:scale(.6);transition:opacity .2s ease,transform .25s cubic-bezier(.3,1.3,.5,1)}
+.ios .tabbar .tab-link-active::before{opacity:1;transform:scale(1)}
+.md .tabbar i.icon,.md .toolbar.tabbar i.icon{width:44px;height:44px;border-radius:50%}
+.md .tabbar i.icon::before{display:none} /* Framework7's own stretched pill: replaced by the circle */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .plus1{display:none}
@@ -1036,8 +1096,15 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
       <a href="#family" class="tab-link" data-tab="family"><i class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 14.6c2.3.2 4 1.6 4.5 4.4"/></svg></i><span class="tabbar-label">Family</span></a>
         </nav>
       </div>
-      <div class="page-content page-with-navbar-large" id="scroller">
-        <main id="view"><div class="wrap loading">Loading your board…</div></main>
+      <div class="page-content page-with-navbar-large ptr-content" id="scroller">
+        <div class="ptr-preloader"><div class="preloader"></div><div class="ptr-arrow"></div></div>
+        <main id="view"><div class="wrap skel" aria-label="Loading your board">
+          <div class="skeleton-block skeleton-effect-wave sk-hero"></div>
+          <div class="sk-row"><div class="skeleton-block skeleton-effect-wave sk-card"></div><div class="skeleton-block skeleton-effect-wave sk-card"></div></div>
+          <div class="skeleton-block skeleton-effect-wave sk-line"></div>
+          <div class="skeleton-block skeleton-effect-wave sk-big"></div>
+          <div class="skeleton-block skeleton-effect-wave sk-big"></div>
+        </div></main>
       </div>
     </div>
   </div>
@@ -1047,6 +1114,7 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
 </div>
 
 <script src="vendor/framework7-tandem.min.js"></script>
+<script src="vendor/morphdom-2.7.4.min.js"></script>
 <script src="config.js"></script>
 <script>
 /* ---------- Framework7: the native-feeling shell (iOS style on iPhone, Material style on Android) ---------- */
@@ -1088,7 +1156,7 @@ const icon = {
 /* ---------- data store (Google Sheet, reached through your Apps Script link in config.js) ---------- */
 const COLS = ['members','events','chores','choreDone','rewards','redemptions','meals','lists','items','habits','habitDone'];
 let S = Object.fromEntries(COLS.map(c => [c, new Map()]));
-let mode = 'loading', version = -1, TOKEN = '', ME = '';
+let mode = 'loading', version = -1, TOKEN = '', ME = '', stale = false;
 const TKEY = 'tandem-session', API_URL = (window.TANDEM_SERVER_URL || '').trim();
 try { const t = JSON.parse(localStorage.getItem(TKEY) || '{}'); TOKEN = t.token || ''; ME = t.name || ''; } catch(e){}
 
@@ -1129,6 +1197,7 @@ async function flush(){
   if(!ok){ clearTimeout(flushT); flushT = setTimeout(flush, 5000); render(); return; }
   if(pending.size){ flush(); return; }
   if(needRefresh){ needRefresh = false; refresh(); }
+  saveBoard();
   render();
 }
 function put(col, id, data){ S[col].set(id, data); queueOp({ op:'set', col, id, data }); }
@@ -1136,19 +1205,38 @@ function del(col, id){ S[col].delete(id); queueOp({ op:'del', col, id }); }
 // ids starting with "__" are app settings tucked into the rewards tab, never shown as regular items
 const all = col => [...S[col]].filter(([id]) => !String(id).startsWith('__')).map(([id, v]) => ({ id, ...v }));
 
+/* The last copy of the board is kept on this phone, so the app opens right away and then quietly updates. */
+const BOARD_KEY = 'tandem-board-v1';
+let saveT = 0;
+function saveBoard(){
+  clearTimeout(saveT);
+  saveT = setTimeout(() => {
+    if(!TOKEN || (mode !== 'synced' && mode !== 'offline')) return;
+    try { localStorage.setItem(BOARD_KEY, JSON.stringify({ who: ME, version, at: Date.now(), data: Object.fromEntries(COLS.map(c => [c, Object.fromEntries(S[c])])) })); }
+    catch(e){ try { localStorage.removeItem(BOARD_KEY); } catch(e2){} } // too big for this phone's storage: just skip it
+  }, 600);
+}
+function loadBoard(){
+  try {
+    const b = JSON.parse(localStorage.getItem(BOARD_KEY) || 'null');
+    if(!b || !b.data || (b.who || '') !== ME) return false;
+    COLS.forEach(c => { S[c] = new Map(Object.entries(b.data[c] || {})); });
+    version = b.version ?? -1; return true;
+  } catch(e){ return false; }
+}
 async function refresh(){
   if(inflight || pending.size){ needRefresh = true; return; }
   try {
     const r = await api('getAll');
     if(inflight || pending.size){ needRefresh = true; return; }
     COLS.forEach(c => { S[c] = new Map(Object.entries(r.data[c] || {})); });
-    version = r.version; mode = 'synced'; failed = false;
+    version = r.version; mode = 'synced'; failed = false; stale = false; saveBoard();
     setTimeout(checkCountdownDay, 400);
     checkPush();
   } catch(e){
     if(isBadSession(e)) return signOut(true);
     if(mode === 'loading') mode = 'offline';
-    failed = true; lastErr = 'Loading: ' + errText(e);
+    failed = true; stale = false; lastErr = 'Loading: ' + errText(e);
   }
   render();
 }
@@ -1162,14 +1250,14 @@ function signOut(expired){
   pushOff(!expired);
   if(reel) closeReel();
   if(TOKEN && !expired) api('logout').catch(() => {});
-  TOKEN = ''; ME = ''; try { localStorage.removeItem(TKEY); } catch(e){}
+  TOKEN = ''; ME = ''; try { localStorage.removeItem(TKEY); localStorage.removeItem(BOARD_KEY); } catch(e){}
   COLS.forEach(c => S[c] = new Map()); pending.clear(); version = -1;
   mode = 'locked'; render();
   if(expired) toast('Please sign in again.');
 }
 function boot(){
   if(!TOKEN){ mode = 'locked'; render(); }
-  else refresh();
+  else { if(loadBoard()){ mode = 'synced'; stale = true; render(); } refresh(); }
   setInterval(poll, 12000);
   document.addEventListener('visibilitychange', () => { if(!document.hidden) poll(); });
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => checkPush()).catch(() => {});
@@ -1198,10 +1286,20 @@ async function unlock(){
     const p = $('#passIn'); if(p){ p.value = ''; p.focus(); }
   }
 }
-function armed(b){
-  if(b.dataset.armed) return true;
-  b.dataset.armed = '1'; const t = b.textContent; b.textContent = 'Tap again';
-  setTimeout(() => { if(b.isConnected){ delete b.dataset.armed; b.textContent = t; } }, 3000);
+const CONFIRM_Q = { lock: 'Sign out of Tandem on this phone?', pushOff: 'Turn off notifications on this phone?', chDelCmt: 'Delete this comment?',
+  evDropDay: 'Remove just this day from the event?', delEvent: 'Delete this event?', delChore: 'Delete this chore?', delReward: 'Delete this reward?',
+  delCountdown: 'Delete this countdown?', chDayDel: 'Delete this day’s video?', delMember: 'Delete this person? Their chores and habits go too.', delList: 'Delete this list and everything on it?',
+  delHabit: 'Delete this habit and its history?', chDelete: 'Delete this challenge and all its videos?' };
+function armed(b){ // asks first with a native-style action sheet; the action runs when they confirm
+  if(b.dataset.ok){ delete b.dataset.ok; return true; }
+  const act = b.dataset.act, label = (b.getAttribute('aria-label') || b.textContent || 'Delete').trim();
+  f7.actions.create({
+    destroyOnClose: true, cssClass: 't-actions',
+    buttons: [[
+      { text: CONFIRM_Q[act] || 'This can’t be undone.', label: true },
+      { text: /^delete\b/i.test(label) || act === 'chDelCmt' ? 'Delete' : label, color: 'red', onClick: () => { if(b.isConnected){ b.dataset.ok = '1'; b.click(); } } },
+    ], [{ text: 'Cancel', bold: true }]],
+  }).open();
   return false;
 }
 
@@ -1266,8 +1364,7 @@ function lookPicker(){
       style="--lb:${c.surface};--ls:${c.bg};--li:${c.ink};--ll:${c.line};--la:${c.accent};--lst:${c.star};font-family:${esc(t.head||t.font)}">
       <span class="mini"><i></i><i></i><i style="width:75%"></i><span><b></b><b></b></span></span>
       <strong>${t.name}</strong><small style="font-family:${esc(t.font)}">${t.blurb}</small></button>`; }).join('')}</div>
-    <div class="tbar" style="margin-top:12px"><span style="font-weight:600">Appearance</span><div class="seg">${[['auto','Auto'],['light','Light'],['dark','Dark']].map(([v,l]) =>
-      `<button data-act="setMode" data-mode="${v}" aria-pressed="${look.mode===v}">${l}</button>`).join('')}</div></div>`;
+    <div class="tbar" style="margin-top:12px"><span style="font-weight:600">Appearance</span>${seg([['auto','Auto'],['light','Light'],['dark','Dark']], look.mode, 'setMode', 'mode')}</div>`;
 }
 
 /* ---------- UI state ---------- */
@@ -1279,7 +1376,54 @@ let sheet = null; // {kind, ...}
 
 const members = () => all('members').sort((a,b) => (a.order??0)-(b.order??0) || a.name.localeCompare(b.name));
 const mem = id => { const m = S.members.get(id); return m ? { id, ...m } : null; };
-function avatar(m, cls=''){ if(!m) return ''; const t = m.emoji || (m.name||'?').trim().charAt(0).toUpperCase(); return `<span class="av ${cls}" style="--c:${esc(m.color)}" aria-hidden="true">${esc(t)}</span>`; }
+/* Photos are shrunk on the phone and saved as small pictures with the rest of your data.
+   They're drawn from one shared style sheet, so a photo isn't repeated in the page every time it shows. */
+const isPhoto = v => typeof v === 'string' && v.length < 60000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v);
+const phKey = id => String(id).replace(/[^\w-]/g, '_');
+let photoCss = '';
+function drawPhotoCss(){
+  const rules = [];
+  all('members').forEach(m => { if(isPhoto(m.photo)) rules.push(`.ph-${phKey(m.id)}{background-image:url("${m.photo}")}`); });
+  [...S.rewards].forEach(([id, v]) => { if(String(id).startsWith(CD_PREFIX) && v && isPhoto(v.photo)) rules.push(`.cdph-${phKey(id)}{background-image:url("${v.photo}")}`); });
+  if(sheet && isPhoto(sheet.photo)) rules.push(`.ph-sheet{background-image:url("${sheet.photo}")}`);
+  const css = rules.join('\n'); if(css === photoCss) return; photoCss = css;
+  let el = document.getElementById('photoCss'); if(!el){ el = document.createElement('style'); el.id = 'photoCss'; document.head.appendChild(el); }
+  el.textContent = css;
+}
+function avatar(m, cls=''){
+  if(!m) return '';
+  if(isPhoto(m.photo)) return `<span class="av ph ph-${phKey(m.id)} ${cls}" style="--c:${esc(m.color)}" aria-hidden="true"></span>`;
+  const t = m.emoji || (m.name||'?').trim().charAt(0).toUpperCase(); return `<span class="av ${cls}" style="--c:${esc(m.color)}" aria-hidden="true">${esc(t)}</span>`;
+}
+/* Pick a picture from the phone and shrink it: square for people, wide for countdowns */
+function pickPhoto(w, h, done){
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+  inp.addEventListener('change', async () => {
+    const f = inp.files && inp.files[0]; if(!f) return;
+    try { done(await shrinkPhoto(f, w, h)); } catch(e){ toast('Couldn’t use that picture. Try a different one.'); }
+  });
+  inp.click();
+}
+async function shrinkPhoto(file, w, h){
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = url; });
+    for(const scale of [1, .8, .64]){
+      const cw = Math.round(w * scale), ch = Math.round(h * scale);
+      const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const x = cv.getContext('2d');
+      const r = Math.max(cw / img.naturalWidth, ch / img.naturalHeight), dw = img.naturalWidth * r, dh = img.naturalHeight * r;
+      x.fillStyle = '#fff'; x.fillRect(0, 0, cw, ch); x.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh); // fill and crop to the middle
+      for(const q of [.82, .72, .6, .5]){ const d = cv.toDataURL('image/jpeg', q); if(d.length < 30000) return d; }
+    }
+    throw new Error('TOO_BIG');
+  } finally { URL.revokeObjectURL(url); }
+}
+function photoField(label, previewCls, has, round){
+  return `<div class="field"><span>${label}</span><div class="photo-row">
+    <span class="photo-prev ${round ? 'round' : ''} ${has ? 'ph ph-sheet' : ''}" id="f-photo-prev">${has ? '' : '🖼️'}</span>
+    <div class="photo-btns"><button type="button" class="btn ghost" data-act="pickPhoto">${has ? 'Change picture' : 'Choose a picture'}</button>
+    ${has ? '<button type="button" class="tlink" data-act="clearPhoto">Remove picture</button>' : ''}</div></div></div>`;
+}
 
 function ring(m, p, cls='lg'){ return `<span class="ring" style="--c:${esc(m.color)};--p:${p}">${avatar(m, cls)}</span>`; }
 const avById = id => avatar(mem(id), 'sm');
@@ -1334,10 +1478,24 @@ function liveIcon(c1, c2){
 /* ---------- render ---------- */
 let raf = 0;
 function scheduleRender(){ if(raf) return; raf = requestAnimationFrame(() => { raf = 0; render(); }); }
+/* Update only what changed on screen (morphdom), so checkmarks, highlights and bars glide instead of the
+   whole page being rebuilt on every tap. Falls back to a plain rebuild if the helper didn't load. */
+function patchView(view, html){
+  if(!window.morphdom){ view.innerHTML = html; return; }
+  const next = document.createElement('main'); next.id = 'view'; next.innerHTML = html;
+  try {
+    morphdom(view, next, {
+      onBeforeElUpdated(from, to){
+        if(from === document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(from.tagName)) return false; // don't disturb typing
+        return !from.isEqualNode(to);
+      },
+    });
+  } catch(e){ view.innerHTML = html; }
+}
 function render(){
   const sync = $('#sync');
   const status = mode === 'locked' ? ['Locked','warn'] : mode === 'loading' ? ['Loading',''] :
-    (inflight || pending.size) ? ['Saving…','warn'] : failed ? ['Offline','warn'] : ['Synced','ok'];
+    (inflight || pending.size) ? ['Saving…','warn'] : failed ? ['Offline','warn'] : stale ? ['Updating…','warn'] : ['Synced','ok'];
   sync.textContent = status[0]; sync.className = 'sync ' + status[1];
   const [h1, h2] = heartColors(), root = document.documentElement;
   root.style.setProperty('--h1', h1); root.style.setProperty('--h2', h2);
@@ -1353,10 +1511,17 @@ function render(){
 
   let html;
   if(mode === 'locked') html = viewLock();
-  else if(mode === 'loading') html = `<div class="wrap loading">Loading your board…</div>`;
+  else if(mode === 'loading') html = `<div class="wrap skel" aria-label="Loading your board">
+          <div class="skeleton-block skeleton-effect-wave sk-hero"></div>
+          <div class="sk-row"><div class="skeleton-block skeleton-effect-wave sk-card"></div><div class="skeleton-block skeleton-effect-wave sk-card"></div></div>
+          <div class="skeleton-block skeleton-effect-wave sk-line"></div>
+          <div class="skeleton-block skeleton-effect-wave sk-big"></div>
+          <div class="skeleton-block skeleton-effect-wave sk-big"></div>
+        </div>`;
   else if(!S.members.size && st.tab !== 'family') html = viewWelcome();
   else html = ({ cal: viewCal, chores: viewChores, habits: viewHabits, meals: viewMeals, lists: viewLists, family: viewFamily })[st.tab]();
-  view.innerHTML = html;
+  drawPhotoCss();
+  patchView(view, html);
   drawNav();
 
   if(keep){ const el = document.getElementById(keep.id); if(el){ el.value = keep.v; el.focus({preventScroll:true}); try{ el.setSelectionRange(keep.s, keep.e); }catch(e){} } }
@@ -1388,6 +1553,14 @@ const navUpd = (() => {
   return upd;
 })();
 function toTop(){ $('#scroller').scrollTop = 0; navUpd(); }
+// Pull down on any screen to get the latest from the other phone
+try {
+  const ptr = f7.ptr.create('#scroller');
+  ptr.on('refresh', (el, done) => {
+    if(mode !== 'synced' && mode !== 'offline'){ done(); return; }
+    Promise.resolve(refresh()).finally(() => { done(); toast(failed ? 'Couldn’t reach Google. Showing what’s saved on this phone.' : 'Up to date.'); });
+  });
+} catch(e){}
 
 function viewLock(){
   const setup = !/^https:\/\/script\.google/.test(API_URL);
@@ -1600,7 +1773,8 @@ function toggleHabit(id){
     put('habitDone', key, { date: st.choreDate, habitId: id });
     const h = S.habits.get(id), m = h && mem(h.memberId);
     if(h){ const sk = streak(h, st.choreDate);
-      celebrate('habit', { name: m?.name, thing: h.title, color: m?.color, sub: `${h.emoji ? h.emoji + ' ' : ''}${h.title}${sk > 1 ? `, ${sk} day streak` : ''}` }); }
+      if([7, 14, 30, 50, 100, 365].includes(sk) && celebSet('streak').on) celebrate('streak', { name: m?.name, thing: String(sk), color: m?.color, sub: `${h.emoji ? h.emoji + ' ' : ''}${h.title}` });
+      else celebrate('habit', { name: m?.name, thing: h.title, color: m?.color, sub: `${h.emoji ? h.emoji + ' ' : ''}${h.title}${sk > 1 ? `, ${sk} day streak` : ''}` }); }
   }
 }
 
@@ -1667,7 +1841,7 @@ function chMigrate(){
 /* ---- video links: recorded (Google Drive), YouTube, TikTok, Instagram, Vimeo, or a video file ---- */
 function ytInfo(id, vertical){
   return { kind:'yt', id, vertical, url:`https://www.youtube.com/watch?v=${id}`, thumb:`https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-    embed:`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=${id}` };
+    embed:`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=${id}&controls=0&disablekb=1&fs=0&iv_load_policy=3` };
 }
 function driveInfo(id, url){
   return { kind:'drive', id, url: url || `https://drive.google.com/file/d/${id}/view`, thumb:`https://drive.google.com/thumbnail?id=${id}&sz=w480`,
@@ -1686,7 +1860,7 @@ function vidInfo(raw){
   if(/(^|\.)instagram\.com$/.test(h) && (m = p.match(/\/(reels?|p|tv)\/([\w-]+)/)))
     return { kind:'ig', url:u.href, id:m[2], vertical:true, embed:`https://www.instagram.com/${m[1] === 'p' ? 'p' : 'reel'}/${m[2]}/embed/` };
   if((h === 'vimeo.com' && (m = p.match(/^\/(\d+)/))) || (h === 'player.vimeo.com' && (m = p.match(/\/video\/(\d+)/))))
-    return { kind:'vimeo', url:`https://vimeo.com/${m[1]}`, id:m[1], embed:`https://player.vimeo.com/video/${m[1]}?autoplay=1&playsinline=1&loop=1` };
+    return { kind:'vimeo', url:`https://vimeo.com/${m[1]}`, id:m[1], embed:`https://player.vimeo.com/video/${m[1]}?autoplay=1&playsinline=1&loop=1&controls=0&title=0&byline=0&portrait=0` };
   if(h === 'drive.google.com'){ const id = (p.match(/\/file\/d\/([\w-]+)/) || [])[1] || u.searchParams.get('id'); if(id) return driveInfo(id, u.href); }
   if(/\.(mp4|webm|mov|m4v|ogv)$/i.test(p)) return { kind:'file', url:u.href };
   return { kind:'link', url:u.href };
@@ -1720,7 +1894,7 @@ function vid(c, n){
   const v = r.drive ? driveInfo(r.drive) : vidInfo(r.url); if(!v) return null;
   const mt = vmeta(v);
   if(r.thumb) v.thumb = r.thumb; else if(!v.thumb && mt.thumb) v.thumb = mt.thumb;
-  if(v.kind === 'tiktok'){ v.id = v.id || mt.id; if(v.id) v.embed = `https://www.tiktok.com/player/v1/${v.id}?autoplay=1&loop=1&rel=0&description=0&music_info=0`; }
+  if(v.kind === 'tiktok'){ v.id = v.id || mt.id; if(v.id) v.embed = `https://www.tiktok.com/player/v1/${v.id}?autoplay=1&loop=1&rel=0&description=0&music_info=0&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&closed_caption=0&native_context_menu=0`; }
   if(v.kind === 'drive' && LOCAL.has(v.id)) v.stream = LOCAL.get(v.id);
   v.title = r.title || mt.title || ''; v.note = r.note || ''; v.rec = !!r.drive; v.by = r.by;
   return v;
@@ -1780,25 +1954,69 @@ function putFile(url, file, onPct){
     x.send(file);
   });
 }
+/* Before uploading, the phone turns the video into a standard MP4 (H.264) that plays on every phone.
+   iPhones record in a newer format (HEVC .MOV) that many Android phones can't play straight from Drive,
+   which is when Drive's own player (with its time bar) used to show up. Smaller files upload faster too.
+   Uses Mediabunny, loaded only when you upload. If this phone can't convert, the original is uploaded. */
+let mbLoad = null;
+function loadMediabunny(){
+  if(window.Mediabunny) return Promise.resolve(window.Mediabunny);
+  return mbLoad = mbLoad || new Promise((ok, fail) => {
+    const sc = document.createElement('script'); sc.src = 'vendor/mediabunny-1.66.5.min.js';
+    sc.onload = () => ok(window.Mediabunny); sc.onerror = () => { mbLoad = null; fail(new Error('LOAD')); };
+    document.head.appendChild(sc);
+  });
+}
+async function playableVideo(file, onPct){
+  try {
+    if(typeof VideoEncoder === 'undefined' || typeof VideoDecoder === 'undefined') return file;
+    const M = await loadMediabunny();
+    const input = new M.Input({ source: new M.BlobSource(file), formats: M.ALL_FORMATS });
+    const vt = await input.getPrimaryVideoTrack(); if(!vt) return file;
+    const codec = await vt.getCodec(), mime = await input.getMimeType();
+    if(codec === 'avc' && /^video\/mp4/.test(mime) && file.size <= 40 * 1024 * 1024) return file; // already plays everywhere
+    const dur = (await input.getDurationFromMetadata()) || (await input.computeDuration());
+    if(dur > 300) return file; // over 5 minutes: too much for the phone's memory, so upload as it is
+    const w = await vt.getDisplayWidth(), h = await vt.getDisplayHeight(), long = Math.max(w, h);
+    const video = { codec: 'avc', bitrate: M.QUALITY_MEDIUM, forceTranscode: true };
+    if(long > 1280){ if(h > w) video.height = 1280; else video.width = 1280; }
+    const output = new M.Output({ format: new M.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new M.BufferTarget() });
+    const conv = await M.Conversion.init({ input, output, video, showWarnings: false });
+    if(!conv.isValid || conv.discardedTracks.some(d => d.reason !== 'discarded_by_user')) return file; // never drop the sound
+    conv.onProgress = p => onPct(p);
+    await conv.execute();
+    const buf = output.target.buffer; if(!buf || !buf.byteLength) return file;
+    return new File([buf], file.name.replace(/\.\w+$/, '') + '.mp4', { type: 'video/mp4' });
+  } catch(e){ console.warn('Uploading the original video, conversion was skipped:', e); return file; }
+}
 async function uploadVideo(file, c, n, meta = {}){
   const me = meMember(), ch = chGet(c), key = c + '_' + n; if(!me || !ch) return;
   if(file.type && !file.type.startsWith('video/')){ toast('That isn’t a video.'); return; }
   if(UPL.has(key)){ toast('Day ' + n + ' is already uploading.'); return; }
   if(sheet) closeSheet();
-  UPL.set(key, 0); render(); toast(`Uploading Day ${n}. You can keep using the app.`);
+  UPL.set(key, 0); render(); toast(`Getting Day ${n} ready to post. You can keep using the app.`);
   try {
     const thumb = await posterFrom(file);
-    const ext = (file.name.match(/\.\w+$/) || ['.mp4'])[0];
-    const s = await api('video', { step:'start', name: `${ch.title} - ${me.name} - Day ${n}${ext}`, type: file.type || 'video/mp4', size: file.size, origin: location.origin });
     let last = 0;
-    const id = await putFile(s.url, file, p => { UPL.set(key, p); if(p - last >= 3 || p === 100){ last = p; scheduleRender(); } });
+    const step = pct => { UPL.set(key, pct); if(pct - last >= 3 || pct === 100){ last = pct; scheduleRender(); } };
+    const up = await playableVideo(file, p => step(Math.round(p * 30))); // 0–30%: preparing, 30–100%: uploading
+    const ext = (up.name.match(/\.\w+$/) || ['.mp4'])[0];
+    const type = /quicktime|x-m4v/.test(up.type) ? 'video/mp4' : (up.type || 'video/mp4');
+    const body = up.type === type ? up : new Blob([up], { type });
+    const s = await api('video', { step:'start', name: `${ch.title} - ${me.name} - Day ${n}${ext}`, type, size: up.size, origin: location.origin });
+    const id = await putFile(s.url, body, p => step(30 + Math.round(p * .7)));
     await api('video', { step:'done', id });
-    LOCAL.set(id, URL.createObjectURL(file));
+    LOCAL.set(id, URL.createObjectURL(up));
     const old = chVid(c, n);
     put('rewards', `__chv_${c}_${n}`, { drive: id, thumb, title: meta.title || '', note: meta.note || '', by: me.id, at: Date.now() });
     if(old && old.drive && old.drive !== id) api('video', { step:'trash', id: old.drive }).catch(() => {});
-    UPL.delete(key); toast(`Day ${n} is posted.`);
-    if(!S.rewards.has(`__chx_${c}_${n}_${me.id}`)) chDidIt(c, n);
+    UPL.delete(key);
+    chDidItQuiet(c, n, me); // posting a day's video counts as doing that day
+    const len = chLen(c); let allDone = true; for(let d = 1; d <= len; d++) if(!S.rewards.has(`__chx_${c}_${d}_${me.id}`)) allDone = false;
+    const sub = `${ch.emoji ? ch.emoji + ' ' : ''}${ch.title}`;
+    if(allDone && celebSet('chFinish').on) celebrate('chFinish', { name: me.name, thing: String(len), color: me.color, sub });
+    else if(celebSet('chPost').on) celebrate('chPost', { name: me.name, thing: `Day ${n}`, color: me.color, sub });
+    else toast(`Day ${n} is posted.`);
   } catch(e){
     UPL.delete(key); render();
     if(isBadSession(e)) return signOut(true);
@@ -1929,13 +2147,16 @@ function chLike(c, n){
   if(S.rewards.has(k)) del('rewards', k);
   else { fx(`chl:${c}:${n}`, 650); put('rewards', k, { day: n, memberId: me.id, at: Date.now() }); }
 }
+function chDidItQuiet(c, n, me){ // after posting a video: mark the day done without a second celebration
+  const k = `__chx_${c}_${n}_${me.id}`; if(!S.rewards.has(k)) put('rewards', k, { day: n, memberId: me.id, at: Date.now() });
+}
 function chDidIt(c, n){
   const me = needMe(() => chDidIt(c, n)); if(!me) return;
   const k = `__chx_${c}_${n}_${me.id}`, x = chGet(c);
   if(S.rewards.has(k)){ del('rewards', k); return; }
   fx(`chx:${c}:${n}`, 650); put('rewards', k, { day: n, memberId: me.id, at: Date.now() });
   const len = chLen(c); let all = true; for(let d = 1; d <= len; d++) if(!S.rewards.has(`__chx_${c}_${d}_${me.id}`)) all = false;
-  if(all) setTimeout(() => party(`${me.name} finished all ${len} days!`, `${x.emoji ? x.emoji + ' ' : ''}${x.title}`, 'confetti', me.color), 280);
+  if(all) celebrate('chFinish', { name: me.name, thing: String(len), color: me.color, sub: `${x.emoji ? x.emoji + ' ' : ''}${x.title}` });
   else celebrate('habit', { name: me.name, thing: `Day ${n}`, color: me.color, sub: `${x.emoji ? x.emoji + ' ' : ''}${x.title}, Day ${n} of ${len}` });
 }
 
@@ -2020,7 +2241,14 @@ function reelMount(n){
   m.innerHTML = mediaHtml(n, v); m.dataset.key = mediaKey(c, n, true);
   const vd = m.querySelector('video'); if(!vd) return;
   // a recording that Drive can't stream directly (very large, or a format this phone can't play) uses Drive's own player
-  if(v.kind === 'drive') vd.addEventListener('error', () => { if(m.isConnected && reel && reel.n === n){ m.innerHTML = `<div class="dframe">${iframeHtml(n, v.embed)}</div>`; } }, { once: true });
+  // Drive: try a second direct link before falling back to Drive's own player (whose bar and time are cropped out)
+  if(v.kind === 'drive' && !String(vd.src).startsWith('blob:')){ let tries = 0;
+    vd.addEventListener('error', () => {
+      if(!(m.isConnected && reel && reel.n === n)) return;
+      if(tries++ === 0){ vd.src = `https://drive.google.com/uc?export=download&confirm=t&id=${encodeURIComponent(v.id)}`; vd.play().catch(() => { vd.muted = true; vd.play().catch(() => {}); }); return; }
+      m.innerHTML = `<div class="dframe">${iframeHtml(n, v.embed)}</div>`;
+    });
+  }
   // plays with sound when the phone allows it; otherwise starts muted and the first tap turns sound on
   vd.muted = !!reelMuted;
   vd.play().catch(() => { vd.muted = true; vd.play().catch(() => {}); });
@@ -2151,7 +2379,7 @@ function mealSheet(id, date){
   const lists = all('lists').sort((a,b)=>(a.order??0)-(b.order??0));
   const groc = lists.find(l => /grocer|shop/i.test(l.name)) || lists[0];
   openSheet(`<h2>${id?'Edit meal':'Add meal'}<small>${niceDate(sheet.date)}</small></h2>
-    <div class="field"><span>Meal</span><div class="seg mealtype">${SLOTS.map(([k,l]) => `<button data-act="pickSlot" data-slot="${k}" aria-pressed="${sheet.slot===k}">${l}</button>`).join('')}</div></div>
+    <div class="field"><span>Meal</span>${seg(SLOTS, sheet.slot, 'pickSlot', 'slot', 'full')}</div>
     <label class="field"><span>What’s cooking</span><input type="text" id="f-title" value="${esc(m.name)}" placeholder="Tacos" maxlength="80"></label>
     ${ms.length ? `<div class="field"><span>Who’s making it (optional)</span><div class="chips">${ms.map(p => `<button class="chip ${sheet.who===p.id?'on':''}" style="--c:${esc(p.color)}" data-act="pickWho" data-id="${esc(p.id)}" aria-pressed="${sheet.who===p.id}">${avatar(p)}${esc(p.name)}</button>`).join('')}</div></div>` : ''}
     <label class="field"><span>Ingredients, one per line</span><textarea id="f-ing" placeholder="Tortillas&#10;Ground beef&#10;Salsa">${esc(m.ingredients||'')}</textarea></label>
@@ -2200,12 +2428,15 @@ function listSheet(id){
 function memberSheet(id){
   const used = new Set(members().map(m => m.color));
   const m = id ? { id, ...S.members.get(id) } : { name:'', emoji:'', color: COLORS.find(c => !used.has(c)) || COLORS[0] };
-  sheet = { kind:'member', id, color: m.color };
+  sheet = { kind:'member', id, color: m.color, photo: isPhoto(m.photo) ? m.photo : '' };
+  drawPhotoCss();
   openSheet(`<h2>${id?'Edit person':'Add a person'}</h2>
+    <div id="f-photo-wrap">${photoField('Profile picture', '', !!sheet.photo, true)}</div>
     <div class="two" style="grid-template-columns:1fr 84px">
       <label class="field"><span>Name</span><input type="text" id="f-title" value="${esc(m.name)}" placeholder="Maya" maxlength="30"></label>
       <label class="field"><span>Emoji</span><input type="text" id="f-emoji" value="${esc(m.emoji||'')}" placeholder="🦊" maxlength="4"></label>
     </div>
+    <p class="note">The picture shows on your avatar everywhere. Without one, the emoji (or your first letter) shows instead.</p>
     <div class="field"><span>Color</span><div class="swatches">${COLORS.map(c => `<button class="${c===m.color?'on':''}" style="--c:${c}" data-act="pickColor" data-c="${c}" aria-label="Color ${c}"></button>`).join('')}</div></div>
     ${id?'<p class="note">Deleting someone also removes their chores and habits. Their events stay on the calendar.</p>':''}
     <div class="actions">${id?'<button class="btn danger" data-act="delMember">Delete</button>':''}<button class="btn ghost" data-act="closeSheet">Cancel</button><button class="btn" data-act="saveMember">${id?'Save':'Add person'}</button></div>`);
@@ -2215,7 +2446,9 @@ function saveMember(){
   if(!name){ toast('Add a name.'); $('#f-title').focus(); return; }
   const first = !S.members.size;
   const prev = sheet.id ? S.members.get(sheet.id) : null;
-  put('members', sheet.id || uid(), { name, emoji: $('#f-emoji').value.trim(), color: sheet.color, order: prev ? (prev.order??0) : Date.now() });
+  const rec = { name, emoji: $('#f-emoji').value.trim(), color: sheet.color, order: prev ? (prev.order??0) : Date.now() };
+  if(isPhoto(sheet.photo)) rec.photo = sheet.photo;
+  put('members', sheet.id || uid(), rec);
   if(first && !S.lists.size){
     put('lists', uid(), { name:'Groceries', emoji:'🛒', order:1 });
     put('lists', uid(), { name:'To-do', emoji:'✅', order:2 });
@@ -2227,7 +2460,16 @@ function saveMember(){
    Stored as special rows in the rewards tab of your Sheet (ids start with "__"),
    so no change to the Apps Script code is needed. */
 const SET_ID = '__settings', CD_PREFIX = '__cd_';
-const EFFECTS = { confetti:{ name:'Confetti', emo:'🎉' }, stars:{ name:'Stars', emo:'⭐' }, hearts:{ name:'Hearts', emo:'💖' } };
+const EFFECTS = {
+  confetti:{ name:'Confetti', emo:'🎉' }, stars:{ name:'Stars', emo:'⭐' }, hearts:{ name:'Hearts', emo:'💖' },
+  fireworks:{ name:'Fireworks', emo:'🎆' }, balloons:{ name:'Balloons', emo:'🎈' }, emoji:{ name:'Emoji rain', emo:'🥳' },
+  sparkles:{ name:'Sparkles', emo:'✨' }, snow:{ name:'Snow', emo:'❄️' }, random:{ name:'Surprise me', emo:'🎲' },
+};
+const FX_LIST = Object.keys(EFFECTS).filter(k => k !== 'random');
+function effectPicker(cur){
+  return `<div class="fxgrid" role="group">${Object.entries(EFFECTS).map(([e, x]) =>
+    `<button type="button" class="fxopt ${e === cur ? 'on' : ''}" data-act="pickEffect" data-e="${e}" aria-pressed="${e === cur}"><span aria-hidden="true">${x.emo}</span>${x.name}</button>`).join('')}</div>`;
+}
 // [key, label in settings, on by default, default message, default animation, help text]
 const CELEB = [
   ['chore', 'A chore is done', true, 'Nice work, {name}!', 'confetti', '{name} is whose chore it is. {thing} is the chore.'],
@@ -2235,7 +2477,10 @@ const CELEB = [
   ['habit', 'A habit is checked off', true, '{name} kept it going!', 'stars', '{name} is whose habit it is. {thing} is the habit.'],
   ['item', 'A list item is checked off', false, 'Checked off!', 'confetti', '{name} is who the item is assigned to. {thing} is the item.'],
   ['listDone', 'A whole list is finished', true, '{thing} is all done!', 'confetti', '{thing} is the list name. This shows instead of the single item one.'],
-  ['reward', 'A reward is redeemed', true, 'Enjoy it, {name}!', 'hearts', '{name} is who cashed in. {thing} is the reward.']
+  ['reward', 'A reward is redeemed', true, 'Enjoy it, {name}!', 'hearts', '{name} is who cashed in. {thing} is the reward.'],
+  ['streak', 'A habit streak hits 7, 14, 30, 50 or 100 days', true, '{thing} days in a row, {name}!', 'fireworks', '{name} is whose habit it is. {thing} is the number of days. This shows instead of the single habit one.'],
+  ['chPost', 'A challenge video is posted', true, '{name} posted {thing}!', 'sparkles', '{name} is who posted. {thing} is the day, like “Day 5”.'],
+  ['chFinish', 'A 30-day challenge is finished', true, '{name} finished all {thing} days!', 'fireworks', '{name} is who finished. {thing} is how many days the challenge was.'],
 ];
 const settings = () => S.rewards.get(SET_ID) || {};
 function celebSet(k){
@@ -2253,6 +2498,7 @@ function celebrate(k, ctx = {}){
 let partyT = 0, partyRaf = 0;
 function party(msg, sub, effect, color){
   closeParty(true);
+  if(effect === 'random' || !EFFECTS[effect]) effect = FX_LIST[Math.floor(Math.random() * FX_LIST.length)];
   const el = document.createElement('div'); el.id = 'party'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'assertive');
   el.innerHTML = `<canvas aria-hidden="true"></canvas><div class="party-card"><span class="party-emo" aria-hidden="true">${EFFECTS[effect]?.emo || '🎉'}</span><b>${esc(msg)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
   el.addEventListener('click', () => closeParty());
@@ -2278,20 +2524,47 @@ function burst(cv, effect, color){
       P.push({ x: W/2, y: H/2, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 2, r: R(6, 13), rot: R(0, 6), vr: R(-.15, .15), c: pick(), g: .14, drag: .965 }); }
   } else if(effect === 'hearts'){ // hearts drifting up from the bottom
     for(let i = 0; i < 46; i++) P.push({ x: R(0, W), y: H + R(10, 260), vx: 0, vy: R(-5.5, -3), r: R(8, 16), rot: R(-.3, .3), vr: 0, c: pick(), g: -.01, drag: 1, sway: R(0, 6), sw: R(.6, 1.6) });
+  } else if(effect === 'fireworks'){ // shells that pop at different heights, one after another
+    for(let k = 0; k < 6; k++){ const cx = R(W * .15, W * .85), cy = R(H * .12, H * .45), c = pick(), d = k * 330;
+      for(let i = 0; i < 46; i++){ const a = i / 46 * Math.PI * 2, sp = R(2.6, 5.2);
+        P.push({ x: cx, y: cy, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, r: R(2, 3.4), rot: 0, vr: 0, c, g: .05, drag: .962, delay: d, fade: true }); } }
+  } else if(effect === 'balloons'){ // balloons floating up with strings
+    for(let i = 0; i < 18; i++) P.push({ x: R(20, W - 20), y: H + R(30, 420), vx: 0, vy: R(-4.2, -2.6), r: R(17, 26), rot: R(-.15, .15), vr: 0, c: pick(), g: -.004, drag: 1, sway: R(0, 6), sw: R(.5, 1.1) });
+  } else if(effect === 'emoji'){ // party emojis falling from the top
+    const E = ['🎉','🥳','✨','🎊','💫','⭐','🙌','💖'];
+    for(let i = 0; i < 44; i++) P.push({ x: R(0, W), y: -R(20, 520), vx: R(-.6, .6), vy: R(2.2, 4.6), r: R(22, 36), rot: R(-.4, .4), vr: R(-.03, .03), e: E[i % E.length], g: .03, drag: .995 });
+  } else if(effect === 'sparkles'){ // twinkles that pop up all over the screen
+    for(let i = 0; i < 60; i++) P.push({ x: R(10, W - 10), y: R(H * .08, H * .92), vx: 0, vy: 0, r: R(5, 13), rot: R(0, 1), vr: .02, c: pick(), g: 0, drag: 1, delay: R(0, 1500), life: R(500, 900) });
+  } else if(effect === 'snow'){ // soft flakes drifting down
+    const C = ['#FFFFFF', '#DCE8FF', '#EDE6FF', '#CFE3FF'];
+    for(let i = 0; i < 110; i++) P.push({ x: R(0, W), y: -R(0, H * .9), vx: 0, vy: R(1.4, 3.2), r: R(3.5, 8), rot: 0, vr: 0, c: C[i % C.length], g: 0, drag: 1, sway: R(0, 6), sw: R(.4, 1), snow: true });
   } else { // confetti cannons from both bottom corners
     for(let i = 0; i < 130; i++){ const left = i % 2 === 0, a = left ? R(-1.35, -.75) : R(-2.4, -1.8), sp = R(11, 21);
       P.push({ x: left ? -10 : W + 10, y: H * .92, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, w: R(6, 11), h: R(9, 16), rot: R(0, 6), vr: R(-.3, .3), c: pick(), g: .32, drag: .975, flip: R(0, 6) }); }
   }
   const star = (r) => { x.beginPath(); for(let i = 0; i < 10; i++){ const rr = i % 2 ? r * .45 : r, a = i * Math.PI / 5 - Math.PI / 2; x.lineTo(Math.cos(a)*rr, Math.sin(a)*rr); } x.closePath(); x.fill(); };
   const heart = (r) => { x.beginPath(); x.moveTo(0, r*.35); x.bezierCurveTo(-r*1.1, -r*.35, -r*.45, -r*1.05, 0, -r*.4); x.bezierCurveTo(r*.45, -r*1.05, r*1.1, -r*.35, 0, r*.35); x.fill(); };
-  const t0 = performance.now(), DUR = 2500;
+  const balloon = (p) => { x.beginPath(); x.ellipse(0, 0, p.r * .82, p.r, 0, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.moveTo(-3, p.r - 1); x.lineTo(3, p.r - 1); x.lineTo(0, p.r + 5); x.fill();
+    x.strokeStyle = 'rgba(120,110,140,.55)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(0, p.r + 5); x.quadraticCurveTo(6, p.r + 22, -2, p.r + 40); x.stroke();
+    x.fillStyle = 'rgba(255,255,255,.45)'; x.beginPath(); x.ellipse(-p.r * .32, -p.r * .38, p.r * .16, p.r * .28, -.5, 0, Math.PI * 2); x.fill(); };
+  const sparkle = (r) => { x.beginPath(); for(let i = 0; i < 8; i++){ const rr = i % 2 ? r * .22 : r, a = i * Math.PI / 4; x.lineTo(Math.cos(a)*rr, Math.sin(a)*rr); } x.closePath(); x.fill(); };
+  const t0 = performance.now(), DUR = ['fireworks', 'sparkles', 'balloons', 'emoji', 'snow'].includes(effect) ? 3000 : 2500;
   const tick = now => {
     const e = now - t0; x.clearRect(0, 0, W, H);
     x.globalAlpha = e > DUR - 500 ? Math.max(0, (DUR - e) / 500) : 1;
+    const base = x.globalAlpha;
     P.forEach(p => {
+      if(p.delay && e < p.delay) return;
+      if(effect === 'sparkles'){ const k = (e - p.delay) / p.life; if(k > 1) return;
+        x.save(); x.globalAlpha = base * Math.sin(k * Math.PI); x.translate(p.x, p.y); x.rotate(p.rot += p.vr); x.fillStyle = p.c; sparkle(p.r * (.6 + .4 * Math.sin(k * Math.PI))); x.restore(); return; }
       p.vx *= p.drag; p.vy = p.vy * p.drag + p.g; p.x += p.vx + (p.sway !== undefined ? Math.sin(e / 300 * p.sw + p.sway) * .8 : 0); p.y += p.vy; p.rot += p.vr;
       x.save(); x.translate(p.x, p.y); x.rotate(p.rot); x.fillStyle = p.c;
+      if(p.fade) x.globalAlpha = base * Math.max(0, 1 - (e - p.delay) / 1500);
       if(effect === 'stars') star(p.r); else if(effect === 'hearts') heart(p.r);
+      else if(effect === 'balloons') balloon(p);
+      else if(effect === 'emoji'){ x.font = `${p.r}px system-ui, "Apple Color Emoji", "Segoe UI Emoji", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(p.e, 0, 0); }
+      else if(effect === 'fireworks' || p.snow){ if(p.snow){ x.shadowColor = 'rgba(70,90,150,.55)'; x.shadowBlur = 5; } x.beginPath(); x.arc(0, 0, p.r, 0, Math.PI * 2); x.fill(); }
       else { x.scale(1, Math.cos(e / 120 + p.flip)); x.fillRect(-p.w/2, -p.h/2, p.w, p.h); }
       x.restore();
     });
@@ -2306,7 +2579,7 @@ function celebSheet(k){
     <label class="toggle">Show a celebration<input type="checkbox" id="f-on" ${c.on?'checked':''}></label>
     <label class="field"><span>What the screen says</span><input type="text" id="f-msg" value="${esc(c.msg)}" placeholder="${esc(d[3])}" maxlength="80"></label>
     <p class="note">${esc(d[5])}</p>
-    <div class="field"><span>Animation</span><div class="seg mealtype">${Object.entries(EFFECTS).map(([e, x]) => `<button data-act="pickEffect" data-e="${e}" aria-pressed="${c.effect===e}">${x.emo} ${x.name}</button>`).join('')}</div></div>
+    <div class="field"><span>Animation</span>${effectPicker(c.effect)}</div>
     <div class="actions"><button class="btn ghost" data-act="previewCeleb">Preview</button><button class="btn" data-act="saveCeleb">Save</button></div>`);
 }
 function saveCeleb(){
@@ -2362,12 +2635,17 @@ function weekStrip(d, act){
 }
 
 /* ---------- Today ---------- */
+function seg(opts, cur, act, key, cls = ''){
+  return `<div class="segmented segmented-strong tseg ${cls}" role="group">${opts.map(([v, l]) =>
+    `<button type="button" class="button ${v === cur ? 'button-active' : ''}" data-act="${act}" data-${key}="${v}" aria-pressed="${v === cur}">${l}</button>`).join('')}<span class="segmented-highlight" aria-hidden="true"></span></div>`;
+}
+function segPick(b){ b.parentElement.querySelectorAll('button').forEach(x => { const on = x === b; x.classList.toggle('button-active', on); x.setAttribute('aria-pressed', on); }); }
 function storiesRow(t){
   const ms = members();
   const people = ms.map(m => { const { due, done } = choreCount(m, t), p = due ? Math.round(done/due*100) : 0;
     return `<button class="story" style="--c:${esc(m.color)};--p:${p}" data-act="goChores" aria-label="${esc(m.name)}: ${due ? `${done} of ${due} chores done` : 'no chores today'}">
       <span class="story-ring ${due && done === due ? 'full' : ''}">${avatar(m)}</span><span class="story-n">${esc(m.name)}</span></button>`; });
-  const chs = challenges().map(x => { const c = x.cid, now = chToday(c), len = chLen(c);
+  const chs = challenges().filter(x => { const now = chToday(x.cid); return now >= 1 && now <= chLen(x.cid) && !!vid(x.cid, now); }).map(x => { const c = x.cid, now = chToday(c), len = chLen(c);
     let n = Math.min(Math.max(now, 1), len); while(n > 1 && !chVid(c, n)) n--;
     const v = vid(c, n), fresh = !!vid(c, Math.min(Math.max(now, 1), len)) && now >= 1 && now <= len, owner = mem(x.owner);
     const art = v && v.thumb ? `<img src="${esc(v.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
@@ -2397,10 +2675,10 @@ function countdownStrip(){
   const tones = ['#FF8A5B,#E0457B', '#5B8CFF,#8E5BD8', '#2EC4B6,#2F7FD6', '#F5B700,#FF6B6B', '#7BD389,#14A3A3'];
   return `<section class="sec">${secHead('Counting down', `<button class="sec-a" data-act="newCountdown">Add</button>`)}
     <div class="cds">${live.map((cd, i) => { const n = cdDays(cd), g = tones[i % tones.length], emo = `<span class="cd-emo" aria-hidden="true">${esc(cd.emoji || '⏳')}</span>`;
-    const st0 = `style="--g:linear-gradient(140deg,${g})"`;
-    if(n === 0) return `<button class="cd now" ${st0} data-act="editCountdown" data-id="${esc(cd.id)}">${emo}<span class="cd-top"><span class="cd-num">Today</span></span><b>${esc(cd.title)}</b><small>It’s here</small></button>`;
-    if(n === 1) return `<button class="cd soon" ${st0} data-act="editCountdown" data-id="${esc(cd.id)}">${emo}<span class="cd-top"><span class="cd-live" data-until="${cdNext(cd)}">${cdLeft(cdNext(cd))}</span></span><b>${esc(cd.title)}</b><small>Tomorrow</small></button>`;
-    return `<button class="cd ${n <= 7 ? 'soon' : ''}" ${st0} data-act="editCountdown" data-id="${esc(cd.id)}" aria-label="${n} days until ${esc(cd.title)}">${emo}<span class="cd-top"><span class="cd-num" data-n="${n}">${n}</span><span class="cd-unit">days</span></span><b>${esc(cd.title)}</b><small>${niceDate(cdNext(cd))}</small></button>`; }).join('')}</div></section>`;
+    const st0 = `style="--g:linear-gradient(140deg,${g})"`, phc = isPhoto(cd.photo) ? ` has-ph cdph-${phKey(cd.id)}` : '';
+    if(n === 0) return `<button class="cd now${phc}" ${st0} data-act="editCountdown" data-id="${esc(cd.id)}">${emo}<span class="cd-top"><span class="cd-num">Today</span></span><b>${esc(cd.title)}</b><small>It’s here</small></button>`;
+    if(n === 1) return `<button class="cd soon${phc}" ${st0} data-act="editCountdown" data-id="${esc(cd.id)}">${emo}<span class="cd-top"><span class="cd-live" data-until="${cdNext(cd)}">${cdLeft(cdNext(cd))}</span></span><b>${esc(cd.title)}</b><small>Tomorrow</small></button>`;
+    return `<button class="cd ${n <= 7 ? 'soon' : ''}${phc}" ${st0} data-act="editCountdown" data-id="${esc(cd.id)}" aria-label="${n} days until ${esc(cd.title)}">${emo}<span class="cd-top"><span class="cd-num" data-n="${n}">${n}</span><span class="cd-unit">days</span></span><b>${esc(cd.title)}</b><small>${niceDate(cdNext(cd))}</small></button>`; }).join('')}</div></section>`;
 }
 function dayCard(d, opts = {}){
   const t = today(), dd = parse(d), evs = eventsOn(d);
@@ -2430,7 +2708,7 @@ function todayGlance(t){
 function calControls(navHtml){
   const ms = members();
   const filt = ms.length > 1 ? `<div class="avfilter" role="group" aria-label="Show events for">${ms.map(m => `<button class="avf ${st.filter.has(m.id)?'on':''}" style="--c:${esc(m.color)}" data-act="filter" data-id="${esc(m.id)}" aria-pressed="${st.filter.has(m.id)}" aria-label="Only ${esc(m.name)}">${avatar(m)}</button>`).join('')}</div>` : '';
-  return `<div class="calbar"><div class="seg"><button data-act="calMode" data-mode="week" aria-pressed="${st.calMode==='week'}">Week</button><button data-act="calMode" data-mode="month" aria-pressed="${st.calMode==='month'}">Month</button></div>${filt}</div>
+  return `<div class="calbar">${seg([['week','Week'],['month','Month']], st.calMode, 'calMode', 'mode')}${filt}</div>
     ${navHtml}`;
 }
 function viewCal(){
@@ -2665,7 +2943,7 @@ function viewFamily(){
       <p class="foot">Shared by both phones. A celebration shows on the phone that checked the thing off.</p></section>
     <section class="sec">${secHead('Countdowns', `<button class="sec-a" data-act="newCountdown">Add</button>`)}
       <div class="grp">${countdowns().length ? countdowns().map(cd => { const n = cdDays(cd);
-      return `<button class="row" data-act="editCountdown" data-id="${esc(cd.id)}">${ico(esc(cd.emoji || '⏳'), '#E4ECFF')}<span class="grow">${esc(cd.title)}<small>${niceDate(cdNext(cd))}${cd.yearly ? ', every year' : ''}</small></span><span class="state ${n >= 0 ? 'on' : ''}">${n < 0 ? 'Passed' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n + ' days'}</span>${chev}</button>`; }).join('')
+      return `<button class="row" data-act="editCountdown" data-id="${esc(cd.id)}">${isPhoto(cd.photo) ? `<span class="cel-ico ph cdph-${phKey(cd.id)}" aria-hidden="true"></span>` : ico(esc(cd.emoji || '⏳'), '#E4ECFF')}<span class="grow">${esc(cd.title)}<small>${niceDate(cdNext(cd))}${cd.yearly ? ', every year' : ''}</small></span><span class="state ${n >= 0 ? 'on' : ''}">${n < 0 ? 'Passed' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n + ' days'}</span>${chev}</button>`; }).join('')
       : '<p class="empty" style="margin:12px 0">Count down to a trip, a birthday, or anything you’re looking forward to. Countdowns show at the top of the Today screen.</p>'}</div></section>
     <section class="sec">${secHead('Notifications')}<div class="grp pad">${notifCard()}</div></section>
     <section class="sec">${secHead('Look')}<div class="grp pad">${lookPicker()}</div>
@@ -2703,18 +2981,20 @@ function checkCountdownDay(){
 }
 function countdownSheet(id){
   const cd = id ? { id, ...S.rewards.get(id) } : { title:'', emoji:'', date: addDays(today(), 7), yearly:false, party:true, msg:'', effect:'confetti' };
-  sheet = { kind:'countdown', id, effect: EFFECTS[cd.effect] ? cd.effect : 'confetti' };
+  sheet = { kind:'countdown', id, effect: EFFECTS[cd.effect] ? cd.effect : 'confetti', photo: isPhoto(cd.photo) ? cd.photo : '' };
+  drawPhotoCss();
   openSheet(`<h2>${id?'Edit countdown':'New countdown'}</h2>
     <div class="two" style="grid-template-columns:1fr 84px">
       <label class="field"><span>Counting down to</span><input type="text" id="f-title" value="${esc(cd.title)}" placeholder="Beach trip" maxlength="40"></label>
       <label class="field"><span>Emoji</span><input type="text" id="f-emoji" value="${esc(cd.emoji||'')}" placeholder="🏖️" maxlength="4"></label>
     </div>
     <label class="field"><span>Date</span><input type="date" id="f-date" value="${esc(cd.date)}"></label>
+    <div id="f-photo-wrap">${photoField('Picture (optional)', '', !!sheet.photo, false)}</div>
     <label class="toggle">Repeats every year<input type="checkbox" id="f-yearly" ${cd.yearly?'checked':''}></label>
     <label class="toggle">Celebrate full screen on the day<input type="checkbox" id="f-party" ${cd.party!==false?'checked':''}></label>
     <label class="field"><span>What the screen says on the day</span><input type="text" id="f-msg" value="${esc(cd.msg||'')}" placeholder="{thing} is today!" maxlength="80"></label>
     <p class="note">{thing} is the countdown name. It shows once on each phone, the first time the app opens that day.</p>
-    <div class="field"><span>Animation</span><div class="seg mealtype">${Object.entries(EFFECTS).map(([e, x]) => `<button data-act="pickEffect" data-e="${e}" aria-pressed="${sheet.effect===e}">${x.emo} ${x.name}</button>`).join('')}</div></div>
+    <div class="field"><span>Animation</span>${effectPicker(sheet.effect)}</div>
     <div class="actions">${id?'<button class="btn danger" data-act="delCountdown">Delete</button>':''}<button class="btn ghost" data-act="previewCountdown">Preview</button><button class="btn" data-act="saveCountdown">Save</button></div>`);
 }
 function saveCountdown(){
@@ -2723,7 +3003,9 @@ function saveCountdown(){
   if(!date){ toast('Pick a date.'); return; }
   const yearly = $('#f-yearly').checked;
   if(!yearly && date < today()){ toast('Pick a date that hasn’t passed, or turn on Repeats every year.'); return; }
-  put('rewards', sheet.id || CD_PREFIX + uid(), { title, emoji: $('#f-emoji').value.trim(), date, yearly, party: $('#f-party').checked, msg: $('#f-msg').value.trim(), effect: sheet.effect });
+  const rec = { title, emoji: $('#f-emoji').value.trim(), date, yearly, party: $('#f-party').checked, msg: $('#f-msg').value.trim(), effect: sheet.effect };
+  if(isPhoto(sheet.photo)) rec.photo = sheet.photo;
+  put('rewards', sheet.id || CD_PREFIX + uid(), rec);
   closeSheet();
 }
 
@@ -2934,9 +3216,12 @@ document.addEventListener('keydown', e => {
 document.addEventListener('click', e => {
   const tabBtn = e.target.closest('[data-tab]');
   if(tabBtn){ e.preventDefault(); if(st.tab === tabBtn.dataset.tab){ $('#scroller').scrollTo({ top: 0, behavior: reducedMQ.matches ? 'auto' : 'smooth' }); return; }
-    st.tab = tabBtn.dataset.tab; render(); toTop(); if(st.tab === 'family') checkPush(); return; }
+    st.tab = tabBtn.dataset.tab; const v = $('#view'); v.innerHTML = ''; render(); toTop();
+    v.classList.remove('tab-in'); void v.offsetWidth; v.classList.add('tab-in');
+    if(st.tab === 'family') checkPush(); return; }
   const b = e.target.closest('[data-act]'); if(!b) return;
   const { act, id } = b.dataset;
+  if(/^(toggleChore|toggleHabit|toggleItem|chLike|chDid)$/.test(act)) try { navigator.vibrate && navigator.vibrate(10); } catch(err){}
   switch(act){
     case 'closeSheet': closeSheet(); break;
     case 'unlock': unlock(); break;
@@ -2944,7 +3229,7 @@ document.addEventListener('click', e => {
     case 'setMode': setLook({ mode: b.dataset.mode }); break;
     case 'lock': if(armed(b)) signOut(); break;
     // calendar
-    case 'calMode': st.calMode = b.dataset.mode; if(st.calMode === 'week') st.cursor = fromToday(st.selected); render(); break;
+    case 'calMode': st.calMode = b.dataset.mode; if(st.calMode === 'week') st.cursor = fromToday(st.selected); render(); toTop(); break;
     case 'calPrev': case 'calNext': {
       const n = act === 'calPrev' ? -1 : 1;
       if(st.calMode === 'week') st.cursor = fromToday(addDays(fromToday(st.cursor), 7*n));
@@ -3040,7 +3325,7 @@ document.addEventListener('click', e => {
     case 'newMeal': mealSheet(null, b.dataset.date); break;
     case 'editMeal': mealSheet(id, b.dataset.date); break;
     case 'pickWho': sheet.who = sheet.who === id ? null : id; b.parentElement.querySelectorAll('.chip').forEach(x => { const on = x.dataset.id === sheet.who; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); break;
-    case 'pickSlot': sheet.slot = b.dataset.slot; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); break;
+    case 'pickSlot': sheet.slot = b.dataset.slot; segPick(b); break;
     case 'saveMeal': saveMeal(false); break;
     case 'saveMealList': saveMeal(true); break;
     case 'delMeal': del('meals', sheet.key); closeSheet(); break;
@@ -3073,7 +3358,7 @@ document.addEventListener('click', e => {
     case 'clearDone': all('items').filter(i => i.listId === st.listId && i.done).forEach(i => del('items', i.id)); break;
     // family
     case 'editCeleb': celebSheet(b.dataset.k); break;
-    case 'pickEffect': sheet.effect = b.dataset.e; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); break;
+    case 'pickEffect': sheet.effect = b.dataset.e; b.parentElement.querySelectorAll('.fxopt').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); break;
     case 'previewCeleb': previewCeleb(); break;
     case 'saveCeleb': saveCeleb(); break;
     case 'newCountdown': countdownSheet(); break;
@@ -3091,6 +3376,10 @@ document.addEventListener('click', e => {
     case 'pickMe': sheet.memberId = id; b.parentElement.querySelectorAll('.chip').forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-pressed', c === b); }); break;
     case 'newMember': memberSheet(); break;
     case 'editMember': memberSheet(id); break;
+    case 'pickPhoto': { const s0 = sheet; if(!s0) break; const round = s0.kind === 'member';
+      pickPhoto(round ? 160 : 480, round ? 160 : 320, d => { if(sheet !== s0) return; sheet.photo = d; drawPhotoCss();
+        $('#f-photo-wrap').innerHTML = photoField(round ? 'Profile picture' : 'Picture (optional)', '', true, round); }); break; }
+    case 'clearPhoto': if(sheet){ const round = sheet.kind === 'member'; sheet.photo = ''; $('#f-photo-wrap').innerHTML = photoField(round ? 'Profile picture' : 'Picture (optional)', '', false, round); } break;
     case 'pickColor': sheet.color = b.dataset.c; b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); break;
     case 'saveMember': saveMember(); break;
     case 'delMember': if(armed(b)){
