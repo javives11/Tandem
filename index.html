@@ -1084,7 +1084,19 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
 .t-actions .actions-label{font-size:13px}
 /* pull to refresh */
 #scroller.ptr-content{--f7-ptr-top:calc(var(--f7-navbar-height) + var(--f7-safe-area-top) + 8px)}
-.md #scroller:not(.ptr-pull-down):not(.ptr-refreshing):not(.ptr-transitioning)>.ptr-preloader{opacity:0} /* Android: the refresh circle only shows while you pull */
+#scroller:not(.ptr-pull-down):not(.ptr-pull-up):not(.ptr-refreshing):not(.ptr-transitioning)>.ptr-preloader{opacity:0} /* the refresh heart only shows while you pull */
+.ptr-heart{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;overflow:visible}
+.md .ptr-heart{width:24px;height:24px;margin:-12px 0 0 -12px}
+.md .ptr-preloader{background:var(--surface)}
+.ptr-heart path{fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.ptr-heart .ph-track{stroke:color-mix(in srgb,var(--ink) 14%,transparent)}
+.ptr-heart .ph-run{stroke-dasharray:42 58;stroke-dashoffset:0}
+#scroller.ptr-pull-up .ptr-heart{animation:phBeat .9s ease-in-out infinite} /* pulled far enough: let go to refresh */
+#scroller.ptr-refreshing .ptr-heart .ph-run{stroke-dasharray:55 45;animation:phRun 1.1s linear infinite}
+#scroller.ptr-refreshing .ptr-heart{animation:phBeat .9s ease-in-out infinite}
+@keyframes phRun{to{stroke-dashoffset:-100}}
+@keyframes phBeat{0%,100%{transform:scale(1)}45%{transform:scale(1.12)}}
+@media (prefers-reduced-motion: reduce){#scroller .ptr-heart,#scroller .ptr-heart .ph-run{animation:none!important}}
 /* smoother everyday motion */
 .pbar i{transition:width .45s cubic-bezier(.3,.9,.3,1)}
 .ring{transition:background .4s ease}
@@ -1146,7 +1158,7 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
         </nav>
       </div>
       <div class="page-content page-with-navbar-large ptr-content" id="scroller">
-        <div class="ptr-preloader"><div class="preloader"></div><div class="ptr-arrow"></div></div>
+        <div class="ptr-preloader" id="ptrHeart"></div>
         <main id="view"><div class="wrap skel" aria-label="Loading your board">
           <div class="skeleton-block skeleton-effect-wave sk-hero"></div>
           <div class="sk-row"><div class="skeleton-block skeleton-effect-wave sk-card"></div><div class="skeleton-block skeleton-effect-wave sk-card"></div></div>
@@ -1625,6 +1637,17 @@ function goHome(){ // the Today screen: this week, starting today
   if(sheet) closeSheet();
   st.tab = 'cal'; st.calMode = 'week'; st.cursor = st.selected = today(); render(); toTop();
 }
+// The pull-to-refresh sign: the heart from the logo. A faint outline, with a band of your two colors that
+// travels around it while it's loading.
+(function(){
+  const el = $('#ptrHeart'); if(!el) return;
+  el.innerHTML = `<svg class="ptr-heart" viewBox="24 39 48 42" aria-hidden="true"><defs>
+      <linearGradient id="ptrG" gradientUnits="userSpaceOnUse" x1="28" y1="0" x2="68" y2="0">
+        <stop offset="0" style="stop-color:var(--h1,${LOGO_DEFAULT[0]})"/><stop offset=".5" style="stop-color:var(--h2,${LOGO_DEFAULT[1]})"/><stop offset="1" style="stop-color:var(--h1,${LOGO_DEFAULT[0]})"/>
+        <animateTransform attributeName="gradientTransform" type="rotate" from="0 48 60" to="360 48 60" dur="1.6s" repeatCount="indefinite"/></linearGradient></defs>
+    <path class="ph-track" d="${LOGO_HEART}" pathLength="100"/>
+    <path class="ph-run" d="${LOGO_HEART}" pathLength="100" stroke="url(#ptrG)"/></svg>`;
+})();
 // Pull down on any screen to get the latest from the other phone
 try {
   const ptr = f7.ptr.create('#scroller');
@@ -2666,7 +2689,7 @@ function memberStories(m){ // this person's challenge videos from the last 24 ho
 const ON_PREFIX = '__on_', ON_EVERY = 60e3, ON_FRESH = 180e3;
 let onLast = 0;
 function isOnline(m){
-  const me = meMember(); if(me && me.id === m.id) return false; // you know you're here
+  const me = meMember(); if(me && me.id === m.id) return (mode === 'synced' && !failed && !document.hidden); // this phone: online while it's connected
   const r = S.rewards.get(ON_PREFIX + m.id);
   return !!(r && r.at && Date.now() - Number(r.at) < ON_FRESH);
 }
