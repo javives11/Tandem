@@ -1133,6 +1133,90 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .plus1{display:none}
 }
+
+/* ---------- games ---------- */
+/* the red "your move" count on the Games tab, like a notification */
+.tabbar .icon{position:relative}
+.tbadge{position:absolute;top:-3px;right:-8px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF3B30;color:#fff;
+  font-size:11px;font-weight:800;line-height:18px;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--surface);pointer-events:none;
+  animation:tbpop .3s cubic-bezier(.3,1.5,.5,1) both}
+.tbadge[hidden]{display:none}
+@keyframes tbpop{from{transform:scale(.3)}to{transform:scale(1)}}
+.ios .tabbar .tab-link::before{width:50px;height:50px;margin:-25px 0 0 -25px} /* six tabs: a slightly smaller circle so they don't touch */
+/* the four game blocks: same tiles as Lists, each in its own color */
+.g-sub{margin:2px 4px 10px}
+.gtiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+.gtile{position:relative;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;min-height:132px;align-content:space-between;padding:14px}
+.gtile .lt-emo{width:44px;height:44px;font-size:22px}
+.gt-who{justify-self:end;align-self:start;position:relative;display:inline-flex}
+.gt-who .av{width:40px;height:40px;font-size:17px;box-shadow:0 0 0 2.5px rgba(255,255,255,.9)}
+.gt-who i{position:absolute;left:-12px;bottom:-6px;font-style:normal;font-size:18px;z-index:1}
+.gt-n{grid-column:1/3;color:#fff!important;opacity:1!important;font-size:17px;font-weight:800;white-space:normal;line-height:1.2}
+.gt-s{grid-column:1/3;display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;opacity:.92;margin-top:-4px}
+.gt-dot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3);animation:gtpulse 1.6s ease-in-out infinite}
+@keyframes gtpulse{50%{box-shadow:0 0 0 6px rgba(255,255,255,0)}}
+.gtile.mine{box-shadow:0 14px 28px -14px var(--lc),inset 0 0 0 2.5px rgba(255,255,255,.55)}
+/* inside a game */
+.game .gplayers{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 12px}
+.gvs{font-weight:800;color:var(--muted);font-size:14px}
+.gpl{flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:20px;background:var(--surface);box-shadow:var(--sh1);transition:box-shadow .2s ease}
+.gpl.turn{box-shadow:inset 0 0 0 2.5px var(--c),0 10px 24px -16px var(--c)}
+.gpl.won{background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.gpl-av{position:relative;display:inline-flex}
+.gpl-pc{position:absolute;right:-5px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--d);box-shadow:0 0 0 2.5px var(--surface);
+  display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:900}
+.gpl-n{font-weight:800;font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gpl-s{font-size:13px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.gstat{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 8px;font-size:17px}
+.gstat .av.sm{margin:0;width:28px;height:28px;font-size:12px;border:0}
+.gstat small{color:var(--muted);font-weight:600;font-size:13px}
+.gstat.mine b{color:var(--gc)}
+.g-note{text-align:center;margin:0 0 8px;color:var(--muted);font-weight:600;font-size:14px}
+.gboard{margin:6px auto 0;max-width:440px;border-radius:22px;padding:8px;background:color-mix(in srgb,var(--gc) 16%,var(--surface));touch-action:manipulation}
+.gboard button{display:grid;place-items:center;padding:0;background:none;color:inherit}
+.gboard button:disabled{opacity:1;cursor:default}
+.gd{display:block;width:84%;aspect-ratio:1;border-radius:50%;background:var(--d);box-shadow:inset 0 -3px 0 rgba(0,0,0,.16);animation:gdrop .28s cubic-bezier(.3,1.4,.5,1) both}
+.gd.ghost{opacity:.45;animation:none;box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
+.gd.last{box-shadow:inset 0 -3px 0 rgba(0,0,0,.16),0 0 0 3px var(--surface),0 0 0 5px var(--d)}
+.gd.win{animation:gwin 1.1s ease-in-out infinite}
+.gd.flip{animation:gflip .45s ease both}
+@keyframes gdrop{from{transform:scale(.4);opacity:0}}
+@keyframes gwin{50%{transform:scale(.8)}}
+@keyframes gflip{0%{transform:rotateY(90deg)}100%{transform:none}}
+/* Connect 4: seven columns you tap */
+.gboard.c4{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.c4col{display:flex!important;flex-direction:column;gap:2px;border-radius:14px;padding:3px 0!important;transition:background-color .15s ease}
+.c4col.sel{background:color-mix(in srgb,var(--gc) 22%,transparent)!important}
+.c4h{width:100%;aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-items:center;box-shadow:inset 0 2px 3px rgba(0,0,0,.12)}
+.c4h .gd{width:90%}
+/* Reversi */
+.gboard.rev{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+.rvc{aspect-ratio:1;border-radius:7px;background:color-mix(in srgb,var(--gc) 30%,var(--surface))!important}
+.rv-ok{width:26%;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 30%,transparent)}
+/* Ultimate tic-tac-toe: nine small boards */
+.gboard.ttt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ttb{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:var(--surface);opacity:.6;transition:opacity .2s ease,box-shadow .2s ease}
+.ttb.open{opacity:1;box-shadow:inset 0 0 0 2.5px var(--gc)}
+.gboard.ttt:not(:has(.ttb.open)) .ttb{opacity:1}
+.ttb.win{opacity:1;box-shadow:inset 0 0 0 3px var(--ink)}
+.ttc{aspect-ratio:1;border-radius:6px;background:var(--bg)!important}
+.ttc.last{box-shadow:inset 0 0 0 2px var(--gc)}
+.tx{font-size:clamp(13px,4.2vw,20px);font-weight:900;line-height:1}
+.tx.ghost{opacity:.45}
+.ttb.done .ttc{opacity:.35}
+.ttw{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(48px,17vw,90px);font-weight:900;line-height:1;pointer-events:none}
+/* Dots & Boxes */
+.gboard.dots{padding:4px}
+.gboard.dots svg{display:block;width:100%;height:auto}
+.dl{stroke:color-mix(in srgb,var(--ink) 14%,transparent);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 9}
+.dl.on{stroke-width:8;stroke-dasharray:none}
+.dl.last{stroke-width:10}
+.dl.ghost{stroke-width:8;stroke-dasharray:none;opacity:.5}
+.dhit{stroke:transparent;stroke-width:28;cursor:pointer}
+.dd{fill:var(--ink)}
+.dbx{opacity:.35}
+.gact{margin-top:16px}
+.gact .btn:disabled{opacity:.5}
 </style>
 </head>
 <body>
@@ -1154,6 +1238,7 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
       <a href="#habits" class="tab-link" data-tab="habits"><i class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c.9 3.4 5.3 5.6 5.3 10.3a5.3 5.3 0 0 1-10.6 0c0-2.5 1.3-4 2.6-5.3.2 1.7 1 2.8 2.2 3.2-.1-3-.5-5.7.5-8.2z"/></svg></i><span class="tabbar-label">Habits</span></a>
       <a href="#meals" class="tab-link" data-tab="meals"><i class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM9 7c0-1.5 1-1.5 1-3M13 7c0-1.5 1-1.5 1-3"/></svg></i><span class="tabbar-label">Meals</span></a>
       <a href="#lists" class="tab-link" data-tab="lists"><i class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1.1"/><circle cx="4.8" cy="12" r="1.1"/><circle cx="4.8" cy="17.5" r="1.1"/></svg></i><span class="tabbar-label">Lists</span></a>
+      <a href="#games" class="tab-link" data-tab="games" aria-label="Games"><i class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.3" r=".9"/><circle cx="17.3" cy="13.8" r=".9"/></svg><span class="tbadge" id="gmBadge" hidden></span></i><span class="tabbar-label">Games</span></a>
       <a href="#family" class="tab-link" data-tab="family"><i class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 14.6c2.3.2 4 1.6 4.5 4.4"/></svg></i><span class="tabbar-label">Family</span></a>
         </nav>
       </div>
@@ -1353,7 +1438,7 @@ async function unlock(){
 const CONFIRM_Q = { lock: 'Sign out of Tandem on this phone?', pushOff: 'Turn off notifications on this phone?', chDelCmt: 'Delete this comment?',
   evDropDay: 'Remove just this day from the event?', delEvent: 'Delete this event?',
   delCountdown: 'Delete this countdown?', chDayDel: 'Delete this day’s video?', delMember: 'Delete this person? Their habits go too.', delList: 'Delete this list and everything on it?',
-  delHabit: 'Delete this habit and its history?', chDelete: 'Delete this challenge and all its videos?' };
+  delHabit: 'Delete this habit and its history?', gmReset: 'Start this game over? The board is cleared and whoever went second goes first.', chDelete: 'Delete this challenge and all its videos?' };
 function armed(b){ // asks first with a native-style action sheet; the action runs when they confirm
   if(b.dataset.ok){ delete b.dataset.ok; return true; }
   const act = b.dataset.act, label = (b.getAttribute('aria-label') || b.textContent || 'Delete').trim();
@@ -1434,7 +1519,7 @@ function lookPicker(){
 /* ---------- UI state ---------- */
 const st = {
   tab: 'cal', calMode: 'week', cursor: today(), selected: today(), filter: new Set(),
-  choreDate: today(), showAllHabits: false, chView: 'cal', mealWeek: today(), listId: null, itemWho: null
+  choreDate: today(), showAllHabits: false, chView: 'cal', mealWeek: today(), listId: null, itemWho: null, game: null, gSel: null
 };
 let sheet = null; // {kind, ...}
 
@@ -1571,7 +1656,7 @@ function render(){
   liveIcon(h1, h2);
   document.querySelectorAll('.tab-link[data-tab]').forEach(b => { const on = b.dataset.tab === st.tab; b.classList.toggle('tab-link-active', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
   $('#tabbar').hidden = mode === 'locked' || mode === 'loading';
-  NAV = { title: 'Tandem', add: null, large: true, back: false };
+  NAV = { title: 'Tandem', add: null, large: true, back: false, backAct: '', backLabel: '' };
 
   const view = $('#view');
   // keep focus and typing intact across re-renders
@@ -1588,10 +1673,11 @@ function render(){
           <div class="skeleton-block skeleton-effect-wave sk-big"></div>
         </div>`;
   else if(!S.members.size && st.tab !== 'family') html = viewWelcome();
-  else html = ({ cal: viewCal, habits: viewHabits, meals: viewMeals, lists: viewLists, family: viewFamily })[st.tab]();
+  else html = ({ cal: viewCal, habits: viewHabits, meals: viewMeals, lists: viewLists, games: viewGames, family: viewFamily })[st.tab]();
   drawPhotoCss();
   patchView(view, html);
   drawNav();
+  gmBadge();
   measureTabbar();
 
   if(keep){ const el = document.getElementById(keep.id); if(el){ el.value = keep.v; el.focus({preventScroll:true}); try{ el.setSelectionRange(keep.s, keep.e); }catch(e){} } }
@@ -1607,8 +1693,10 @@ function drawNav(){
   $('#nav').classList.toggle('navbar-large', large); $('#scroller').classList.toggle('page-with-navbar-large', large);
   $('#app').classList.toggle('on-today', mode === 'synced' || mode === 'offline' ? NAV.large === false : false);
   if(!$('#brand').firstChild) $('#brand').innerHTML = logoMark('navlogo');
-  const back = !!NAV.back && st.tab === 'cal' && (mode === 'synced' || mode === 'offline');
+  const back = !!NAV.back && (st.tab === 'cal' || st.tab === 'games') && (mode === 'synced' || mode === 'offline');
   $('#brand').hidden = back; $('#navBack').hidden = !back;
+  const nb = $('#navBack'), bAct = NAV.backAct || 'calHome', bLbl = NAV.backLabel || 'Today';
+  if(nb.dataset.act !== bAct){ nb.dataset.act = bAct; nb.querySelector('span').textContent = bLbl; nb.setAttribute('aria-label', 'Back to ' + bLbl); }
   const a = NAV.add;
   const html = a ? `<button class="nav-add ${a.fab ? 'has-fab' : ''}" data-act="${a.act}" ${a.date ? `data-date="${a.date}"` : ''} aria-label="${esc(a.label)}">${icon.plusSq}</button>` : '';
   if($('#navActs').innerHTML !== html) $('#navActs').innerHTML = html;
@@ -2989,6 +3077,291 @@ function viewLists(){
   </div>`;
 }
 
+/* ---------- Games: two-player, turn-based, play a move whenever you have a minute ----------
+   Each game is one record in the rewards tab ("__gm_<game>"), like the other app settings, so the
+   server needs no changes. Only the person whose turn it is can move, so the two phones never fight. */
+const GM_PREFIX = '__gm_';
+const GAMES = {
+  c4:   { name:'Connect 4', emo:'🔴', c:'var(--lc0)', how:'Drop a disc in a column. Four in a row (across, up, or diagonal) wins.' },
+  dots: { name:'Dots & Boxes', emo:'✏️', c:'var(--lc1)', how:'Draw one line a turn. Close a box to claim it and go again. Most boxes wins.' },
+  ttt:  { name:'Ultimate Tic-Tac-Toe', short:'Ultimate TTT', emo:'❌', c:'var(--lc3)', how:'Win small boards to claim squares on the big one. The square you pick sends the other person to that board.' },
+  rev:  { name:'Reversi', emo:'⚫', c:'var(--lc2)', how:'Trap the other person’s discs between yours to flip them. Most discs when the board fills wins.' },
+};
+const GM_IDS = Object.keys(GAMES);
+const LINES3 = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const line3 = (b, who) => LINES3.find(l => l.every(i => b[i] === who)) || null;
+
+/* The rules of each game. init() is a new board, moves() the legal moves for player 0/1,
+   apply() returns the board after a move: { ...board, again (same player goes again), win, line }. */
+const DOTS_N = 4, DOTS_H = DOTS_N * (DOTS_N + 1); // a 5×5 grid of dots: 4×4 boxes, 40 lines
+const dotsBoxSides = (r, c) => [r * DOTS_N + c, (r + 1) * DOTS_N + c, DOTS_H + r * (DOTS_N + 1) + c, DOTS_H + r * (DOTS_N + 1) + c + 1];
+const dotsBoxesOf = m => { // the one or two boxes a line borders
+  const out = [];
+  if(m < DOTS_H){ const r = Math.floor(m / DOTS_N), c = m % DOTS_N; if(r > 0) out.push([r - 1, c]); if(r < DOTS_N) out.push([r, c]); }
+  else { const k = m - DOTS_H, r = Math.floor(k / (DOTS_N + 1)), c = k % (DOTS_N + 1); if(c > 0) out.push([r, c - 1]); if(c < DOTS_N) out.push([r, c]); }
+  return out;
+};
+const REV_DIRS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+function revFlips(b, i, who){
+  if(b[i] !== -1) return [];
+  const r0 = Math.floor(i / 8), c0 = i % 8, out = [];
+  REV_DIRS.forEach(([dr, dc]) => {
+    const run = []; let r = r0 + dr, c = c0 + dc;
+    while(r >= 0 && r < 8 && c >= 0 && c < 8 && b[r * 8 + c] === 1 - who){ run.push(r * 8 + c); r += dr; c += dc; }
+    if(run.length && r >= 0 && r < 8 && c >= 0 && c < 8 && b[r * 8 + c] === who) out.push(...run);
+  });
+  return out;
+}
+const revMoves = (b, who) => b.map((v, i) => i).filter(i => revFlips(b, i, who).length);
+const count = (arr, who) => arr.filter(v => v === who).length;
+const ENG = {
+  c4: {
+    init: () => ({ b: Array(42).fill(-1) }),
+    moves: g => g.b.slice(0, 7).map((v, c) => v === -1 ? c : -1).filter(c => c >= 0),
+    drop: (g, c) => { for(let r = 5; r >= 0; r--) if(g.b[r * 7 + c] === -1) return r * 7 + c; return -1; },
+    apply(g, c, who){
+      const b = g.b.slice(), i = this.drop(g, c); b[i] = who;
+      const r0 = Math.floor(i / 7), c0 = i % 7;
+      for(const [dr, dc] of [[0,1],[1,0],[1,1],[1,-1]]){
+        const ln = [i];
+        for(const s of [1, -1]){ let r = r0 + dr * s, cc = c0 + dc * s; while(r >= 0 && r < 6 && cc >= 0 && cc < 7 && b[r * 7 + cc] === who){ ln.push(r * 7 + cc); r += dr * s; cc += dc * s; } }
+        if(ln.length >= 4) return { b, win: who, line: ln, cell: i };
+      }
+      return { b, win: b.includes(-1) ? null : 'draw', cell: i };
+    },
+  },
+  dots: {
+    init: () => ({ l: Array(2 * DOTS_H).fill(-1), x: Array(DOTS_N * DOTS_N).fill(-1) }),
+    moves: g => g.l.map((v, i) => v === -1 ? i : -1).filter(i => i >= 0),
+    apply(g, m, who){
+      const l = g.l.slice(), x = g.x.slice(); l[m] = who; let made = 0;
+      dotsBoxesOf(m).forEach(([r, c]) => { if(x[r * DOTS_N + c] === -1 && dotsBoxSides(r, c).every(k => l[k] !== -1)){ x[r * DOTS_N + c] = who; made++; } });
+      if(l.includes(-1)) return { l, x, again: made > 0 };
+      const a = count(x, 0), b = count(x, 1);
+      return { l, x, win: a === b ? 'draw' : a > b ? 0 : 1 };
+    },
+  },
+  ttt: {
+    init: () => ({ b: Array(81).fill(-1), mini: Array(9).fill(-1), nb: -1 }),
+    moves: g => g.b.map((v, i) => i).filter(i => g.b[i] === -1 && g.mini[Math.floor(i / 9)] === -1 && (g.nb === -1 || Math.floor(i / 9) === g.nb)),
+    apply(g, i, who){
+      const b = g.b.slice(), mini = g.mini.slice(), B = Math.floor(i / 9), k = i % 9; b[i] = who;
+      const small = b.slice(B * 9, B * 9 + 9);
+      if(line3(small, who)) mini[B] = who; else if(!small.includes(-1)) mini[B] = 2;
+      const nb = mini[k] === -1 ? k : -1, big = line3(mini, who);
+      const out = { b, mini, nb, cell: i };
+      if(big) return { ...out, win: who, line: big };
+      if(!this.moves(out).length) return { ...out, win: 'draw' };
+      return out;
+    },
+  },
+  rev: {
+    init(){ const b = Array(64).fill(-1); b[27] = 1; b[28] = 0; b[35] = 0; b[36] = 1; return { b }; },
+    moves: (g, who) => revMoves(g.b, who),
+    apply(g, i, who){
+      const b = g.b.slice(), fl = revFlips(b, i, who); b[i] = who; fl.forEach(k => b[k] = who);
+      const out = { b, cell: i, flips: fl };
+      if(revMoves(b, 1 - who).length) return out;
+      if(revMoves(b, who).length) return { ...out, again: true, pass: true }; // the other person has no move: go again
+      const a = count(b, 0), z = count(b, 1);
+      return { ...out, win: a === z ? 'draw' : a > z ? 0 : 1 };
+    },
+  },
+};
+
+const gmRec = g => S.rewards.get(GM_PREFIX + g) || null;
+const gmLive = r => !!r && r.win == null;
+const gmTurnId = r => gmLive(r) ? r.p[r.turn] : null;
+const gmOther = me => members().find(m => !me || m.id !== me.id) || null;
+function gmMyTurns(){
+  const me = meMember(); if(!me) return 0;
+  return GM_IDS.filter(g => gmTurnId(gmRec(g)) === me.id).length;
+}
+/* the game as it's shown: a saved one, or a fresh board nobody has played on yet */
+function gmView(g){
+  const r = gmRec(g); if(r) return r;
+  const me = meMember(), o = gmOther(me);
+  return { fresh: true, ...ENG[g].init(), p: [me?.id || '', o?.id || ''], turn: 0, n: 0, wins: {}, draws: 0 };
+}
+function gmStatus(g, r, me){
+  const name = id => (mem(id)?.name || 'Them');
+  if(r.fresh) return { t: 'New game. You go first', who: me?.id };
+  if(r.win === 'draw') return { t: 'It’s a tie', done: true };
+  if(r.win != null){ const w = r.p[r.win]; return { t: w === me?.id ? 'You won!' : `${name(w)} won`, who: w, done: true, won: true }; }
+  const t = r.p[r.turn];
+  return { t: t === me?.id ? 'Your move' : `${name(t)}’s move`, who: t, mine: t === me?.id };
+}
+
+function gmTile(g){
+  const G = GAMES[g], me = meMember(), r = gmView(g), s = gmStatus(g, r, me), w = s.who ? mem(s.who) : null;
+  return `<button class="ltile on gtile ${s.mine ? 'mine' : ''}" data-act="gmOpen" data-g="${g}" style="--lc:${G.c}" aria-label="${esc(G.name)}. ${esc(s.t)}">
+    <span class="lt-emo" aria-hidden="true">${G.emo}</span>
+    <span class="gt-who">${w ? `${s.won ? '<i aria-hidden="true">🏆</i>' : ''}${avatar(w)}` : ''}</span>
+    <span class="lt-n gt-n">${esc(G.short || G.name)}</span>
+    <span class="gt-s">${s.mine ? '<span class="gt-dot" aria-hidden="true"></span>' : ''}${esc(s.t)}</span></button>`;
+}
+function viewGames(){
+  NAV.title = 'Games'; NAV.add = null;
+  const ms = members();
+  if(ms.length < 2) return `<div class="wrap"><div class="tcard emptyart"><span class="chempty-emo" aria-hidden="true">🎲</span>
+    <p class="empty" style="margin:0">Games are for two. Add the second person in Family, then come back to play.</p></div></div>`;
+  if(st.game && GAMES[st.game]) return viewGame(st.game);
+  const me = meMember(), mine = gmMyTurns();
+  return `<div class="wrap">
+    <p class="lh-sub g-sub">${!me ? 'Tap a game to start.' : mine ? `It’s your move in ${mine === 1 ? '1 game' : mine + ' games'}.` : 'No moves waiting on you.'}</p>
+    <div class="ltiles gtiles">${GM_IDS.map(gmTile).join('')}</div>
+    <p class="foot">Take your turn whenever you like. The other phone picks it up within a few seconds.</p>
+  </div>`;
+}
+
+function gmBoard(g, r, canMove, sel){
+  const me = r.p.indexOf(meMember()?.id), col = i => `var(--gp${i})`;
+  const legal = canMove ? new Set(ENG[g].moves(r, r.turn)) : new Set();
+  const lineSet = new Set(r.line || []), last = r.last ? r.last.cell : -1;
+  const disc = (v, i, extra = '') => v === -1 ? '' : `<i class="gd ${lineSet.has(i) ? 'win' : ''} ${i === last && !lineSet.size ? 'last' : ''} ${extra}" style="--d:${col(v)}"></i>`;
+  if(g === 'c4'){
+    const land = sel != null ? ENG.c4.drop(r, sel) : -1;
+    let html = '';
+    for(let c = 0; c < 7; c++){
+      let cells = '';
+      for(let rr = 0; rr < 6; rr++){ const i = rr * 7 + c; cells += `<span class="c4h">${i === land ? `<i class="gd ghost" style="--d:${col(r.turn)}"></i>` : disc(r.b[i], i)}</span>`; }
+      html += `<button class="c4col ${sel === c ? 'sel' : ''}" data-act="gmTap" data-m="${c}" ${legal.has(c) ? '' : 'disabled'} aria-label="Column ${c + 1}">${cells}</button>`;
+    }
+    return `<div class="gboard c4">${html}</div>`;
+  }
+  if(g === 'rev'){
+    let html = '';
+    for(let i = 0; i < 64; i++){
+      const ok = legal.has(i);
+      html += `<button class="rvc" data-act="gmTap" data-m="${i}" ${ok ? '' : 'disabled'} aria-label="Row ${Math.floor(i / 8) + 1}, column ${i % 8 + 1}${ok ? ', you can play here' : ''}">${
+        i === sel ? `<i class="gd ghost" style="--d:${col(r.turn)}"></i>` : r.b[i] !== -1 ? disc(r.b[i], i, (r.last && r.last.flips || []).includes(i) ? 'flip' : '') : ok ? '<i class="rv-ok"></i>' : ''}</button>`;
+    }
+    return `<div class="gboard rev">${html}</div>`;
+  }
+  if(g === 'ttt'){
+    const mark = (v, cls = '') => v === 0 ? `<b class="tx ${cls}" style="color:${col(0)}">✕</b>` : v === 1 ? `<b class="tx ${cls}" style="color:${col(1)}">◯</b>` : '';
+    const bigLine = new Set(r.line || []);
+    let html = '';
+    for(let B = 0; B < 9; B++){
+      let cells = '';
+      for(let k = 0; k < 9; k++){ const i = B * 9 + k, ok = legal.has(i);
+        cells += `<button class="ttc ${i === last ? 'last' : ''}" data-act="gmTap" data-m="${i}" ${ok ? '' : 'disabled'} aria-label="Board ${B + 1}, square ${k + 1}">${i === sel ? mark(r.turn, 'ghost') : mark(r.b[i])}</button>`; }
+      const won = r.mini[B], open = canMove && won === -1 && (r.nb === -1 || r.nb === B);
+      html += `<div class="ttb ${open ? 'open' : ''} ${won !== -1 ? 'done' : ''} ${bigLine.has(B) ? 'win' : ''}">${cells}${won === 0 || won === 1 ? `<span class="ttw" style="color:${col(won)}">${won === 0 ? '✕' : '◯'}</span>` : ''}</div>`;
+    }
+    return `<div class="gboard ttt">${html}</div>`;
+  }
+  // dots & boxes, drawn as a picture: lines you can tap between the dots
+  const S0 = 64, M = 18, W = S0 * DOTS_N + M * 2, P = (r0, c0) => [M + c0 * S0, M + r0 * S0];
+  let boxes = '', lines = '', dots = '';
+  for(let rr = 0; rr < DOTS_N; rr++) for(let c = 0; c < DOTS_N; c++){ const o = r.x[rr * DOTS_N + c]; if(o === -1) continue;
+    const [x, y] = P(rr, c); boxes += `<rect class="dbx" x="${x + 4}" y="${y + 4}" width="${S0 - 8}" height="${S0 - 8}" rx="8" style="fill:${col(o)}"/>`; }
+  r.l.forEach((o, m) => {
+    let a, b2;
+    if(m < DOTS_H){ const rr = Math.floor(m / DOTS_N), c = m % DOTS_N; a = P(rr, c); b2 = P(rr, c + 1); }
+    else { const k = m - DOTS_H, rr = Math.floor(k / (DOTS_N + 1)), c = k % (DOTS_N + 1); a = P(rr, c); b2 = P(rr + 1, c); }
+    const xy = `x1="${a[0]}" y1="${a[1]}" x2="${b2[0]}" y2="${b2[1]}"`;
+    const st0 = o !== -1 ? `class="dl on ${m === last ? 'last' : ''}" style="stroke:${col(o)}"` : m === sel ? `class="dl ghost" style="stroke:${col(r.turn)}"` : 'class="dl"';
+    lines += `<line ${xy} ${st0}/>`;
+    if(legal.has(m)) lines += `<line ${xy} class="dhit" data-act="gmTap" data-m="${m}"/>`;
+  });
+  for(let rr = 0; rr <= DOTS_N; rr++) for(let c = 0; c <= DOTS_N; c++){ const [x, y] = P(rr, c); dots += `<circle cx="${x}" cy="${y}" r="6" class="dd"/>`; }
+  return `<div class="gboard dots"><svg viewBox="0 0 ${W} ${W}" role="img" aria-label="Dots and boxes board">${boxes}${lines}${dots}</svg></div>`;
+}
+function gmScore(g, r){
+  if(g === 'dots') return r.p.map((_, i) => count(r.x, i));
+  if(g === 'rev') return r.p.map((_, i) => count(r.b, i));
+  return null;
+}
+function viewGame(g){
+  const G = GAMES[g], me = meMember(), r = gmView(g), s = gmStatus(g, r, me);
+  NAV.title = G.short || G.name; NAV.back = true; NAV.backAct = 'gmBack'; NAV.backLabel = 'Games';
+  const canMove = !!me && (r.fresh || s.mine);
+  const sel = canMove && st.gSel && st.gSel.g === g ? st.gSel.m : null;
+  const score = gmScore(g, r), ps = r.p.map(id => mem(id));
+  const pl = (m, i) => { const turn = !s.done && r.p[r.turn] === m?.id, won = r.win === i;
+    return `<div class="gpl ${turn ? 'turn' : ''} ${won ? 'won' : ''}" style="--c:${m ? esc(m.color) : 'var(--muted)'}">
+      <span class="gpl-av">${m ? avatar(m, 'lg') : '<span class="av lg ghost"></span>'}<i class="gpl-pc" style="--d:var(--gp${i})">${g === 'ttt' ? (i ? '◯' : '✕') : ''}</i></span>
+      <span class="gpl-n">${m ? esc(m.id === me?.id ? 'You' : m.name) : 'Player'}</span>
+      <span class="gpl-s">${score ? score[i] : ((r.wins || {})[m?.id] || 0) + (((r.wins || {})[m?.id] || 0) === 1 ? ' win' : ' wins')}</span></div>`; };
+  const pass = r.last && r.last.pass && s.mine ? `<p class="g-note">${esc(mem(r.p[1 - r.turn])?.name || 'They')} had no moves, so it’s your turn again.</p>` : '';
+  const again = r.last && r.last.again && !r.last.pass && s.mine && g === 'dots' ? '<p class="g-note">You closed a box. Go again!</p>' : '';
+  const nb = g === 'ttt' && canMove && !s.done ? `<p class="g-note">${r.nb === -1 ? 'Play in any open board.' : 'Play in the highlighted board.'}</p>` : '';
+  const ago0 = r.at && !r.fresh ? ` · ${ago(r.at)}` : '';
+  const actions = s.done
+    ? `<button class="btn" data-act="gmNew" data-g="${g}">Play again</button>`
+    : canMove ? `<button class="btn" data-act="gmPlay" data-g="${g}" ${sel == null ? 'disabled' : ''}>${sel == null ? 'Pick a spot' : 'Play here'}</button>`
+    : `<button class="btn ghost" data-act="gmCheck" data-g="${g}">Waiting on ${esc(mem(r.p[r.turn])?.name || 'them')}…</button>`;
+  return `<div class="wrap game" style="--gc:${G.c};--gp0:${ps[0] ? esc(ps[0].color) : 'var(--lc0)'};--gp1:${ps[1] ? esc(ps[1].color) : 'var(--lc1)'}">
+    <div class="gplayers">${pl(ps[0], 0)}<span class="gvs">vs</span>${pl(ps[1], 1)}</div>
+    <p class="gstat ${s.mine ? 'mine' : ''}">${s.who && mem(s.who) ? avatar(mem(s.who), 'sm') : ''}<b>${esc(s.t)}</b><small>${r.fresh ? '' : `Move ${r.n}${ago0}`}</small></p>
+    ${pass}${again}${nb}
+    ${gmBoard(g, r, canMove && !s.done, sel)}
+    <div class="actions gact">${actions}</div>
+    <p class="foot">${esc(G.how)}${r.draws ? ` · Ties so far: ${r.draws}` : ''}</p>
+    ${!r.fresh && !s.done ? `<div class="grp" style="margin-top:14px"><button class="row signout" data-act="gmReset" data-g="${g}"><span class="grow">Start over</span></button></div>` : ''}
+  </div>`;
+}
+
+function gmTap(g, m){
+  if(!meMember()) return needMe(() => render());
+  if(st.gSel && st.gSel.g === g && st.gSel.m === m){ st.gSel = null; gmPlay(g, m); } // a second tap on the same spot plays it
+  else st.gSel = { g, m };
+  render();
+}
+function gmPlay(g, m){
+  const me = needMe(() => render()); if(!me) return;
+  const r0 = gmView(g), other = gmOther(me);
+  if(!other){ toast('Add the second person in Family first.'); return; }
+  const r = r0.fresh ? { ...r0, p: [me.id, other.id], fresh: undefined } : r0;
+  if(!gmLive(r) || r.p[r.turn] !== me.id){ toast('It’s not your turn yet.'); return; }
+  if(!ENG[g].moves(r, r.turn).includes(m)){ toast('You can’t play there.'); return; }
+  const who = r.turn, res = ENG[g].apply(r, m, who);
+  const { win, line, again, pass, cell, flips, ...board } = res;
+  const next = { p: r.p, wins: { ...(r.wins || {}) }, draws: r.draws || 0, ...board, n: (r.n || 0) + 1, at: Date.now(), by: me.id,
+    turn: win != null || again ? who : 1 - who, win: win ?? null, last: { cell: cell ?? m, again: !!again, pass: !!pass, flips: flips || [] } };
+  if(line) next.line = line;
+  if(win === 'draw') next.draws++;
+  else if(win != null) next.wins[r.p[win]] = (next.wins[r.p[win]] || 0) + 1;
+  delete next.fresh;
+  st.gSel = null;
+  try { navigator.vibrate && navigator.vibrate(win != null ? [20, 40, 20] : 10); } catch(e){}
+  put('rewards', GM_PREFIX + g, next);
+  if(win === 'draw') toast('It’s a tie!');
+  else if(win != null) setTimeout(() => party('You won!', GAMES[g].name, 'confetti', me.color), 250);
+}
+function gmNew(g){ // a rematch: the person who went second last time goes first, and the win tally carries over
+  const me = needMe(() => render()); if(!me) return;
+  const r = gmRec(g), other = gmOther(me); if(!other) return;
+  const p = r ? [r.p[1], r.p[0]] : [me.id, other.id];
+  st.gSel = null;
+  put('rewards', GM_PREFIX + g, { ...ENG[g].init(), p, turn: 0, n: 0, win: null, wins: r ? r.wins || {} : {}, draws: r ? r.draws || 0 : 0, at: Date.now(), by: me.id });
+}
+function gmOpen(g){
+  st.game = g; st.gSel = null; gmHist = histPush({ tandemGame: 1 }) || gmHist;
+  render(); toTop();
+}
+let gmHist = false;
+function gmClose(fromBack){
+  st.game = null; st.gSel = null;
+  if(gmHist && fromBack !== true){ gmHist = false; histBack(); } else gmHist = false;
+  render(); toTop();
+}
+// While a game is waiting on the other phone, check for their move more often (only on this tab, only while it's open)
+setInterval(() => {
+  if(st.tab !== 'games' || document.hidden || mode !== 'synced') return;
+  const me = meMember(); if(!me) return;
+  if(GM_IDS.some(g => { const t = gmTurnId(gmRec(g)); return t && t !== me.id; })) poll();
+}, 4000);
+// The red count on the Games tab: how many games are waiting on your move
+let gmBadgeN = -1;
+function gmBadge(){
+  const n = mode === 'synced' || mode === 'offline' ? gmMyTurns() : 0, el = $('#gmBadge');
+  if(!el || n === gmBadgeN) return; gmBadgeN = n;
+  el.textContent = n; el.hidden = !n;
+  const tab = el.closest('.tab-link'); if(tab) tab.setAttribute('aria-label', n ? `Games, your move in ${n}` : 'Games');
+}
+
 /* ---------- Family (like a phone's Settings: a profile card, then grouped rows) ---------- */
 function viewFamily(){
   NAV.title = 'Family'; NAV.add = { act: 'newMember', label: 'Add a person' };
@@ -3083,7 +3456,7 @@ function saveCountdown(){
 /* ---------- Notifications ----------
    The server wakes the phone; the phone's helper (sw.js) then asks the server what to show.
    It needs this phone's sign-in, so a copy is kept where the helper can read it. */
-const TABS = ['cal','habits','meals','lists','family'];
+const TABS = ['cal','habits','meals','lists','games','family'];
 let pushState = 'checking', pushSynced = false;
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isStandalone = () => navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
@@ -3264,6 +3637,7 @@ window.addEventListener('popstate', () => {
   }
   if(sheetOpen) closeSheet(true);
   else if(reel) closeReel(true);
+  else if(gmHist && st.game) gmClose(true);
 });
 let toastNow = null;
 function toast(msg){
@@ -3318,8 +3692,9 @@ document.addEventListener('click', e => {
   const tabBtn = e.target.closest('[data-tab]');
   if(tabBtn){ e.preventDefault(); if(st.tab === tabBtn.dataset.tab){
       if(st.tab === 'cal' && NAV.back){ goHome(); return; } // tapping Calendar again always brings you back to Today
+      if(st.tab === 'games' && st.game){ gmClose(); return; } // tapping Games again goes back to all the games
       $('#scroller').scrollTo({ top: 0, behavior: reducedMQ.matches ? 'auto' : 'smooth' }); return; }
-    st.tab = tabBtn.dataset.tab; const v = $('#view'); v.innerHTML = ''; render(); toTop();
+    if(st.game) gmClose(); st.tab = tabBtn.dataset.tab; const v = $('#view'); v.innerHTML = ''; render(); toTop();
     v.classList.remove('tab-in'); void v.offsetWidth; v.classList.add('tab-in');
     if(st.tab === 'family') checkPush(); return; }
   const b = e.target.closest('[data-act]'); if(!b) return;
@@ -3442,6 +3817,14 @@ document.addEventListener('click', e => {
       const copy = { ...i }; if(nx) copy.who = nx; else delete copy.who; put('items', id, copy); break; }
     case 'delItem': del('items', id); break;
     case 'clearDone': all('items').filter(i => i.listId === st.listId && i.done).forEach(i => del('items', i.id)); break;
+    // games
+    case 'gmOpen': gmOpen(b.dataset.g); break;
+    case 'gmBack': gmClose(); break;
+    case 'gmTap': if(st.game) gmTap(st.game, Number(b.dataset.m)); break;
+    case 'gmPlay': if(st.gSel && st.gSel.g === b.dataset.g){ const m = st.gSel.m; st.gSel = null; gmPlay(b.dataset.g, m); render(); } break;
+    case 'gmNew': gmNew(b.dataset.g); break;
+    case 'gmReset': if(armed(b)) gmNew(b.dataset.g); break;
+    case 'gmCheck': poll(); toast('Checking for their move…'); break;
     // family
     case 'editCeleb': celebSheet(b.dataset.k); break;
     case 'pickEffect': sheet.effect = b.dataset.e; b.parentElement.querySelectorAll('.fxopt').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); break;
