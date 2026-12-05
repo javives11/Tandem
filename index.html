@@ -2098,8 +2098,13 @@ const svg = {
 const UPL = new Map(); // "<c>_<day>" -> percent uploaded
 function pickVideo(c, n){ // pick a video already on the phone (recording straight from the app was unreliable)
   const meta = { title: $('#f-title')?.value.trim() || '', note: $('#f-note')?.value.trim() || '' };
-  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'video/*';
-  inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; if(f) uploadVideo(f, c, n, meta); });
+  document.querySelectorAll('input.vpick').forEach(x => x.remove());
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'video/*'; inp.className = 'vpick';
+  inp.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+  inp.setAttribute('aria-hidden', 'true'); inp.tabIndex = -1;
+  // iPhones can lose a file picker that isn't on the page before the video comes back, so it stays on the page until then
+  inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); if(f) uploadVideo(f, c, n, meta); });
+  document.body.appendChild(inp);
   inp.click();
 }
 function posterFrom(file){ // a small preview picture from the video itself, made on the phone
@@ -2120,15 +2125,58 @@ function posterFrom(file){ // a small preview picture from the video itself, mad
     v.src = url; v.load();
   });
 }
-function putFile(url, file, onPct){
+/* Sends the video to Google Drive in 8 MB pieces. If the signal drops or the phone pauses the app,
+   it asks Drive how much arrived and carries on from there instead of starting over. */
+const CHUNK = 8 * 1024 * 1024; // must be a multiple of 256 KB
+function putPiece(url, body, range, onLoaded){
   return new Promise((ok, fail) => {
     const x = new XMLHttpRequest(); x.open('PUT', url);
-    x.upload.onprogress = e => { if(e.lengthComputable) onPct(Math.round(e.loaded / e.total * 100)); };
-    x.onload = () => { if(x.status >= 200 && x.status < 300){ try { ok(JSON.parse(x.responseText).id); } catch(e){ fail(new Error('BAD_RESPONSE')); } } else fail(new Error('UPLOAD_' + x.status)); };
-    x.onerror = () => fail(Object.assign(new Error('NETWORK'), { code:'NETWORK' }));
-    x.send(file);
+    x.setRequestHeader('Content-Range', range);
+    x.timeout = 120000;
+    if(onLoaded) x.upload.onprogress = e => onLoaded(e.loaded);
+    x.onload = () => ok(x);
+    x.onerror = x.ontimeout = x.onabort = () => fail(Object.assign(new Error('NETWORK'), { code:'NETWORK' }));
+    x.send(body);
   });
 }
+const rangeEnd = x => { const m = /bytes=0-(\d+)/.exec(x.getResponseHeader('Range') || ''); return m ? Number(m[1]) + 1 : 0; };
+const fileId = x => { try { return JSON.parse(x.responseText).id || ''; } catch(e){ return ''; } };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const visible = () => document.hidden ? new Promise(r => { const f = () => { if(!document.hidden){ document.removeEventListener('visibilitychange', f); r(); } }; document.addEventListener('visibilitychange', f); }) : Promise.resolve();
+async function putFile(url, file, onPct){
+  const total = file.size; let at = 0, tries = 0;
+  if(!total) throw Object.assign(new Error('EMPTY'), { code:'EMPTY' });
+  while(true){
+    try {
+      const end = Math.min(at + CHUNK, total);
+      const x = await putPiece(url, file.slice(at, end, file.type), `bytes ${at}-${end - 1}/${total}`, l => onPct(Math.round((at + l) / total * 100)));
+      if(x.status === 200 || x.status === 201){ onPct(100); const id = fileId(x); if(id) return id; throw Object.assign(new Error('BAD_RESPONSE'), { code:'BAD_RESPONSE' }); }
+      if(x.status === 308){ at = x.getResponseHeader('Range') ? rangeEnd(x) : end; tries = 0; onPct(Math.round(at / total * 100)); continue; }
+      if(x.status === 404 || x.status === 410) throw Object.assign(new Error('UPLOAD_EXPIRED'), { code:'UPLOAD_EXPIRED' });
+      if(x.status >= 400 && x.status < 500) throw Object.assign(new Error('UPLOAD_' + x.status), { code:'UPLOAD_' + x.status, info:{ message: 'Google Drive said ' + x.status } });
+      throw Object.assign(new Error('NETWORK'), { code:'NETWORK' }); // 5xx: try again
+    } catch(e){
+      if(e.code !== 'NETWORK' || ++tries > 8) throw e;
+      await wait(Math.min(1000 * 2 ** tries, 20000));
+      await visible(); // the phone pauses uploads while Tandem is in the background; carry on once it's back
+      try { // ask Drive how much it already has
+        const q = await putPiece(url, null, `bytes */${total}`);
+        if(q.status === 200 || q.status === 201){ const id = fileId(q); if(id) return id; }
+        else if(q.status === 308) at = rangeEnd(q);
+        else if(q.status === 404 || q.status === 410) throw Object.assign(new Error('UPLOAD_EXPIRED'), { code:'UPLOAD_EXPIRED' });
+      } catch(q){ if(q.code === 'UPLOAD_EXPIRED') throw q; }
+    }
+  }
+}
+/* Keeps the screen from dimming while a video gets ready and uploads (iPhones stop uploads when the screen locks). */
+let wakeLock = null;
+async function stayAwake(on){
+  try {
+    if(on && !wakeLock && navigator.wakeLock){ wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
+    else if(!on && wakeLock){ const w = wakeLock; wakeLock = null; await w.release(); }
+  } catch(e){}
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden && UPL.size) stayAwake(true); });
 /* Before uploading, the phone turns the video into a standard MP4 (H.264) that plays on every phone.
    iPhones record in a newer format (HEVC .MOV) that many Android phones can't play straight from Drive,
    which is when Drive's own player (with its time bar) used to show up. Smaller files upload faster too.
@@ -2151,25 +2199,36 @@ async function playableVideo(file, onPct){
     const codec = await vt.getCodec(), mime = await input.getMimeType();
     if(codec === 'avc' && /^video\/mp4/.test(mime) && file.size <= 40 * 1024 * 1024) return file; // already plays everywhere
     const dur = (await input.getDurationFromMetadata()) || (await input.computeDuration());
-    if(dur > 300) return file; // over 5 minutes: too much for the phone's memory, so upload as it is
+    if(dur > 300 || file.size > 600 * 1024 * 1024) return file; // too much for the phone's memory, so upload as it is
     const w = await vt.getDisplayWidth(), h = await vt.getDisplayHeight(), long = Math.max(w, h);
     const video = { codec: 'avc', bitrate: M.QUALITY_MEDIUM, forceTranscode: true };
     if(long > 1280){ if(h > w) video.height = 1280; else video.width = 1280; }
     const output = new M.Output({ format: new M.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new M.BufferTarget() });
     const conv = await M.Conversion.init({ input, output, video, showWarnings: false });
     if(!conv.isValid || conv.discardedTracks.some(d => d.reason !== 'discarded_by_user')) return file; // never drop the sound
-    conv.onProgress = p => onPct(p);
-    await conv.execute();
+    /* iPhones sometimes stall partway through (or are much slower than expected). If it stops moving
+       for 25 seconds, or takes longer than the video is long plus 90 seconds, give up and upload the original. */
+    let moved = Date.now(), timedOut = false;
+    conv.onProgress = p => { moved = Date.now(); onPct(p); };
+    const started = Date.now(), limit = (dur + 90) * 1000;
+    const dog = setInterval(() => {
+      if(document.hidden){ moved = Date.now(); return; } // paused in the background isn't a stall
+      if(Date.now() - moved > 25000 || Date.now() - started > limit){ timedOut = true; clearInterval(dog); conv.cancel().catch(() => {}); }
+    }, 1000);
+    try { await conv.execute(); } finally { clearInterval(dog); }
+    if(timedOut) return file;
     const buf = output.target.buffer; if(!buf || !buf.byteLength) return file;
     return new File([buf], file.name.replace(/\.\w+$/, '') + '.mp4', { type: 'video/mp4' });
-  } catch(e){ console.warn('Uploading the original video, conversion was skipped:', e); return file; }
+  } catch(e){ console.warn('Uploading the original video, conversion was skipped:', e); onPct(1); return file; }
 }
 async function uploadVideo(file, c, n, meta = {}){
   const me = meMember(), ch = chGet(c), key = c + '_' + n; if(!me || !ch) return;
   if(file.type && !file.type.startsWith('video/')){ toast('That isn’t a video.'); return; }
   if(UPL.has(key)){ toast('Day ' + n + ' is already uploading.'); return; }
   if(sheet) closeSheet();
-  UPL.set(key, 0); render(); toast(`Getting Day ${n} ready to post. You can keep using the app.`);
+  UPL.set(key, 0); render(); toast(`Getting Day ${n} ready to post. Keep Tandem open until it’s done.`);
+  stayAwake(true);
+  let stage = 'prepare';
   try {
     const thumb = await posterFrom(file);
     let last = 0;
@@ -2178,14 +2237,18 @@ async function uploadVideo(file, c, n, meta = {}){
     const ext = (up.name.match(/\.\w+$/) || ['.mp4'])[0];
     const type = /quicktime|x-m4v/.test(up.type) ? 'video/mp4' : (up.type || 'video/mp4');
     const body = up.type === type ? up : new Blob([up], { type });
+    stage = 'start';
     const s = await api('video', { step:'start', name: `${ch.title} - ${me.name} - Day ${n}${ext}`, type, size: up.size, origin: location.origin });
+    if(!s || !s.url) throw Object.assign(new Error('NO_UPLOAD_LINK'), { code:'NO_UPLOAD_LINK', info:{ message:'Google didn’t give an upload link' } });
+    stage = 'upload';
     const id = await putFile(s.url, body, p => step(30 + Math.round(p * .7)));
+    stage = 'finish';
     await api('video', { step:'done', id });
     LOCAL.set(id, URL.createObjectURL(up));
     const old = chVid(c, n);
     put('rewards', `__chv_${c}_${n}`, { drive: id, thumb, title: meta.title || '', note: meta.note || '', by: me.id, at: Date.now() });
     if(old && old.drive && old.drive !== id) api('video', { step:'trash', id: old.drive }).catch(() => {});
-    UPL.delete(key);
+    UPL.delete(key); if(!UPL.size) stayAwake(false);
     chDidItQuiet(c, n, me); // posting a day's video counts as doing that day
     const len = chLen(c); let allDone = true; for(let d = 1; d <= len; d++) if(!S.rewards.has(`__chx_${c}_${d}_${me.id}`)) allDone = false;
     const sub = `${ch.emoji ? ch.emoji + ' ' : ''}${ch.title}`;
@@ -2193,11 +2256,15 @@ async function uploadVideo(file, c, n, meta = {}){
     else if(celebSet('chPost').on) celebrate('chPost', { name: me.name, thing: `Day ${n}`, color: me.color, sub });
     else toast(`Day ${n} is posted.`);
   } catch(e){
-    UPL.delete(key); render();
+    UPL.delete(key); if(!UPL.size) stayAwake(false); render();
+    console.warn('Video upload failed at', stage, e);
     if(isBadSession(e)) return signOut(true);
+    const where = { prepare:'getting it ready', start:'asking Google Drive for space', upload:'sending it to Google Drive', finish:'finishing up' }[stage];
     toast(e.code === 'UNKNOWN_ACTION' ? 'Your Apps Script needs the Video.gs update before recording works.'
-      : e.code === 'NETWORK' ? 'Upload stopped. Check your connection and try again.'
-      : 'Couldn’t upload that video' + (e.info && e.info.message ? ': ' + e.info.message.slice(0, 80) : '. Try again.'));
+      : e.code === 'NETWORK' ? `Upload stopped while ${where}. Check your connection, keep Tandem open, and try again.`
+      : e.code === 'UPLOAD_EXPIRED' ? 'That upload took too long and expired. Please try again.'
+      : e.code === 'TOO_BIG' ? 'That video is too big. Videos can be up to 2 GB.'
+      : `Couldn’t upload that video (while ${where})` + (e.info && e.info.message ? ': ' + e.info.message.slice(0, 80) : e.code ? ': ' + e.code : '. Try again.'), 7000);
   }
 }
 
@@ -3644,9 +3711,9 @@ window.addEventListener('popstate', () => {
   else if(gmHist && st.game) gmClose(true);
 });
 let toastNow = null;
-function toast(msg){
+function toast(msg, ms = 3200){
   try { toastNow && toastNow.close(); } catch(e){}
-  toastNow = f7.toast.create({ text: esc(msg), position: f7.theme === 'ios' ? 'top' : 'bottom', closeTimeout: 3200, destroyOnClose: true, cssClass: 't-toast' });
+  toastNow = f7.toast.create({ text: esc(msg), position: f7.theme === 'ios' ? 'top' : 'bottom', closeTimeout: ms, destroyOnClose: true, cssClass: 't-toast' });
   toastNow.open();
 }
 
