@@ -1272,7 +1272,6 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
 .tq{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:13px 12px 13px 14px;text-align:left;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--sh1)}
 .tq .grow{flex:1;min-width:0}.tq small{display:block;margin:0 0 1px}.tq b{display:block;font-weight:700;font-size:15.5px;line-height:1.3}
 .tq-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#FF3B30}
-.nextw{width:100%;margin-top:12px}
 /* ---- month with the day under it ---- */
 .mweek{grid-template-rows:30px repeat(2,16px) 1fr;min-height:63px;row-gap:0}
 .cal-month .calbar{margin-bottom:6px}.cal-month .pager{margin-bottom:8px}
@@ -1326,7 +1325,6 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
 .calseg{margin:4px 0 12px}.calseg .button{min-height:38px;font-weight:700}
 .cal .pager .avfilter{margin-left:4px;flex:none;max-width:40%}.cal .pager b{font-size:17px}
 .cal .hero-t.slim{margin-top:0}
-.nextw svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;margin-left:6px}.nextw{display:flex;align-items:center;justify-content:center}
 .m2-a{margin:0 10px 10px;min-height:36px;padding:0 8px 0 13px;border:0;border-radius:99px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--accent) 13%,var(--surface))}.m2-a .chev-r{stroke:currentColor}
 .m2-a:active{transform:scale(.96)}
 .m2-chev{position:absolute;right:10px;top:14px}
@@ -2069,7 +2067,7 @@ function eventsOn(d){
   // plain one-day events are looked up by date; only repeating and several-day ones need checking
   const ix = cached('evdays', S.events, () => { const by = new Map(), rest = []; all('events').forEach(ev => { if(evDates(ev) || (ev.repeat && ev.repeat !== 'none')) rest.push(ev); else { if(!by.has(ev.date)) by.set(ev.date, []); by.get(ev.date).push(ev); } }); return { by, rest }; });
   return [...(ix.by.get(d) || []), ...ix.rest.filter(ev => occurs(ev, d))].filter(ev => {
-    if(!st.filter.size) return true;
+    if(!st.filter.size || st.calMode === 'today') return true; // Today has no filter buttons, so it always shows everyone
     return (ev.memberIds||[]).some(id => st.filter.has(id));
   }).sort((x,y) => (y.allDay?1:0)-(x.allDay?1:0) || (x.start||'').localeCompare(y.start||''));
 }
@@ -3548,8 +3546,7 @@ function viewCal(){
   NAV.title = ''; NAV.large = false;
   let html;
   if(st.calMode === 'today'){
-    html = todayHero(t) + todayGlance(t) + countdownStrip() +
-      `<section class="sec">${secHead('Coming up', calFilter())}${dayList([1,2,3,4,5,6].map(i => addDays(t, i)))}<button class="btn ghost nextw" data-act="calNext">See next week${icon.right}</button></section>`;
+    html = todayHero(t) + todayGlance(t) + countdownStrip(); // the days ahead live on Week
   } else if(st.calMode === 'week'){
     const ws = fromToday(st.cursor), we = addDays(ws, 6), a = parse(ws), b = parse(we);
     html = nav(`${MON[a.getMonth()]} ${a.getDate()} – ${a.getMonth()!==b.getMonth()?MON[b.getMonth()]+' ':''}${b.getDate()}`, ws === t) + dayList([0,1,2,3,4,5,6].map(i => addDays(ws, i)));
@@ -4941,7 +4938,6 @@ document.addEventListener('click', e => {
       render(); toTop(); slide(to > from ? 1 : -1, '#calbody'); break; }
     case 'calPrev': case 'calNext': {
       const n = act === 'calPrev' ? -1 : 1;
-      if(st.calMode === 'today'){ st.calMode = 'week'; st.cursor = addDays(today(), 7); render(); toTop(); slide(1, '#calbody'); break; }
       if(st.calMode === 'week') st.cursor = fromToday(addDays(fromToday(st.cursor), 7*n));
       else { const d = parse(st.cursor); st.cursor = ymd(new Date(d.getFullYear(), d.getMonth()+n, 1)); st.selected = st.cursor; }
       render(); slide(n, '#calbody'); break; }
