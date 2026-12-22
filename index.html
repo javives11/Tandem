@@ -735,8 +735,12 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
 .sec{margin-top:28px}
 .sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 4px 10px;min-height:36px}
 .sec-h h2{margin:0;font-family:var(--font-head);font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.15;min-width:0}
-.sec-a{flex:none;font-size:15px;font-weight:600;color:var(--accent);min-height:40px;padding:0 4px}
-.sec-a:active{opacity:.5}
+/* small buttons beside a heading or in a row: a tinted pill, so they read as something to tap */
+.sec-a,.tlink{flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:0 13px;border-radius:99px;font-size:14px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--surface));white-space:nowrap;transition:transform .12s ease,background-color .15s ease}
+.sec-a::after,.tlink::after{content:"";position:absolute;inset:-6px -4px}
+.sec-a svg,.tlink svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.sec-a svg.up{transform:rotate(180deg)}
+.sec-a:active,.tlink:active{transform:scale(.95);background:color-mix(in srgb,var(--accent) 24%,var(--surface))}
 .grp{background:var(--surface);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh1)}
 .grp.pad{padding:14px 16px}
 .grp>.row{position:relative;padding:10px 14px 10px 16px;min-height:62px;border-top:0;gap:12px}
@@ -1106,7 +1110,8 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
 .qkind{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;border-radius:99px;background:rgba(255,255,255,.22);font-size:13.5px;font-weight:700}
 .qkind i{font-style:normal}
 .qcard .btn{width:100%;flex:none;background:#fff;color:#2A2238}
-.qswap{align-self:center;min-height:44px;margin:-6px 0 -10px;padding:0 12px;color:#fff;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.qswap{align-self:center;min-height:42px;padding:0 18px;border-radius:99px;color:#fff;font-weight:700;font-size:15px;background:rgba(0,0,0,.2)}
+.qswap:active{transform:scale(.96)}
 .qas{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .qa{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:20px;background:color-mix(in srgb,var(--c) 11%,var(--surface));box-shadow:var(--sh1)}
 .qa .grow{flex:1;min-width:0}
@@ -1310,13 +1315,37 @@ h1,h2,h3,.section-title,.hero h1{letter-spacing:-.02em}
 .chgrid .chday.later{opacity:1!important}.calbar{min-width:0}.avfilter{min-width:0;overflow-x:auto;scrollbar-width:none;padding:3px}
 .chgrid .chday.later .chd-n{color:var(--muted)}
 .ev-n,.item-n,.sheet h2,.tq b,.uq b,.qcard h2,.lasta>b,.mini2 b,.thin b,.row .grow,.dc-t b,.listhead h2,.famcard h2,.plusrow b,.mealline b,.sec-h h2,.qa p,.chore-n,.evtitle{overflow-wrap:anywhere;min-width:0}
+.ev.over{opacity:1}.ev.over>.ev-n{color:color-mix(in srgb,var(--ink) 78%,var(--muted));font-weight:500}.ev.over::before{opacity:.4}.ev.over>.ev-w{opacity:.7} /* finished today: quieter, still easy to read */
+/* moving between screens */
+#nav:not(.navbar-large) .title-large{display:none} /* an empty title must never sit on top of what's below it */
+.sync.ok::before{display:none} /* nothing to say when everything is saved */
+#view.go-f>*,#calbody.go-f,#habbody.go-f{animation:goF .26s cubic-bezier(.2,.8,.3,1) both}
+#view.go-b>*,#calbody.go-b,#habbody.go-b{animation:goB .26s cubic-bezier(.2,.8,.3,1) both}
+@keyframes goF{from{opacity:0;transform:translateX(30px)}}@keyframes goB{from{opacity:0;transform:translateX(-30px)}}
+#view{overflow-x:clip}
+.calseg{margin:4px 0 12px}.calseg .button{min-height:38px;font-weight:700}
+.cal .pager .avfilter{margin-left:4px;flex:none;max-width:40%}.cal .pager b{font-size:17px}
+.cal .hero-t.slim{margin-top:0}
+.nextw svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;margin-left:6px}.nextw{display:flex;align-items:center;justify-content:center}
+.m2-a{margin:0 10px 10px;min-height:36px;padding:0 8px 0 13px;border:0;border-radius:99px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--accent) 13%,var(--surface))}.m2-a .chev-r{stroke:currentColor}
+.m2-a:active{transform:scale(.96)}
+.m2-chev{position:absolute;right:10px;top:14px}
+button.item-n{text-align:left;min-height:44px;font:inherit;font-weight:600;color:inherit}
+.av.ghost{display:grid;place-items:center}.av.ghost::before{content:"";width:46%;height:46%;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7' r='5'/%3E%3Cpath d='M2 23c0-6 4-9 10-9s10 3 10 9z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7' r='5'/%3E%3Cpath d='M2 23c0-6 4-9 10-9s10 3 10 9z'/%3E%3C/svg%3E") center/contain no-repeat}
+.ios .t-toast.t-undo{top:auto;bottom:calc(var(--f7-safe-area-bottom,0px) + 88px)}
+.t-undo .toast-button{color:#fff!important;font-weight:800;background:rgba(255,255,255,.2);border-radius:99px;padding:0 16px;height:34px;min-width:0;width:auto}
+.fxgrid[data-c=holidays]:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}.fxpick .tseg .button{min-width:0;padding:0 6px}
+.sc-low3{align-self:start;margin-top:65vh}
+.sc-note{color:#5E1A30;text-shadow:none;max-width:min(66vw,300px)}.sc-note b{font-size:clamp(23px,6.6vw,30px)}.sc-note :is(b,small){animation-name:scfade}
+@keyframes scfade{from{opacity:0}}
+[data-look=linen] :is(.sec-a,.tlink,.m2-a,.qswap){border-radius:8px}
 /* Habits | Challenges */
 .habseg.segmented{display:flex;width:100%;margin:4px 0 14px}
 .habseg .button{flex:1 1 0;width:50%;min-width:0;min-height:40px;font-weight:700}
 @media (max-width:350px){.chprof .chbtns .btn{font-size:13px;padding:0 6px;gap:4px}.chprof .chbtns .btn svg{width:16px;height:16px}}
 .segn{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;margin-left:6px;border-radius:10px;background:#FF3B30;color:#fff;font-size:11.5px;font-weight:800;line-height:1}
-.habseg+.sec{margin-top:0}
-.habseg~.chprof+.chprof{margin-top:16px}
+#habbody>.sec:first-child{margin-top:0}
+#habbody>.chprof+.chprof{margin-top:16px}
 .pcard .chore{min-height:50px;padding:4px 2px}
 .pcard .tick{width:30px;height:30px}
 .hstk{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;padding:0 4px}
@@ -1694,7 +1723,7 @@ function lookPicker(){
 
 /* ---------- UI state ---------- */
 const st = {
-  tab: 'cal', calMode: 'week', cursor: today(), selected: today(), filter: new Set(),
+  tab: 'cal', calMode: 'today', cursor: today(), selected: today(), filter: new Set(),
   choreDate: today(), showAllHabits: false, habTab: 'habits', mealWeek: today(), listId: null, itemWho: null, us: null, pz: {}, pzDay: '', blIdeas: 0, qMore: false, prev: 'cal', set: null
 };
 let sheet = null; // {kind, ...}
@@ -1704,17 +1733,18 @@ var pageN = 0; // how many steps the phone's own back gesture has to undo
 const TAB_NAME = { cal:'Today', habits:'Habits', lists:'Lists', us:'Us' };
 const isPage = () => st.tab === 'family' || st.tab === 'meals';
 function openPage(tab, sub){
+  dropUndo();
   if(sheet) closeSheet();
   if(st.us) usClose();
   if(!isPage()) st.prev = st.tab;
   st.tab = tab; st.set = sub || null; if(histPush({ tandemPage: 1 })) pageN++;
-  $('#view').innerHTML = ''; render(); toTop(); if(tab === 'family') checkPush();
+  $('#view').innerHTML = ''; render(); toTop(); slide(1); if(tab === 'family') checkPush();
 }
 function pageBack(fromBack){
   if(st.tab === 'family' && st.set) st.set = null; else { st.tab = st.prev || 'cal'; st.set = null; }
   if(!isPage()){ if(fromBack === true && pageN) pageN--; leavePages(); } // all the way out: no leftover back steps
   else if(pageN){ pageN--; if(fromBack !== true) histBack(); }
-  $('#view').innerHTML = ''; render(); toTop();
+  $('#view').innerHTML = ''; render(); toTop(); slide(-1);
 }
 function leavePages(){ // jumping straight to another tab
   st.set = null; if(!pageN) return; let n = pageN; pageN = 0;
@@ -1933,9 +1963,12 @@ function measureTabbar(){
 }
 window.addEventListener('resize', measureTabbar);
 try { new ResizeObserver(measureTabbar).observe($('#tabbar')); } catch(e){}
+function slide(dir, sel = '#view'){
+  const v = $(sel); if(!v || reducedMQ.matches) return; v.classList.remove('tab-in', 'go-f', 'go-b'); void v.offsetWidth; v.classList.add(dir > 0 ? 'go-f' : 'go-b');
+}
 function goHome(){ // the Today screen: this week, starting today
   if(sheet) closeSheet();
-  leavePages(); st.tab = 'cal'; st.calMode = 'week'; st.cursor = st.selected = today(); render(); toTop();
+  leavePages(); st.tab = 'cal'; st.calMode = 'today'; st.cursor = st.selected = today(); render(); toTop();
 }
 // The pull-to-refresh sign: the heart from the logo. A faint outline, with a band of your two colors that
 // travels around it while it's loading.
@@ -2020,6 +2053,7 @@ function occurs(ev, d){
   const many = evDates(ev); if(many) return many.includes(d); // hand-picked days
   if(d < ev.date) return false;
   if(ev.until && d > ev.until) return false;
+  if(Array.isArray(ev.skip) && ev.skip.includes(d)) return false; // a day you took out of a repeating event
   const a = parse(ev.date), b = parse(d);
   switch(ev.repeat){
     case 'daily': return true;
@@ -2100,7 +2134,7 @@ function drawWhen(){
   const el = $('#f-when'); if(!el) return;
   el.innerHTML = whenField();
   const many = sheet.dates.length > 1;
-  $('#f-repeat-wrap').hidden = many; $('#f-repeat-off').hidden = !many;
+  $('#f-repeat-wrap').hidden = many; $('#f-repeat-off').hidden = !many; $('#f-until-wrap').hidden = many || $('#f-repeat').value === 'none';
   const one = $('#f-onlyday'); if(one) one.hidden = !many || !sheet.dates.includes(sheet.tapped);
 }
 function eventSheet(id, date){
@@ -2108,7 +2142,7 @@ function eventSheet(id, date){
   const dates = (evDates(ev) || [ev.date]).slice().sort();
   const focus = id && date && dates.includes(date) ? date : dates[0];
   sheet = { kind:'event', id, memberIds:[...(ev.memberIds||[])], dates, multi: dates.length > 1, calOpen: false,
-    calMonth: focus.slice(0, 8) + '01', tapped: id && dates.length > 1 ? focus : null };
+    occ: id && date && dates.length < 2 && ev.repeat && ev.repeat !== 'none' ? date : null, calMonth: focus.slice(0, 8) + '01', tapped: id && dates.length > 1 ? focus : null };
   const ms = members();
   const reps = [['none','Doesn’t repeat'],['daily','Every day'],['weekly','Every week'],['biweekly','Every 2 weeks'],['monthly','Every month'],['yearly','Every year']];
   openSheet(`<h2>${id?'Edit event':'New event'}</h2>
@@ -2121,13 +2155,25 @@ function eventSheet(id, date){
     </div>
     <div class="field"><span>Who’s going</span><div class="chips">${ms.map(m => `<button class="chip ${sheet.memberIds.includes(m.id)?'on':''}" style="--c:${esc(m.color)}" data-act="pickMem" data-id="${esc(m.id)}" aria-pressed="${sheet.memberIds.includes(m.id)}">${avatar(m)}${esc(m.name)}</button>`).join('')}</div></div>
     <label class="field" id="f-repeat-wrap"><span>Repeats</span><select id="f-repeat">${reps.map(([v,l]) => `<option value="${v}" ${ev.repeat===v?'selected':''}>${l}</option>`).join('')}</select></label>
+    <label class="field" id="f-until-wrap" ${ev.repeat && ev.repeat !== 'none' ? '' : 'hidden'}><span>Last day (leave empty to repeat forever)</span><input type="date" id="f-until" value="${esc(ev.until || '')}"></label>
     <p class="note" id="f-repeat-off" hidden>Repeating is off while several days are picked.</p>
     <label class="field"><span>Notes</span><textarea id="f-notes" maxlength="1000" placeholder="Bring shin guards">${esc(ev.notes||'')}</textarea></label>
-    ${id && ev.repeat && ev.repeat!=='none' && dates.length < 2 ? '<p class="note">Changes apply to every repeat of this event.</p>' : ''}
+    ${id && ev.repeat && ev.repeat!=='none' && dates.length < 2 ? '<p class="note">Changes apply to every repeat. To take out just one day, tap Delete.</p>' : ''}
     ${sheet.tapped ? `<button class="btn ghost" id="f-onlyday" style="width:100%;margin-bottom:6px" data-act="evDropDay">Remove ${niceDate(sheet.tapped)} only</button>` : ''}
     <div class="actions">${id?'<button class="btn danger" data-act="delEvent">Delete</button>':''}<button class="btn ghost" data-act="closeSheet">Cancel</button><button class="btn" data-act="saveEvent">Save event</button></div>`);
   drawWhen();
+  $('#f-repeat').addEventListener('change', e => { $('#f-until-wrap').hidden = e.target.value === 'none'; });
   $('#f-allday').addEventListener('change', e => { $('#f-times').hidden = e.target.checked; });
+}
+function dropRepeat(id, d){ // deleting a repeating event: which part of it?
+  const ev = S.events.get(id); if(!ev) return; const done = (msg, next) => { const was = { ...ev }; if(next) put('events', id, next); else del('events', id); closeSheet(); undoToast(msg, () => put('events', id, { ...was, back: true })); };
+  const every = () => done('Deleted every one.', null);
+  f7.actions.create({ destroyOnClose: true, cssClass: 't-actions', buttons: [[
+    { text: `“${esc(ev.title)}” repeats. What should go?`, label: true },
+    { text: `Only ${niceDate(d)}`, onClick: () => done(`Skipped ${niceDate(d)}.`, { ...ev, skip: [...(ev.skip || []), d] }) },
+    { text: `${niceDate(d)} and all later ones`, onClick: () => d <= ev.date ? every() : done(`It now ends before ${niceDate(d)}.`, { ...ev, until: addDays(d, -1) }) },
+    { text: 'Every one', color: 'red', onClick: every },
+  ], [{ text: 'Cancel', bold: true }]] }).open();
 }
 function saveEvent(){
   const title = $('#f-title').value.trim();
@@ -2138,6 +2184,9 @@ function saveEvent(){
   const data = { title, date: dates[0] || today(), allDay, start: allDay?'':$('#f-start').value, end: allDay?'':$('#f-end').value,
     memberIds: sheet.memberIds, repeat: many ? 'none' : $('#f-repeat').value, notes: $('#f-notes').value.trim() };
   if(many) data.dates = dates;
+  if(data.repeat !== 'none'){ const u = $('#f-until').value, old = sheet.id && S.events.get(sheet.id);
+    if(u && u < data.date){ toast('The last day is before the first one.'); return; }
+    if(u) data.until = u; if(old && old.skip) data.skip = old.skip; }
   const isNew = !sheet.id;
   put('events', sheet.id || uid(), data); closeSheet();
   if(many && isNew) toast(`Added to ${dates.length} days.`);
@@ -2899,6 +2948,21 @@ function addItem(){
   if(st.itemWho && S.members.has(st.itemWho)) item.who = st.itemWho;
   put('items', uid(), item);
 }
+function itemEditSheet(id){
+  const i = S.items.get(id); if(!i) return; const ls = all('lists').sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  sheet = { kind:'itemEdit', id, listId: i.listId, who: i.who || null };
+  openSheet(`<h2>Edit item</h2>
+    <label class="field"><span>Item</span><input type="text" id="f-item2" value="${esc(i.text)}" maxlength="140" enterkeyhint="done" autocomplete="off"></label>
+    ${ls.length > 1 ? `<div class="field"><span>List</span><div class="chips plusl">${ls.map(l => `<button class="chip plain ${l.id === i.listId ? 'on' : ''}" data-act="itemList" data-id="${esc(l.id)}" aria-pressed="${l.id === i.listId}">${esc(l.emoji || '📝')} ${esc(l.name)}</button>`).join('')}</div></div>` : ''}
+    <div class="field"><span>Who’s it for (optional)</span><div class="chips">${members().map(p => `<button class="chip ${sheet.who === p.id ? 'on' : ''}" style="--c:${esc(p.color)}" data-act="pickWho" data-id="${esc(p.id)}" aria-pressed="${sheet.who === p.id}">${avatar(p)}${esc(p.name)}</button>`).join('')}</div></div>
+    <div class="actions"><button class="btn danger" data-act="delItem" data-id="${esc(id)}">Delete</button><button class="btn ghost" data-act="closeSheet">Cancel</button><button class="btn" data-act="itemSave">Save</button></div>`);
+}
+function itemSave(){
+  const i = sheet && S.items.get(sheet.id), text = $('#f-item2').value.trim(); if(!i){ closeSheet(); return; }
+  if(!text){ toast('Type the item, or tap Delete.'); $('#f-item2').focus(); return; }
+  const n = { ...i, text, listId: sheet.listId }; if(sheet.who) n.who = sheet.who; else delete n.who;
+  put('items', sheet.id, n); closeSheet();
+}
 function listSheet(id){
   const l = id ? { id, ...S.lists.get(id) } : { name:'', emoji:'📝' };
   sheet = { kind:'list', id };
@@ -2954,12 +3018,13 @@ const EFFECTS = {
   unite:{ name:'Two become one', emo:'💞', scene:1 }, lanterns:{ name:'Lanterns', emo:'🏮', scene:1 }, rockets:{ name:'Fireworks show', emo:'🎇', scene:1 },
   flame:{ name:'Streak flame', emo:'🔥', scene:1 }, bloom:{ name:'Garden bloom', emo:'🌷', scene:1 }, paint:{ name:'Paint splash', emo:'🎨', scene:1 },
   toss:{ name:'Confetti toss', emo:'🎊', scene:1 }, photos:{ name:'Photo burst', emo:'📸', scene:1 }, sceneRandom:{ name:'Surprise me', emo:'🎲', scene:1 },
+  christmas:{ name:'Christmas', emo:'🎄', scene:1, hol:1 }, newyear:{ name:'New Year’s', emo:'🥂', scene:1, hol:1 }, valentine:{ name:'Valentine’s', emo:'💌', scene:1, hol:1 }, halloween:{ name:'Halloween', emo:'🎃', scene:1, hol:1 },
 };
-const FX_LIST = Object.keys(EFFECTS).filter(k => k !== 'random' && !EFFECTS[k].scene), SCENE_LIST = Object.keys(EFFECTS).filter(k => EFFECTS[k].scene && k !== 'sceneRandom');
+const FX_LIST = Object.keys(EFFECTS).filter(k => k !== 'random' && !EFFECTS[k].scene), SCENE_LIST = Object.keys(EFFECTS).filter(k => EFFECTS[k].scene && !EFFECTS[k].hol && k !== 'sceneRandom');
 function effectPicker(cur){
-  const cat = EFFECTS[cur]?.scene ? 'scenes' : 'classic', grid = (c, name) => `<div class="fxgrid" role="group" aria-label="${name}" data-c="${c}" ${c === cat ? '' : 'hidden'}>${Object.entries(EFFECTS).filter(([, x]) => !!x.scene === (c === 'scenes')).map(([e, x]) =>
+  const catOf = x => x?.hol ? 'holidays' : x?.scene ? 'scenes' : 'classic', cat = catOf(EFFECTS[cur]), grid = (c, name) => `<div class="fxgrid" role="group" aria-label="${name}" data-c="${c}" ${c === cat ? '' : 'hidden'}>${Object.entries(EFFECTS).filter(([, x]) => catOf(x) === c).map(([e, x]) =>
     `<button type="button" class="fxopt ${e === cur ? 'on' : ''}" data-act="pickEffect" data-e="${e}" aria-pressed="${e === cur}"><span aria-hidden="true">${x.emo}</span>${x.name}</button>`).join('')}</div>`;
-  return `<div class="fxpick">${seg([['classic', 'Classic'], ['scenes', 'Scenes']], cat, 'fxTab', 'v')}${grid('classic', 'Classic')}${grid('scenes', 'Scenes')}</div>`;
+  return `<div class="fxpick">${seg([['classic', 'Classic'], ['scenes', 'Scenes'], ['holidays', 'Holidays']], cat, 'fxTab', 'v')}${grid('classic', 'Classic')}${grid('scenes', 'Scenes')}${grid('holidays', 'Holidays')}</div>`;
 }
 // [key, label in settings, on by default, default message, default animation, help text]
 const CELEB = [
@@ -3066,7 +3131,7 @@ function burst(cv, effect, color){
    Nothing here runs until a celebration starts, and it all stops the moment it closes. Each scene returns a
    function that draws one frame: t is seconds since it began, d is how long since the last frame (1 = 1/60 s). */
 const TAU = Math.PI * 2, clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
-const easeOut = v => 1 - Math.pow(1 - clamp01(v), 3), easeBack = v => { v = clamp01(v) - 1; return 1 + 2.7 * v * v * v + 1.7 * v * v; };
+const easeOut = v => 1 - Math.pow(1 - clamp01(v), 3), easeBack = v => { v = clamp01(v) - 1; return Math.max(0, 1 + 2.7 * v * v * v + 1.7 * v * v); }; // never a hair below zero
 const mixHex = (a, b, k) => { const p = h => { const m = /^#?([0-9a-f]{6})/i.exec(h) || [0, '888888'], n = parseInt(m[1], 16); return [n >> 16, n >> 8 & 255, n & 255]; }, A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
 const withA = (hex, a) => hex + Math.round(clamp01(a) * 255).toString(16).padStart(2, '0');
 function glowDot(color, size = 64){ // a soft light, drawn once and reused
@@ -3187,6 +3252,78 @@ const SCENES = {
         const b = H - 6 - (gy > 0 ? p.f : 0), l = 6 + (gx < -.05 ? p.f : 0), r = W - 6 - (gx > .05 ? p.f : 0); let on = false; if(p.y > b){ p.y = b; p.vy *= -.28; p.vx *= .86; on = true; } else if(p.y < 6 && gy < 0){ p.y = 6; p.vy *= -.28; on = true; } if(p.x < l){ p.x = l; p.vx *= -.4; } else if(p.x > r){ p.x = r; p.vx *= -.4; } if(on) p.va *= .7;
         x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; const s = Math.hypot(p.vx, p.vy); x.scale(1, s > .8 ? Math.cos(t * 7 + p.fl) : 1); if(p.o){ x.beginPath(); x.arc(0, 0, p.w * .5, 0, TAU); x.fill(); } else x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }); };
   },
+  /* Christmas: a tree grows, lights up in your colors, and a sleigh crosses the moon */
+  christmas({ x, W, H, c1, c2, R }){
+    const cx = W / 2, base = H * .545, th = Math.min(H * .4, W * .92), tw = th * .36, bulbs = [], cols = [c1, c2, '#FFD35C', '#FF5B5B', '#7BE0A3'], glow = cols.map(c => glowDot(c, 48)), halo = glowDot('#FFD35C', 128);
+    const tier = [[.0, .4, .5], [.2, .62, .72], [.42, .82, .9], [.64, 1, 1.08]]; // top, bottom and width of each layer
+    tier.forEach(([a, b, w], i) => { const n = 4 + i * 2; for(let k = 0; k < n; k++){ const u = (k + .5) / n; bulbs.push({ x: cx + (u - .5) * 2 * tw * w * .82, y: base - th + th * (b - .035) - Math.sin(u * Math.PI) * -th * .035, k: (k + i) % 5, at: 1.25 + i * .16 + k * .03, s: R(0, 6) }); } });
+    const flakes = Array.from({ length: 90 }, () => ({ x: R(0, W), y: R(-H, H), r: R(1, 3.4), s: R(0, 6) })), stars = Array.from({ length: 45 }, () => [R(0, W), R(0, H * .45), R(.6, 1.7), R(0, 6)]);
+    const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0A1738'); bg.addColorStop(.6, '#1D3A63'); bg.addColorStop(1, '#2C5276');
+    const hill = (y, h, c, p) => { x.fillStyle = c; x.beginPath(); x.moveTo(0, H); x.lineTo(0, y); for(let i = 0; i <= 12; i++) x.lineTo(i / 12 * W, y + Math.sin(i * .7 + p) * h); x.lineTo(W, H); x.fill(); };
+    const gifts = [[-.95, .2, c1, '#FFF3D6'], [.62, .24, c2, '#FFF3D6'], [-.55, .15, '#FFD35C', '#C43B4E'], [1.08, .15, '#7BE0A3', '#C43B4E']], mx = W * .8, my = H * .12, mr = W * .1;
+    const deer = (X, Y, s, t) => { x.save(); x.translate(X, Y); x.scale(s, s); x.lineWidth = 1.6; x.lineCap = 'round'; x.beginPath(); x.ellipse(0, 0, 7, 3.2, -.08, 0, TAU); x.fill(); x.beginPath(); x.moveTo(5, -1); x.lineTo(9, -7); x.lineTo(13, -6); const g = Math.sin(t * 13 + X) * 3; x.moveTo(-5, 2); x.lineTo(-8 - g, 8); x.moveTo(-3, 2); x.lineTo(-2 + g, 8); x.moveTo(4, 2); x.lineTo(8 + g, 7); x.moveTo(5, 2); x.lineTo(5 - g, 8); x.moveTo(9, -7); x.lineTo(7, -12); x.moveTo(8, -9.5); x.lineTo(5, -11); x.moveTo(9, -7); x.lineTo(11, -12); x.stroke(); x.restore(); };
+    return (t, d) => {
+      x.fillStyle = bg; x.fillRect(0, 0, W, H); x.fillStyle = '#fff'; stars.forEach(q => { x.globalAlpha = .4 + .4 * Math.sin(t * 2 + q[3]); x.fillRect(q[0], q[1], q[2], q[2]); }); x.globalAlpha = 1;
+      x.globalAlpha = .35; x.drawImage(halo, mx - mr * 3, my - mr * 3, mr * 6, mr * 6); x.globalAlpha = 1; x.fillStyle = '#FFF6DC'; x.beginPath(); x.arc(mx, my, mr, 0, TAU); x.fill();
+      const f = (t - 1.9) / 2.6; if(f > 0 && f < 1.15){ const X = -70 + f * (W + 190), Y = my + 8 + Math.sin(f * 7) * 7 + (1 - f) * 26; x.fillStyle = x.strokeStyle = '#141B33'; deer(X, Y, 1.05, t); deer(X - 24, Y + 2, 1.05, t + 1); x.lineWidth = 1; x.beginPath(); x.moveTo(X - 31, Y + 3); x.lineTo(X - 52, Y + 6); x.stroke(); x.beginPath(); x.moveTo(X - 76, Y - 5); x.quadraticCurveTo(X - 74, Y + 9, X - 64, Y + 9); x.lineTo(X - 52, Y + 9); x.quadraticCurveTo(X - 47, Y + 6, X - 48, Y); x.lineTo(X - 60, Y + 2); x.lineTo(X - 70, Y - 8); x.fill(); x.beginPath(); x.arc(X - 63, Y - 5, 4.6, 0, TAU); x.fill(); x.lineWidth = 1.7; x.beginPath(); x.moveTo(X - 78, Y + 13); x.lineTo(X - 48, Y + 13); x.quadraticCurveTo(X - 42, Y + 12, X - 43, Y + 7); x.stroke(); }
+      hill(H * .5, 9, '#C9DDF0', 1); hill(H * .545, 7, '#EAF3FB', 3.4);
+      x.fillStyle = '#5A3A26'; x.fillRect(cx - tw * .1, base - 4, tw * .2, th * .09);
+      tier.slice().reverse().forEach(([a, b, w], q) => { const g = easeBack((t - .15 - q * .17) / .5); if(t < .15 + q * .17) return; const y0 = base - th + th * a, y1 = base - th + th * b, hw = tw * w * g; x.fillStyle = ['#1F6B45', '#237A4E', '#288A58', '#2E9A63'][q]; x.beginPath(); x.moveTo(cx, y1 - (y1 - y0) * g); x.lineTo(cx + hw, y1); for(let k = 0; k < 6; k++){ const X = cx + hw - hw * 2 * (k + 1) / 6; x.quadraticCurveTo(X + hw / 6, y1 + th * .035, X, y1); } x.closePath(); x.fill(); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(cx - hw * .3, y1 - (y1 - y0) * g * .7); x.lineTo(cx - hw * .82, y1 - (y1 - y0) * g * .18); x.stroke(); });
+      bulbs.forEach(b => { const k = easeBack((t - b.at) / .3); if(t < b.at) return; const on = .55 + .45 * Math.sin(t * 5 + b.s); x.globalCompositeOperation = 'lighter'; x.globalAlpha = on; x.drawImage(glow[b.k], b.x - 15, b.y - 15, 30, 30); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = cols[b.k]; x.beginPath(); x.arc(b.x, b.y, 3.6 * k, 0, TAU); x.fill(); });
+      const s = easeBack((t - 1.75) / .5); if(t > 1.75){ const y = base - th - 4; x.globalCompositeOperation = 'lighter'; x.globalAlpha = .8 + .2 * Math.sin(t * 4); x.drawImage(halo, cx - 62 * s, y - 62 * s, 124 * s, 124 * s); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#FFD84D'; x.save(); x.translate(cx, y); x.rotate(Math.sin(t * 2) * .06); x.beginPath(); for(let i = 0; i < 10; i++){ const r = (i % 2 ? 7 : 16) * s, a = i * Math.PI / 5 - Math.PI / 2; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.fill(); x.restore(); }
+      gifts.forEach(([dx, z, c, r], i) => { const k = easeBack((t - 1.5 - i * .12) / .45); if(t < 1.5 + i * .12) return; const w = tw * z * 2.1 * k, X = cx + dx * tw, y = base + th * .085; x.fillStyle = c; x.fillRect(X - w / 2, y - w * .8, w, w * .8); x.fillStyle = r; x.fillRect(X - w * .08, y - w * .8, w * .16, w * .8); x.fillRect(X - w / 2, y - w * .52, w, w * .14); x.beginPath(); x.ellipse(X - w * .15, y - w * .87, w * .16, w * .09, .5, 0, TAU); x.ellipse(X + w * .15, y - w * .87, w * .16, w * .09, -.5, 0, TAU); x.fill(); });
+      const g = x.createLinearGradient(0, H * .54, 0, H * .72); g.addColorStop(0, 'rgba(16,34,64,0)'); g.addColorStop(1, 'rgba(16,34,64,.92)'); x.fillStyle = g; x.fillRect(0, H * .54, W, H);
+      x.fillStyle = '#fff'; flakes.forEach(p => { p.y += (.5 + p.r * .45) * d; if(p.y > H) p.y = -8; x.globalAlpha = .55 + p.r * .12; x.beginPath(); x.arc(p.x + Math.sin(t + p.s) * 14, p.y, p.r, 0, TAU); x.fill(); }); x.globalAlpha = 1;
+    };
+  },
+  /* New Year's: the ball drops through the countdown, then the new year lights up */
+  newyear({ x, W, H, c1, c2, R }){
+    const now = new Date(), year = String(now.getMonth() >= 6 ? now.getFullYear() + 1 : now.getFullYear()), cx = W / 2, r = Math.min(W * .15, 66), top = H * .1, end = H * .33, P = [], gold = '#FFD776', gl = glowDot(gold, 256), cols = [c1, c2, gold, '#ffffff'], font = getComputedStyle(document.body).fontFamily; let boom = 0;
+    const burst = (px, py, c) => { for(let i = 0; i < 64; i++){ const a = i / 64 * TAU, v = R(1.4, 6); P.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: i % 4 ? c : '#fff', age: 0, life: R(.9, 1.5) }); } }, next = [[2.4, .5, .3, 2], [2.75, .2, .2, 0], [3.05, .8, .22, 1], [3.5, .35, .12, 1], [3.8, .7, .13, 0], [4.2, .5, .2, 2]], strip = Array.from({ length: 70 }, () => ({ x: R(0, W), y: -R(10, H * .8), v: R(1.6, 3.6), a: R(0, 6), c: cols[Math.floor(R(0, 4))], w: R(4, 8), h: R(9, 16) }));
+    const city = []; for(let X = 0; X < W;){ const w = R(22, 48); city.push([X, w, R(H * .05, H * .17), Array.from({ length: 9 }, () => [R(.15, .8), R(.1, .9)])]); X += w; }
+    const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#090B24'); bg.addColorStop(1, '#2A1B52');
+    return (t, d) => {
+      x.fillStyle = bg; x.fillRect(0, 0, W, H); const u = clamp01(t / 2.4), y = top + (end - top) * u; x.fillStyle = '#0D0A20'; city.forEach(([X, w, h]) => x.fillRect(X, H - h, w + 1, h)); x.fillStyle = 'rgba(255,215,118,.6)'; city.forEach(([X, w, h, l]) => l.forEach(([a, b]) => x.fillRect(X + w * a, H - h * b, 2.4, 3.4)));
+      if(t < 2.4){ x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 3; x.beginPath(); x.moveTo(cx, 0); x.lineTo(cx, end + r + 30); x.stroke(); x.globalCompositeOperation = 'lighter'; x.globalAlpha = .7; x.drawImage(gl, cx - r * 2.6, y - r * 2.6, r * 5.2, r * 5.2); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+        x.fillStyle = '#5B5480'; x.beginPath(); x.arc(cx, y, r, 0, TAU); x.fill(); for(let i = -4; i <= 4; i++) for(let j = -4; j <= 4; j++){ const a = i / 5 * 1.35, b = j / 5 * 1.45 + (t * .5 % .29), X = Math.sin(b) * Math.cos(a) * r, Y = Math.sin(a) * r; if(Math.hypot(X, Y) > r * .95) continue; const s = Math.sin(i * 7.3 + j * 3.1 + t * 7); x.fillStyle = s > .55 ? '#fff' : s > 0 ? gold : s > -.5 ? c1 : c2; x.globalAlpha = .5 + .5 * Math.abs(s); const z = r * .15 * Math.cos(b) * .9; x.fillRect(X + cx - z / 2, y + Y - r * .07, z, r * .14); } x.globalAlpha = 1;
+        const k = 3 - Math.floor(t / .8), q = (t % .8) / .8; x.fillStyle = withA('#ffffff', 1 - q * .75); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${H * .15 * (1 + (1 - easeOut(q * 2)) * .5)}px ${font}`; x.fillText(k, cx, H * .55); return; }
+      if(!boom) boom = t; const k = easeBack((t - boom) / .55), f = 1 - clamp01((t - boom) / .5); while(next.length && t >= next[0][0]){ const [, a, b, c] = next.shift(); burst(W * a, H * b, cols[c]); }
+      x.globalCompositeOperation = 'lighter'; x.globalAlpha = .55; x.drawImage(gl, cx - W * .6, end - W * .5, W * 1.2, W); x.globalAlpha = 1; x.lineCap = 'round'; x.lineWidth = 2.4; for(let i = P.length - 1; i >= 0; i--){ const p = P[i]; p.age += d / 60; if(p.age > p.life){ P.splice(i, 1); continue; } const m = Math.pow(.965, d); p.vx *= m; p.vy = p.vy * m + .04 * d; p.x += p.vx * d; p.y += p.vy * d; x.globalAlpha = 1 - p.age / p.life; x.strokeStyle = p.c; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(p.x - p.vx * 3, p.y - p.vy * 3); x.stroke(); } x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+      x.save(); x.translate(cx, end + H * .03); x.scale(k, k); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${W * .31}px ${font}`; const g = x.createLinearGradient(0, -W * .13, 0, W * .13); g.addColorStop(0, '#FFF6D2'); g.addColorStop(.5, gold); g.addColorStop(1, '#D98E1F'); x.shadowColor = 'rgba(255,200,80,.6)'; x.shadowBlur = 18; x.fillStyle = g; x.fillText(year, 0, 0); x.restore();
+      strip.forEach(p => { p.y += p.v * d; x.save(); x.translate(p.x + Math.sin(t * 2 + p.a) * 12, p.y); x.rotate(p.a + t * 2); x.scale(1, Math.cos(t * 6 + p.a)); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }); if(f > 0){ x.fillStyle = withA('#ffffff', f * .85); x.fillRect(0, 0, W, H); }
+    };
+  },
+  /* Valentine's: an envelope opens and a letter slides out in a cloud of hearts */
+  valentine({ x, W, H, c1, c2, R, msg }){
+    const m = msg.getBoundingClientRect(), ew = Math.min(W * .8, 330), eh = ew * .6, cx = W / 2, ey = H * .63, lw = Math.max(m.width + 40, ew * .78), lh = m.height + 56, P = [], cols = [c1, c2, '#FF6F91', '#FFB3C6', '#D7263D'], bgH = Array.from({ length: 16 }, () => [R(0, W), R(0, H), R(9, 26), R(0, 6)]);
+    const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#FFDCE5'); bg.addColorStop(1, '#F7A9BD'); let open = false;
+    return (t, d) => {
+      x.fillStyle = bg; x.fillRect(0, 0, W, H); bgH.forEach(([X, Y, r, s]) => { x.save(); x.translate(X, Y + Math.sin(t + s) * 9); x.rotate(Math.sin(t * .7 + s) * .2); x.fillStyle = 'rgba(255,255,255,.34)'; heartShape(x, r); x.restore(); });
+      const inn = (1 - easeBack(t / .7)) * H * .6, y = ey + inn, fl = easeOut((t - .75) / .45), up = easeOut((t - 1.15) / .8), L = cx - ew / 2;
+      x.fillStyle = '#B81E3C'; x.fillRect(L, y, ew, eh); if(fl > .5){ x.fillStyle = '#C92A49'; x.beginPath(); x.moveTo(L, y); x.lineTo(cx, y - eh * .62 * (fl - .5) * 2); x.lineTo(L + ew, y); x.fill(); }
+      if(t > 1.1){ const ly = y + eh * .2 + (H / 2 - lh / 2 - (y + eh * .2)) * up; x.save(); x.shadowColor = 'rgba(120,20,50,.3)'; x.shadowBlur = 18; x.shadowOffsetY = 6; x.fillStyle = '#FFFBF5'; x.fillRect(cx - lw / 2, ly, lw, lh); x.restore(); x.strokeStyle = '#F3B9C6'; x.lineWidth = 1.5; x.strokeRect(cx - lw / 2 + 8, ly + 8, lw - 16, lh - 16); }
+      x.fillStyle = '#E23D5C'; x.beginPath(); x.moveTo(L, y); x.lineTo(cx, y + eh * .56); x.lineTo(L, y + eh); x.fill(); x.beginPath(); x.moveTo(L + ew, y); x.lineTo(cx, y + eh * .56); x.lineTo(L + ew, y + eh); x.fill(); x.fillStyle = '#F0506E'; x.beginPath(); x.moveTo(L, y + eh); x.lineTo(cx, y + eh * .44); x.lineTo(L + ew, y + eh); x.fill();
+      if(fl < .5){ x.fillStyle = '#F7657F'; x.beginPath(); x.moveTo(L, y); x.lineTo(cx, y + eh * .6 * (1 - fl * 2)); x.lineTo(L + ew, y); x.fill(); } x.save(); x.translate(cx, y + (fl < .5 ? eh * .56 * (1 - fl * 2) : eh * .56)); x.fillStyle = fl < .5 ? '#fff' : '#FFD5DE'; heartShape(x, ew * .055); x.restore();
+      if(t > 1 && !open){ open = true; for(let i = 0; i < 70; i++) P.push({ x: cx + R(-ew * .3, ew * .3), y: ey, vx: R(-3.2, 3.2), vy: R(-13, -5), r: R(6, 16), a: R(-.5, .5), c: cols[i % 5], s: R(0, 6) }); }
+      P.forEach(p => { p.vy = p.vy * Math.pow(.965, d) - .012 * d; p.vx *= Math.pow(.975, d); p.x += (p.vx + Math.sin(t * 2 + p.s) * .6) * d; p.y += p.vy * d; if(Math.abs(p.x - cx) < lw / 2 && Math.abs(p.y - H / 2) < lh / 2) return; x.save(); x.translate(p.x, p.y); x.rotate(p.a + Math.sin(t * 2 + p.s) * .15); x.globalAlpha = clamp01(1.4 - (t - 3) / 2.2); x.fillStyle = p.c; heartShape(x, p.r); x.restore(); });
+    };
+  },
+  /* Halloween: a big moon, a haunted house, bats, and pumpkins that light up */
+  halloween({ x, W, H, R }){
+    const mx = W * .5, my = H * .27, mr = Math.min(W * .3, H * .17), ground = H * .56, halo = glowDot('#FFB347', 256), lit = glowDot('#FF9A1F', 96), bats = Array.from({ length: 15 }, (_, i) => ({ a: R(0, TAU), v: R(1.4, 3.6), s: R(.6, 1.5), p: R(0, 6), at: .5 + i * .07 })), fog = Array.from({ length: 7 }, () => [R(0, W), R(.0, .07) * H, R(80, 170), R(.2, .6)]);
+    const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#160B2E'); bg.addColorStop(.55, '#4A1F5C'); bg.addColorStop(1, '#1A0D26'); const pk = [[.17, .13, 1.0], [.83, .15, 1.2], [.35, .085, 1.35], [.67, .08, 1.5]];
+    const bat = (X, Y, s, f) => { x.save(); x.translate(X, Y); x.scale(s, s); x.beginPath(); x.ellipse(0, 0, 3.4, 5, 0, 0, TAU); x.moveTo(-3, -4); x.lineTo(-2.4, -8); x.lineTo(-.6, -4.6); x.moveTo(3, -4); x.lineTo(2.4, -8); x.lineTo(.6, -4.6); [-1, 1].forEach(q => { x.moveTo(q * 2, -2); x.quadraticCurveTo(q * 10, -10 * f, q * 21, -5 * f); x.quadraticCurveTo(q * 16, 0, q * 14, 4 - 3 * f); x.quadraticCurveTo(q * 10, 0, q * 8, 4); x.quadraticCurveTo(q * 5, 1, q * 2, 3); }); x.fill(); x.restore(); };
+    const pumpkin = (X, Y, r, on, t) => { x.save(); x.translate(X, Y - r * .72); if(on){ x.globalCompositeOperation = 'lighter'; x.globalAlpha = on * (.6 + .16 * Math.sin(t * 11 + X)); x.drawImage(lit, -r * 2.2, -r * 2.2, r * 4.4, r * 4.4); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; } x.fillStyle = '#4E7A34'; x.fillRect(-r * .1, -r * 1.02, r * .2, r * .34); [[-.52, '#D4600F'], [.52, '#D4600F'], [-.27, '#EA7419'], [.27, '#EA7419'], [0, '#F78A2A']].forEach(([o, c]) => { x.fillStyle = c; x.beginPath(); x.ellipse(o * r, 0, r * .5, r * .74, 0, 0, TAU); x.fill(); }); x.fillStyle = on ? mixHex('#3A1605', '#FFE066', on) : '#3A1605'; [-1, 1].forEach(q => { x.beginPath(); x.moveTo(q * r * .34, -r * .32); x.lineTo(q * r * .55, -r * .02); x.lineTo(q * r * .15, -r * .02); x.fill(); }); x.beginPath(); x.moveTo(-r * .58, r * .14); x.quadraticCurveTo(0, r * .34, r * .58, r * .14); x.lineTo(r * .36, r * .42); x.lineTo(r * .2, r * .3); x.lineTo(r * .06, r * .5); x.lineTo(-r * .1, r * .32); x.lineTo(-r * .3, r * .46); x.fill(); x.restore(); };
+    return (t, d) => {
+      x.fillStyle = bg; x.fillRect(0, 0, W, H); const up = easeOut(t / 1.1), y = my + (1 - up) * H * .3; x.globalAlpha = .6; x.drawImage(halo, mx - mr * 2.4, y - mr * 2.4, mr * 4.8, mr * 4.8); x.globalAlpha = 1; x.fillStyle = '#FFCF7A'; x.beginPath(); x.arc(mx, y, mr, 0, TAU); x.fill(); x.fillStyle = 'rgba(214,140,60,.3)'; [[-.35, -.25, .2], [.3, .15, .26], [-.12, .42, .13], [.42, -.4, .11]].forEach(([a, b, r]) => { x.beginPath(); x.arc(mx + a * mr, y + b * mr, r * mr, 0, TAU); x.fill(); });
+      x.fillStyle = '#120818'; bats.forEach(b => { const u = t - b.at; if(u < 0) return; const r = 12 + u * 55 * b.v * .6, X = mx + Math.cos(b.a + u * .5) * r * 1.2, Y = y + Math.sin(b.a + u * .5) * r * .8 - u * 12; bat(X, Y, b.s * Math.min(1.3, .4 + u * .4), Math.sin(t * 15 + b.p)); });
+      x.beginPath(); x.moveTo(0, H); x.lineTo(0, ground + 6); x.quadraticCurveTo(W * .3, ground - H * .075, W * .55, ground - 4); x.quadraticCurveTo(W * .8, ground + 12, W, ground - 14); x.lineTo(W, H); x.fill();
+      const hx = W * .3, hy = ground - H * .035, s = W * .0021; x.save(); x.translate(hx, hy); x.scale(s, s); x.fillRect(-46, -72, 92, 80); x.beginPath(); x.moveTo(-58, -70); x.lineTo(0, -122); x.lineTo(58, -70); x.fill(); x.fillRect(26, -128, 26, 70); x.beginPath(); x.moveTo(20, -126); x.lineTo(39, -168); x.lineTo(58, -126); x.fill(); x.fillStyle = `rgba(255,196,84,${.72 + .28 * Math.sin(t * 7)})`; [[-30, -54], [12, -54], [33, -116]].forEach(([a, b]) => x.fillRect(a, b, 14, 19)); x.fillRect(-8, -24, 16, 32); x.fillStyle = '#120818'; [[-30, -54], [12, -54], [33, -116]].forEach(([a, b]) => { x.fillRect(a + 6, b, 2, 19); x.fillRect(a, b + 8, 14, 2); }); x.restore();
+      x.strokeStyle = '#120818'; x.lineCap = 'round'; const br = (X, Y, a, l, w) => { if(l < 6) return; const E = X + Math.cos(a) * l, F = Y + Math.sin(a) * l; x.lineWidth = w; x.beginPath(); x.moveTo(X, Y); x.lineTo(E, F); x.stroke(); br(E, F, a - .5, l * .68, w * .62); br(E, F, a + .42, l * .6, w * .62); }; br(W * .8, ground + 4, -1.6 + Math.sin(t) * .015, H * .06, 8);
+      fog.forEach(f => { f[0] += f[3] * d; if(f[0] > W + f[2]) f[0] = -f[2]; const g = x.createRadialGradient(f[0], ground + f[1], 0, f[0], ground + f[1], f[2]); g.addColorStop(0, 'rgba(190,170,220,.13)'); g.addColorStop(1, 'rgba(190,170,220,0)'); x.fillStyle = g; x.fillRect(f[0] - f[2], ground + f[1] - f[2], f[2] * 2, f[2] * 2); });
+      pk.forEach(([a, r, at]) => { const k = easeBack((t - at) / .45); if(t > at) pumpkin(W * a, H * .945, W * r * k, clamp01((t - at - .5) / .4), t); });
+    };
+  },
   /* your own bucket list and countdown photos pop up like Polaroids */
   photos({ x, W, H, c1, c2, R }){
     const got = [...S.rewards].filter(([id, v]) => /^__(bl|cd)_/.test(id) && v && isPhoto(v.photo)).map(([, v]) => v.photo).sort(() => Math.random() - .5).slice(0, 8), emo = ['🏖️', '🌅', '🎶', '🍕', '🚗', '⛰️', '🎂', '💃'];
@@ -3205,10 +3342,10 @@ function lantern(g, cx, cy, w, h, c){ // w and h are half the size
   g.strokeStyle = 'rgba(122,46,18,.22)'; g.lineWidth = 1.2; [-.38, 0, .38].forEach(k => { g.beginPath(); g.moveTo(cx + w * k * .9, cy - h); g.quadraticCurveTo(cx + w * k * 1.9, cy, cx + w * k * 1.25, cy + h); g.stroke(); });
   g.fillStyle = 'rgba(110,44,20,.6)'; g.fillRect(cx - w * .72, cy + h - 3, w * 1.44, 4);
 }
-const SCENE_STYLE = { unite:['sc-low', 1.9], lanterns:['sc-lan', 0], rockets:['sc-low', .5], flame:['sc-low2', .7], bloom:['sc-ink', 1.2], paint:['sc-mid', 1.45], toss:['', 0], photos:['', .5] };
+const SCENE_STYLE = { unite:['sc-low', 1.9], lanterns:['sc-lan', 0], rockets:['sc-low', .5], flame:['sc-low2', .7], bloom:['sc-ink', 1.2], paint:['sc-mid', 1.45], toss:['', 0], photos:['', .5], christmas:['sc-low3', 1.4], newyear:['sc-low', 2.7], valentine:['sc-note', 1.75], halloween:['sc-low3', 1] };
 let partyOff = null;
 function playScene(msg, sub, name, color, n){
-  const ms = members(), el = document.createElement('div'), [cls, wait] = SCENE_STYLE[name], card = !cls, long = name === 'toss' ? 9000 : 5200; el.id = 'party'; el.className = 'scene sc-' + name; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'assertive');
+  const ms = members(), el = document.createElement('div'), [cls, wait] = SCENE_STYLE[name], card = !cls, long = name === 'toss' ? 9000 : EFFECTS[name].hol ? 6200 : 5200; el.id = 'party'; el.className = 'scene sc-' + name; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'assertive');
   el.innerHTML = `<canvas aria-hidden="true"></canvas>${card ? `<div class="party-card" style="--wait:${wait}s"><b>${esc(msg)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${name === 'toss' ? '<small class="sc-tip">Flick the confetti. Tap here to close.</small>' : ''}</div>` : `<div class="sc-msg ${cls}" style="--wait:${wait}s"><b>${esc(msg)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`}`;
   const stay = () => { clearTimeout(partyT); partyT = setTimeout(closeParty, 6000); };
   el.addEventListener('click', e => { if(name !== 'toss' || e.target.closest('.party-card')) closeParty(); });
@@ -3360,7 +3497,7 @@ function countdownSoon(){
 function countdownStrip(){
   const live = countdowns().filter(cd => cdDays(cd) > 2); if(!live.length) return '';
   const tones = ['#D95A30,#C2316A', '#3F6FE8,#7E48C9', '#16807A,#2B6BBF', '#B56F00,#C93F55', '#2A8A57,#0F7680'];
-  return `<section class="sec">${secHead('Counting down', `<button class="sec-a" data-act="newCountdown">Add</button>`)}
+  return `<section class="sec">${secHead('Counting down', `<button class="sec-a" data-act="newCountdown">${icon.plus}Add</button>`)}
     <div class="cds">${live.map((cd, i) => { const n = cdDays(cd), g = tones[i % tones.length], emo = `<span class="cd-emo" aria-hidden="true">${esc(cd.emoji || '⏳')}</span>`;
     const st0 = `style="--g:linear-gradient(140deg,${g})"`, phc = isPhoto(cd.photo) ? ` has-ph cdph-${phKey(cd.id)}` : '';
     if(n === 0) return `<button class="cd now${phc}" ${st0} data-act="editCountdown" data-id="${esc(cd.id)}">${emo}<span class="cd-top"><span class="cd-num">Today</span></span><b>${esc(cd.title)}</b><small>It’s here</small></button>`;
@@ -3390,50 +3527,43 @@ function todayGlance(t){
   let due = 0, done = 0; ms.forEach(m => { const x = habitCount(m, t); due += x.due; done += x.done; });
   const dn = mealsOn(t).find(m => m.slot === 'dinner') || mealsOn(t)[0], cook = dn && dn.who ? mem(dn.who) : null, s = qStatus(t);
   return `${countdownSoon()}
-    <section class="sec tight">${secHead('Today’s plan', `<button class="sec-a" data-act="calMode" data-mode="month">Month</button>`)}
+    <section class="sec tight">${secHead('Today’s plan', `<button class="sec-a" data-act="newEvent" data-date="${t}">${icon.plus}Add</button>`)}
       ${evs.length ? dayCard(t, { noHead: true }) : `<button class="thin solo" data-act="newEvent" data-date="${t}"><span>Nothing planned today</span>${icon.plus}</button>`}</section>
     <div class="duo2">
       <div class="mini2"><button class="mini2-b" data-act="${dn ? 'editMeal' : 'newMeal'}" ${dn ? `data-id="${esc(dn.id)}"` : ''} data-date="${t}"><span class="m2-e" aria-hidden="true">${dn ? SLOT_EMO[dn.slot] || '🍝' : '🍽️'}</span><small>${dn ? (SLOTS.find(x => x[0] === dn.slot) || [, 'Meal'])[1] : 'Dinner'}</small><b>${dn ? esc(dn.name) : 'Plan it'}</b></button>
         ${cook ? `<span class="m2-av">${avatar(cook, 'sm')}</span>` : ''}<button class="m2-a" data-act="openMeals">Meal plan${chev}</button></div>
-      <button class="mini2 mini2-b" data-act="goHabits"><span class="m2-e" aria-hidden="true">🔥</span><small>Habits</small><b>${!due ? 'None today' : done === due ? 'All done' : `${done} of ${due} done`}</b><span class="m2-rings">${ms.slice(0, 4).map(m => { const x = habitCount(m, t); return ring(m, x.due ? Math.round(x.done / x.due * 100) : 0, 'sm'); }).join('')}</span></button>
+      <button class="mini2 mini2-b" data-act="goHabits"><span class="m2-e" aria-hidden="true">🔥</span><span class="m2-chev" aria-hidden="true">${chev}</span><small>Habits</small><b class="m2-go">${!due ? 'None today' : done === due ? 'All done' : `${done} of ${due} done`}</b><span class="m2-rings">${ms.slice(0, 4).map(m => { const x = habitCount(m, t); return ring(m, x.due ? Math.round(x.done / x.due * 100) : 0, 'sm'); }).join('')}</span></button>
     </div>
     ${ms.length > 1 ? `<button class="tq" data-act="goQ"><span class="m2-e" aria-hidden="true">💬</span><span class="grow"><small>${s.mine ? 'Question of the day' : esc(s.t)}</small><b>${esc(qText(t))}</b></span>${s.mine ? '<span class="tq-dot" aria-label="Not answered yet"></span>' : ''}${chev}</button>` : ''}`;
 }
-function calControls(navHtml){
-  const ms = members();
-  const filt = ms.length > 1 ? `<div class="avfilter" role="group" aria-label="Show events for">${ms.map(m => `<button class="avf ${st.filter.has(m.id)?'on':''}" style="--c:${esc(m.color)}" data-act="filter" data-id="${esc(m.id)}" aria-pressed="${st.filter.has(m.id)}" aria-label="Only ${esc(m.name)}">${avatar(m)}</button>`).join('')}</div>` : '';
-  return `<div class="calbar">${seg([['week','Week'],['month','Month']], st.calMode, 'calMode', 'mode')}${filt}</div>
-    ${navHtml}`;
+const CAL_MODES = [['today', 'Today'], ['week', 'Week'], ['month', 'Month']];
+const calSeg = () => seg(CAL_MODES, st.calMode, 'calMode', 'mode', 'full calseg');
+function calFilter(){
+  const ms = members(); return ms.length < 2 ? '' : `<div class="avfilter" role="group" aria-label="Show events for">${ms.map(m => `<button class="avf ${st.filter.has(m.id)?'on':''}" style="--c:${esc(m.color)}" data-act="filter" data-id="${esc(m.id)}" aria-pressed="${st.filter.has(m.id)}" aria-label="Only ${esc(m.name)}">${avatar(m)}</button>`).join('')}</div>`;
 }
 function viewCal(){
   const cur = parse(st.cursor), t = today();
   const nav = (label, prevOff) => `<div class="pager"><button class="iconbtn" data-act="calPrev" aria-label="Previous" ${prevOff?'disabled':''}>${icon.left}</button><b>${label}</b>
-    <button class="iconbtn" data-act="calNext" aria-label="Next">${icon.right}</button></div>`;
+    <button class="iconbtn" data-act="calNext" aria-label="Next">${icon.right}</button>${calFilter()}</div>`;
+  NAV.title = ''; NAV.large = false;
   let html;
-  if(st.calMode === 'week'){
-    const ws = fromToday(st.cursor), we = addDays(ws, 6), a = parse(ws), b = parse(we), glance = ws === t;
-    const range = `${MON[a.getMonth()]} ${a.getDate()} – ${a.getMonth()!==b.getMonth()?MON[b.getMonth()]+' ':''}${b.getDate()}`;
-    if(glance){
-      NAV.title = ''; NAV.large = false;
-      const ms = members(), filt = ms.length > 1 ? `<div class="avfilter" role="group" aria-label="Show events for">${ms.map(m => `<button class="avf ${st.filter.has(m.id)?'on':''}" style="--c:${esc(m.color)}" data-act="filter" data-id="${esc(m.id)}" aria-pressed="${st.filter.has(m.id)}" aria-label="Only ${esc(m.name)}">${avatar(m)}</button>`).join('')}</div>` : '';
-      html = todayHero(t) + todayGlance(t) + countdownStrip() +
-        `<section class="sec">${secHead('Coming up', filt)}${dayList([1,2,3,4,5,6].map(i => addDays(ws, i)))}<button class="btn ghost nextw" data-act="calNext">Next week</button></section>`;
-    } else {
-      NAV.title = MONTHS[a.getMonth()]; NAV.back = true;
-      html = calControls(nav(range, false)) + dayList([0,1,2,3,4,5,6].map(i => addDays(ws, i)));
-    }
+  if(st.calMode === 'today'){
+    html = todayHero(t) + todayGlance(t) + countdownStrip() +
+      `<section class="sec">${secHead('Coming up', calFilter())}${dayList([1,2,3,4,5,6].map(i => addDays(t, i)))}<button class="btn ghost nextw" data-act="calNext">See next week${icon.right}</button></section>`;
+  } else if(st.calMode === 'week'){
+    const ws = fromToday(st.cursor), we = addDays(ws, 6), a = parse(ws), b = parse(we);
+    html = nav(`${MON[a.getMonth()]} ${a.getDate()} – ${a.getMonth()!==b.getMonth()?MON[b.getMonth()]+' ':''}${b.getDate()}`, ws === t) + dayList([0,1,2,3,4,5,6].map(i => addDays(ws, i)));
   } else {
-    NAV.title = MONTHS[cur.getMonth()]; NAV.back = true;
     const first = ymd(new Date(cur.getFullYear(), cur.getMonth(), 1)), start = weekStart(first);
     const last = ymd(new Date(cur.getFullYear(), cur.getMonth() + 1, 0));
     const weeks = Math.ceil((Math.round((parse(last) - parse(start)) / 864e5) + 1) / 7);
     let rows = '';
     for(let w = 0; w < weeks; w++) rows += monthWeek(addDays(start, w * 7), cur.getMonth(), t);
-    html = calControls(nav(String(cur.getFullYear()), false)) + `<div class="mcal" data-swipe="month">
+    html = nav(`${MONTHS[cur.getMonth()]} ${cur.getFullYear()}`, false) + `<div class="mcal" data-swipe="month">
         <div class="mdow" aria-hidden="true">${DOW1.map((x, i) => `<span class="${i === 0 || i === 6 ? 'we' : ''}">${x}</span>`).join('')}</div>${rows}</div>
       <div class="mpanel" id="mpanel">${dayCard(st.selected, { meals: true })}</div>`;
   }
-  return `<div class="wrap cal cal-${st.calMode}">${html}</div>`;
+  return `<div class="wrap cal cal-${st.calMode}">${calSeg()}<div class="calbody" id="calbody">${html}</div></div>`;
 }
 
 /* One week of the month grid. Each day is a tall button; events sit on top as bars, and an event that
@@ -3477,7 +3607,7 @@ function viewHabits(){
   const nNew = chNewCount(), tabs = seg([['habits', 'Habits'], ['ch', `Challenges${nNew ? `<span class="segn" aria-label="${nNew} new">${nNew}</span>` : ''}`]], st.habTab, 'habTab', 'v', 'habseg');
   NAV.title = 'Habits';
   if(st.habTab === 'ch'){
-    return `<div class="wrap">${tabs}${viewChallenges()}</div>`;
+    return `<div class="wrap">${tabs}<div id="habbody">${viewChallenges()}</div></div>`;
   }
   const d = st.choreDate, habits = all('habits').sort((a,b) => a.title.localeCompare(b.title));
   const cards = members().map(m => {
@@ -3501,11 +3631,11 @@ function viewHabits(){
       return `<button class="row" data-act="editHabit" data-id="${esc(h.id)}">${avatar(m)}<span class="grow">${h.emoji?esc(h.emoji)+' ':''}${esc(h.title)}<small>${daysText(h.days)} · ${streak(h, today())} day streak</small></span><span class="hdots" style="--c:${esc(m?.color || 'var(--accent)')}" role="img" aria-label="Last 7 days">${[6,5,4,3,2,1,0].map(i => { const x = addDays(today(), -i); return `<i class="${!habitOn(h, x) ? 'off' : habitDone(h, x) ? 'on' : ''}"></i>`; }).join('')}</span>${chev}</button>`; }).join('')
       : '<p class="empty">No habits yet.</p>'}</div>` : '';
   return `<div class="wrap">
-    ${tabs}
+    ${tabs}<div id="habbody">
     ${weekStrip(d, 'choreSet')}
     <div class="kids">${cards}</div>
-    <section class="sec">${secHead('All habits', `<button class="sec-a" data-act="toggleAllHabits">${st.showAllHabits?'Hide':'Show'}</button>`)}${manage}</section>
-  </div>`;
+    <section class="sec">${secHead('All habits', `<button class="sec-a" data-act="toggleAllHabits" aria-expanded="${st.showAllHabits}">${st.showAllHabits?'Hide':'Show'}<svg class="${st.showAllHabits?'up':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`)}${manage}</section>
+  </div></div>`;
 }
 function viewChallenges(){
   const list = challenges(), me = meMember();
@@ -3568,14 +3698,14 @@ function viewLists(){
   const done = items.filter(i => i.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
   const row = i => { const w = i.who ? mem(i.who) : null, k = 'item:' + i.id, on = i.done && fxOn(k);
     return `<div class="item ${i.done?'done':''} ${on?'fx':''}" style="--c:${w?esc(w.color):'var(--accent)'}${on?';'+fxStyle(k).slice(7,-1):''}"><button class="tick" data-act="toggleItem" data-id="${esc(i.id)}" aria-label="${i.done?'Uncheck':'Check'} ${esc(i.text)}">${icon.check}</button>
-    <span class="item-n">${esc(i.text)}</span><button class="whob" data-act="itemWho" data-id="${esc(i.id)}" aria-label="${w?esc(w.name)+'’s. Tap to change':'Assign to someone'}">${w?avatar(w,'sm'):'<span class="av sm ghost"></span>'}</button><button class="x" data-act="delItem" data-id="${esc(i.id)}" aria-label="Delete ${esc(i.text)}">${icon.x}</button></div>`; };
+    <button class="item-n" data-act="editItem" data-id="${esc(i.id)}" aria-label="Edit ${esc(i.text)}">${esc(i.text)}</button><button class="whob" data-act="itemWho" data-id="${esc(i.id)}" aria-label="${w?esc(w.name)+'’s. Tap to change':'Assign to someone'}">${w?avatar(w,'sm'):'<span class="av sm ghost"></span>'}</button><button class="x" data-act="delItem" data-id="${esc(i.id)}" aria-label="Delete ${esc(i.text)}">${icon.x}</button></div>`; };
   const tiles = lists.map((l, i) => { const left = all('items').filter(x => x.listId === l.id && !x.done).length;
     return `<button class="ltile ${l.id===L.id?'on':''}" data-act="pickList" data-id="${esc(l.id)}" aria-pressed="${l.id===L.id}" style="--lc:var(--lc${i % 5})"><span class="lt-emo" aria-hidden="true">${esc(l.emoji||'📝')}</span><b>${left}</b><span class="lt-n">${esc(l.name)}</span></button>`; }).join('');
   const who = st.itemWho ? mem(st.itemWho) : null;
   return `<div class="wrap">
     <div class="ltiles">${tiles}</div>
     <section class="sec">
-      <header class="sec-h listhead"><h2>${esc(L.emoji||'')} ${esc(L.name)}</h2><button class="sec-a" data-act="editList">Edit</button></header>
+      <header class="sec-h listhead"><h2>${esc(L.emoji||'')} ${esc(L.name)}</h2><button class="sec-a" data-act="editList">${svg.edit}Edit</button></header>
       <p class="lh-sub">${open.length} to go${done.length?` · ${done.length} done`:''}</p>
       <div class="addbar"><button class="whopick" data-act="cycleWho" aria-label="${who?'Adding as '+esc(who.name)+'. Tap to change':'Not assigned. Tap to pick someone'}">${who?avatar(who):'<span class="av ghost"></span>'}</button><input id="newItem" type="text" placeholder="Add to ${esc(L.name)}" maxlength="140" enterkeyhint="done" autocomplete="off"><button data-act="addItem" aria-label="Add">${icon.plus}</button></div>
       <div class="grp">${open.length ? open.map(row).join('') : '<p class="empty" style="margin:12px 0">All clear. Add something above.</p>'}</div>
@@ -4074,7 +4204,7 @@ function viewQ(){
     ${qAnswers(d)}
     ${mine && any > 1 ? `<button class="btn ghost" style="width:100%" data-act="qTalk" data-d="${d}">${n ? `${n} ${n === 1 ? 'reply' : 'replies'}` : 'Reply'}</button>` : ''}
     ${late.length ? `<section class="sec">${secHead('Still open')}<div class="grp">${late.map(x => `<button class="row" data-act="qAnswer" data-d="${x}"><span class="grow">${esc(qText(x))}<small>${niceDate(x)}${qAnswered(x).length ? ` · ${esc(nameList(qAnswered(x)))} answered` : ''}</small></span>${chev}</button>`).join('')}</div></section>` : ''}
-    <section class="sec">${secHead('Ask your own', '<button class="sec-a" data-act="qAsk">Add</button>')}<div class="grp">${mineNext.length ? mineNext.map(x => x.by === me.id
+    <section class="sec">${secHead('Ask your own', `<button class="sec-a" data-act="qAsk">${icon.plus}Add</button>`)}<div class="grp">${mineNext.length ? mineNext.map(x => x.by === me.id
         ? `<div class="row"><span class="grow">${esc(x.q)}<small>Coming up ${niceDate(x.date)}</small></span><button class="x" data-act="qUnask" data-id="${esc(x.id)}" aria-label="Delete this question">${icon.x}</button></div>`
         : `<div class="row">${avatar(mem(x.by))}<span class="grow">${esc(mem(x.by)?.name || 'They')} wrote a question<small>Coming up ${niceDate(x.date)}</small></span></div>`).join('')
       : '<p class="empty" style="margin:14px 0">Write a question and it becomes the next day’s. It stays a surprise until then.</p>'}</div></section>
@@ -4141,10 +4271,10 @@ function viewBucket(){
   const have = new Set(list.map(x => x.title.toLowerCase())), ideas = BL_IDEAS.filter(x => !have.has(x[1].toLowerCase()));
   const off = (st.blIdeas || 0) * 4, pick = ideas.length ? [0, 1, 2, 3].map(i => ideas[(off + i) % ideas.length]).filter((x, i, a) => a.indexOf(x) === i) : [];
   return `${list.length ? `<div class="blp"><div class="blp-t"><b>${done.length} of ${list.length} done</b></div><span class="pbar" style="--c:var(--gc);--p:${Math.round(done.length / list.length * 100)}" aria-hidden="true"><i></i></span></div>` : ''}
-    <section class="sec">${secHead('To do together', '<button class="sec-a" data-act="blNew">Add</button>')}
+    <section class="sec">${secHead('To do together', `<button class="sec-a" data-act="blNew">${icon.plus}Add</button>`)}
       <div class="grp">${open.length ? open.map(x => `<div class="row blr"><button class="blc" data-act="blDone" data-id="${esc(x.id)}" aria-label="Mark ${esc(x.title)} as done"></button>
         <button class="grow blt" data-act="blEdit" data-id="${esc(x.id)}"><span aria-hidden="true">${esc(x.emoji || '✨')}</span> ${esc(x.title)}${x.note ? `<small>${esc(x.note)}</small>` : ''}</button>
-        <button class="sec-a" data-act="blPlan" data-id="${esc(x.id)}">Plan it</button></div>`).join('')
+        <button class="sec-a" data-act="blPlan" data-id="${esc(x.id)}">Plan</button></div>`).join('')
         : `<p class="empty" style="margin:14px 0">${list.length ? 'You’ve done everything on the list. Time to add more.' : 'What do you two want to do someday? Add the first one.'}</p>`}</div></section>
     ${pick.length ? `<section class="sec">${secHead('Need ideas?', '<button class="sec-a" data-act="blShuffle">Show others</button>')}
       <div class="blideas">${pick.map(([e, t]) => `<button class="chip plain" data-act="blIdea" data-e="${e}" data-t="${esc(t)}" aria-label="Add ${esc(t)}"><span aria-hidden="true">${e}</span>${esc(t)}</button>`).join('')}</div></section>` : ''}
@@ -4185,7 +4315,7 @@ function viewCaps(){
   const me = meMember(), list = tcAll(), ready = tcReady(me), sealed = list.filter(x => x.open > today()), opened = list.filter(x => x.open <= today() && !ready.includes(x)).reverse();
   const by = x => mem(x.by)?.name || 'one of you';
   return `${ready.length ? `<section class="sec" style="margin-top:8px">${secHead('Ready to open')}${ready.map(x => `<button class="tcr" data-act="tcOpen" data-id="${esc(x.id)}"><span class="tcr-e" aria-hidden="true">🎁</span><span class="grow"><b>${esc(x.title)}</b><small>From ${esc(by(x))}, sealed ${fullDate(ymd(new Date(x.at)))}</small></span><span class="tcr-b">Open</span></button>`).join('')}</section>` : ''}
-    <section class="sec">${secHead('Sealed', '<button class="sec-a" data-act="tcNew">New</button>')}
+    <section class="sec">${secHead('Sealed', `<button class="sec-a" data-act="tcNew">${icon.plus}New</button>`)}
       ${sealed.length ? `<div class="grp">${sealed.map(x => `<button class="row" data-act="tcPeek" data-id="${esc(x.id)}"><span class="tc-i" aria-hidden="true">🔒</span><span class="grow">${esc(x.title)}<small>From ${esc(by(x))} · ${tcWait(x)}</small></span><span class="state">${fullDate(x.open)}</span></button>`).join('')}</div>`
         : `<div class="tcard emptyart"><span class="chempty-emo" aria-hidden="true">⏳</span><p class="empty" style="margin:0">Write something to the two of you, add a picture if you like, and pick the day it opens.</p><button class="btn" style="flex:none" data-act="tcNew">Seal a capsule</button></div>`}</section>
     ${opened.length ? `<section class="sec">${secHead('Opened')}<div class="grp">${opened.map(x => `<button class="row" data-act="tcOpen" data-id="${esc(x.id)}"><span class="tc-i" aria-hidden="true">💌</span><span class="grow">${esc(x.title)}<small>From ${esc(by(x))} · unlocked ${fullDate(x.open)}</small></span>${chev}</button>`).join('')}</div></section>` : ''}`;
@@ -4402,11 +4532,11 @@ function viewUs(){
     ${mem1 || d ? '' : '<p class="foot">Your latest memories and answers will show up here.</p>'}</div>`;
 }
 let usHist = false;
-function usOpen(k){ st.us = k; st.pz = {}; st.pzDay = ''; usHist = histPush({ tandemUs: 1 }) || usHist; if(k === 'puzzle') pzTidy(); render(); toTop(); }
+function usOpen(k){ dropUndo(); st.us = k; st.pz = {}; st.pzDay = ''; usHist = histPush({ tandemUs: 1 }) || usHist; if(k === 'puzzle') pzTidy(); render(); toTop(); slide(1); }
 function usClose(fromBack){
   st.us = null; st.pz = {};
   if(usHist && fromBack !== true){ usHist = false; histBack(); } else usHist = false;
-  render(); toTop();
+  render(); toTop(); slide(-1);
 }
 // With the question or puzzle open, check for the other phone's changes more often
 setInterval(() => { if(st.tab === 'us' && (st.us === 'puzzle' || st.us === 'q') && !document.hidden && mode === 'synced') poll(); }, 4000);
@@ -4643,7 +4773,7 @@ async function notifSheet(){
     </div>
     <p class="nhead">Quiet hours</p>
     <div class="ngroup">
-      ${row('quiet', 'Hold off overnight', '', 'No event reminders or updates from the other person')}
+      ${row('quiet', 'Hold off overnight', '', 'Updates from the other person wait until morning')}
       <label class="nopt"><span class="grow">From</span>${time('quietFrom')}</label>
       <label class="nopt"><span class="grow">Until</span>${time('quietTo')}</label>
     </div>
@@ -4698,6 +4828,7 @@ const f7sheet = f7.sheet.create({
   },
 });
 function openSheet(html){
+  dropUndo();
   const el = $('#sheet'), wasOpen = sheetOpen;
   el.innerHTML = `<div class="sheet-head"><div class="grab" aria-hidden="true"></div><button class="sheet-x" data-act="closeSheet" aria-label="Close">${icon.x}</button></div>${html}`;
   const h = el.querySelector(':scope > h2'); if(h) el.querySelector('.sheet-head').insertBefore(h, el.querySelector('.sheet-x'));
@@ -4729,6 +4860,12 @@ window.addEventListener('popstate', () => {
   else if(usHist && st.us) usClose(true);
 });
 let toastNow = null;
+const dropUndo = () => { if($('.t-undo')) try { toastNow && toastNow.close(); } catch(e){} }; // it belongs to the screen you were on
+function undoToast(msg, undo){ // a few seconds to change your mind
+  try { toastNow && toastNow.close(); } catch(e){}
+  toastNow = f7.toast.create({ text: esc(msg), position: 'bottom', closeTimeout: 7000, destroyOnClose: true, cssClass: 't-toast t-undo', closeButton: true, closeButtonText: 'Undo', on: { closeButtonClick(){ undo(); } } });
+  toastNow.open();
+}
 function toast(msg, ms = 3200){
   try { toastNow && toastNow.close(); } catch(e){}
   toastNow = f7.toast.create({ text: esc(msg), position: f7.theme === 'ios' ? 'top' : 'bottom', closeTimeout: ms, destroyOnClose: true, cssClass: 't-toast' });
@@ -4742,6 +4879,7 @@ document.addEventListener('keydown', e => {
   else if(e.key === 'Escape' && reel) closeReel();
   if(reel && !sheet && ['ArrowDown','ArrowUp','PageDown','PageUp',' '].includes(e.key) && !e.target.closest('input,textarea')){ e.preventDefault(); reelStep(e.key === 'ArrowUp' || e.key === 'PageUp' ? -1 : 1); }
   if(e.key === 'Enter' && e.target.id === 'f-cmt'){ e.preventDefault(); chPost(); }
+  if(e.key === 'Enter' && e.target.id === 'f-item2'){ e.preventDefault(); itemSave(); }
   if(e.key === 'Enter' && e.target.id === 'f-item'){ e.preventDefault(); itemAdd(); }
   if(e.key === 'Enter' && e.target.id === 'f-reply'){ e.preventDefault(); qReply(); }
   if(e.key === 'Enter' && e.target.id === 'newItem'){ e.preventDefault(); addItem(); }
@@ -4782,10 +4920,10 @@ document.addEventListener('click', e => {
 document.addEventListener('click', e => {
   const tabBtn = e.target.closest('[data-tab]');
   if(tabBtn){ e.preventDefault(); if(st.tab === tabBtn.dataset.tab){
-      if(st.tab === 'cal' && NAV.back){ goHome(); return; } // tapping Calendar again always brings you back to Today
+      if(st.tab === 'cal' && st.calMode !== 'today'){ goHome(); slide(-1, '#calbody'); return; } // tapping Calendar again always brings you back to Today
       if(st.tab === 'us' && st.us){ usClose(); return; } // tapping Us again goes back to the four blocks
       $('#scroller').scrollTo({ top: 0, behavior: reducedMQ.matches ? 'auto' : 'smooth' }); return; }
-    if(st.us) usClose(); leavePages(); st.tab = tabBtn.dataset.tab; const v = $('#view'); v.innerHTML = ''; render(); toTop();
+    dropUndo(); if(st.us) usClose(); leavePages(); st.tab = tabBtn.dataset.tab; const v = $('#view'); v.innerHTML = ''; render(); toTop();
     v.classList.remove('tab-in'); void v.offsetWidth; v.classList.add('tab-in');
     return; }
   const b = e.target.closest('[data-act]'); if(!b) return;
@@ -4798,12 +4936,15 @@ document.addEventListener('click', e => {
     case 'setMode': setLook({ mode: b.dataset.mode }); break;
     case 'lock': if(armed(b)) signOut(); break;
     // calendar
-    case 'calMode': st.calMode = b.dataset.mode; if(st.calMode === 'week') st.cursor = fromToday(st.selected); render(); toTop(); break;
+    case 'calMode': { const k = CAL_MODES.map(x => x[0]), from = k.indexOf(st.calMode), to = k.indexOf(b.dataset.mode); if(from === to) break;
+      st.calMode = b.dataset.mode; if(st.calMode === 'today') st.cursor = st.selected = today(); else if(st.calMode === 'week') st.cursor = fromToday(st.selected); else st.cursor = st.selected;
+      render(); toTop(); slide(to > from ? 1 : -1, '#calbody'); break; }
     case 'calPrev': case 'calNext': {
       const n = act === 'calPrev' ? -1 : 1;
+      if(st.calMode === 'today'){ st.calMode = 'week'; st.cursor = addDays(today(), 7); render(); toTop(); slide(1, '#calbody'); break; }
       if(st.calMode === 'week') st.cursor = fromToday(addDays(fromToday(st.cursor), 7*n));
       else { const d = parse(st.cursor); st.cursor = ymd(new Date(d.getFullYear(), d.getMonth()+n, 1)); st.selected = st.cursor; }
-      render(); break; }
+      render(); slide(n, '#calbody'); break; }
     case 'calToday': case 'calHome': goHome(); break;
     case 'pickDay': { const d = b.dataset.date; st.selected = d;
       if(d.slice(0, 7) !== st.cursor.slice(0, 7)) st.cursor = d.slice(0, 8) + '01'; // a grey day from the next or last month
@@ -4812,7 +4953,7 @@ document.addEventListener('click', e => {
     case 'newEvent': if(!S.members.size) return memberSheet(); eventSheet(null, b.dataset.date); break;
     case 'editEvent': eventSheet(id, b.dataset.date); break;
     case 'saveEvent': saveEvent(); break;
-    case 'delEvent': if(armed(b)){ del('events', sheet.id); closeSheet(); } break;
+    case 'delEvent': if(sheet.occ && !b.dataset.ok){ dropRepeat(sheet.id, sheet.occ); break; } if(armed(b)){ del('events', sheet.id); closeSheet(); } break;
     case 'pickMem': { const i = sheet.memberIds.indexOf(id); i<0 ? sheet.memberIds.push(id) : sheet.memberIds.splice(i,1); b.classList.toggle('on', i<0); b.setAttribute('aria-pressed', i<0); break; }
     case 'evCal': sheet.calOpen = !sheet.calOpen; if(sheet.calOpen && !sheet.multi) sheet.calMonth = sheet.dates[0].slice(0, 8) + '01'; drawWhen();
       if(sheet.calOpen) $('#f-when .dp').scrollIntoView({ block:'nearest', behavior: reducedMQ.matches ? 'auto' : 'smooth' }); break;
@@ -4843,7 +4984,7 @@ document.addEventListener('click', e => {
     case 'pickDayOfWeek': { const i = Number(b.dataset.i); sheet.days.has(i) ? sheet.days.delete(i) : sheet.days.add(i); b.classList.toggle('on', sheet.days.has(i)); break; }
     case 'daysPreset': sheet.days = new Set(b.dataset.p.split('').map(Number)); document.querySelectorAll('.daypick button').forEach(x => x.classList.toggle('on', sheet.days.has(Number(x.dataset.i)))); break;
     // 30-day challenge
-    case 'habTab': if(st.habTab !== b.dataset.v){ st.habTab = b.dataset.v; render(); toTop(); } break;
+    case 'habTab': if(st.habTab !== b.dataset.v){ st.habTab = b.dataset.v; render(); toTop(); slide(st.habTab === 'ch' ? 1 : -1, '#habbody'); } break;
     case 'storyPlay': if(sheet) closeSheet(); openReel(b.dataset.c, Number(b.dataset.n)); break;
     case 'storyNone': { const m = mem(id); toast(`${m ? m.name : 'They'} hasn’t posted a challenge video today.`); break; }
     case 'plusMenu': plusMenu(); break;
@@ -4855,7 +4996,7 @@ document.addEventListener('click', e => {
     case 'setPage': openPage('family', b.dataset.k); break;
     case 'pageBack': pageBack(); break;
     case 'goQ': st.tab = 'us'; usOpen('q'); break;
-    case 'goHabits': st.tab = 'habits'; st.habTab = 'habits'; st.choreDate = today(); render(); toTop(); break;
+    case 'goHabits': st.tab = 'habits'; st.habTab = 'habits'; st.choreDate = today(); render(); toTop(); slide(1); break;
     case 'chNew': chSetupSheet(); break;
     case 'chSetup': chSetupSheet(b.dataset.c); break;
     case 'chSave': chSave(); break;
@@ -4914,8 +5055,11 @@ document.addEventListener('click', e => {
     case 'cycleWho': { const ids = [null, ...members().map(m => m.id)]; st.itemWho = ids[(ids.indexOf(st.itemWho) + 1) % ids.length]; render(); break; }
     case 'itemWho': { const i = S.items.get(id); if(!i) break; const ids = [null, ...members().map(m => m.id)]; const nx = ids[(ids.indexOf(i.who || null) + 1) % ids.length];
       const copy = { ...i }; if(nx) copy.who = nx; else delete copy.who; put('items', id, copy); break; }
-    case 'delItem': del('items', id); break;
-    case 'clearDone': all('items').filter(i => i.listId === st.listId && i.done).forEach(i => del('items', i.id)); break;
+    case 'delItem': { const i = S.items.get(id); if(!i) break; del('items', id); if(sheet) closeSheet(); undoToast(`Deleted ${i.text}.`, () => put('items', id, { ...i, back: true })); break; }
+    case 'clearDone': { const gone = all('items').filter(i => i.listId === st.listId && i.done); if(!gone.length) break; gone.forEach(i => del('items', i.id));
+      undoToast(`Cleared ${gone.length} ${gone.length === 1 ? 'item' : 'items'}.`, () => gone.forEach(({ id: k, ...i }) => put('items', k, { ...i, back: true }))); break; }
+    case 'editItem': itemEditSheet(id); break;
+    case 'itemSave': itemSave(); break;
     // us
     case 'usOpen': usOpen(b.dataset.k); break;
     case 'usBack': usClose(); break;
